@@ -473,6 +473,151 @@
     arch.addEventListener('pointerleave', () => { rx = 0; ry = 0; if (!frame) frame = requestAnimationFrame(apply); });
   }
 
+  /* ---------- Skills bouquet: each flower opens to show its skills ---------- */
+  function setupBouquet() {
+    const bouquet = document.querySelector('[data-bouquet]');
+    if (!bouquet) return;
+    const groups = [...bouquet.querySelectorAll('[data-bq-group]')];
+    groups.forEach((group) => group.querySelectorAll('.sk').forEach((pill, k) => pill.style.setProperty('--k', k)));
+
+    const setOpen = (group, open) => {
+      group.classList.toggle('is-closed', !open);
+      group.querySelector('.bq__head').setAttribute('aria-expanded', String(open));
+    };
+    const shake = () => {
+      if (!motionOK()) return;
+      bouquet.classList.remove('is-shaking');
+      void bouquet.offsetWidth;
+      bouquet.classList.add('is-shaking');
+    };
+    const burstFrom = (group) => {
+      if (!motionOK()) return;
+      const box = group.querySelector('.bq__bloom').getBoundingClientRect();
+      const style = getComputedStyle(group);
+      const colours = [style.getPropertyValue('--c1').trim(), style.getPropertyValue('--c2').trim() || style.getPropertyValue('--c1').trim(), '#FFFFFF'];
+      burstAt(box.left + box.width / 2, box.top + box.height / 2, colours, 10, [40, 90]);
+    };
+
+    groups.forEach((group) => {
+      group.querySelector('.bq__head').addEventListener('click', () => {
+        const opening = group.classList.contains('is-closed');
+        setOpen(group, opening);
+        if (opening) burstFrom(group);
+        shake();
+      });
+    });
+
+    // The bouquet arrives as buds, then blooms one flower after another when it scrolls into view.
+    if (motionOK() && 'IntersectionObserver' in window) {
+      groups.forEach((group) => setOpen(group, false));
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        groups.forEach((group, i) => window.setTimeout(() => setOpen(group, true), 150 + i * 260));
+      }, { threshold: 0.25 });
+      observer.observe(bouquet);
+    }
+  }
+
+  /* ---------- Contact: a moonlit flower row, fireflies, a bouquet from the Email button, an Easter egg ---------- */
+  const night = document.querySelector('[data-night]');
+  const nightFlowers = night?.querySelector('[data-night-flowers]');
+  const NIGHT_ROW = [
+    // [species, x%, stem height, head size, wide-screen only, easter egg]
+    ['sunflower', 3, 120, 60, 0], ['lavender', 7.5, 84, 44, 1], ['tulip', 11.5, 60, 42, 0], ['cosmos', 16, 104, 50, 1],
+    ['daisy', 20.5, 70, 44, 0], ['sunflower', 25.5, 140, 64, 1], ['tulip', 30, 88, 44, 0], ['lavender', 34.5, 110, 46, 1],
+    ['cosmos', 39, 66, 46, 0], ['daisy', 43.5, 100, 46, 1], ['sunflower', 48.5, 128, 62, 0], ['tulip', 53, 74, 42, 1],
+    ['lavender', 57, 96, 46, 0], ['sampaguita', 61.5, 62, 44, 0, 1], ['cosmos', 66, 118, 52, 1], ['daisy', 70.5, 80, 44, 0],
+    ['tulip', 75, 108, 44, 1], ['sunflower', 79.5, 92, 58, 0], ['lavender', 84, 124, 48, 1], ['daisy', 88.5, 66, 42, 0],
+    ['cosmos', 93, 98, 50, 1], ['tulip', 97, 78, 42, 0]
+  ];
+
+  function setupNight() {
+    if (!night || !nightFlowers) return;
+    const narrow = nightFlowers.clientWidth < 700;
+    const scale = narrow ? 0.7 : scaleFor(nightFlowers);
+    const plants = [];
+    NIGHT_ROW.forEach(([species, x, h, s, wideOnly, egg]) => {
+      if (narrow && wideOnly) return;
+      const plant = createPlant(species, { x, h: h * scale, s: s * scale, tilt: rand(-5, 5) });
+      if (egg) plant.dataset.egg = '1';
+      plant.classList.add('is-dormant');
+      nightFlowers.appendChild(plant);
+      plants.push(plant);
+    });
+    const growAll = () => plants.forEach((plant, i) => grow(plant, 0.05 + i * 0.05));
+    if (motionOK() && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        growAll();
+      }, { threshold: 0.2 });
+      observer.observe(nightFlowers);
+    } else {
+      growAll();
+    }
+
+    const flies = night.querySelector('[data-night-fireflies]');
+    if (flies && motionOK()) addFireflies(flies, 16, '%');
+
+    // Hovering Email bursts a little bouquet out of the button (petals + tiny flowers that fly out and fade)
+    const email = night.querySelector('[data-bouquet-burst]');
+    let lastBurst = 0;
+    email?.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse' || !motionOK() || performance.now() - lastBurst < 1100) return;
+      lastBurst = performance.now();
+      bouquetBurst(email);
+    });
+  }
+
+  const BURST_SPECIES = ['tulip', 'daisy', 'cherry', 'sunflower', 'cosmos', 'sampaguita', 'peony'];
+  function bouquetBurst(el) {
+    const box = el.getBoundingClientRect();
+    const cx = box.left + box.width * 0.5;
+    const cy = box.top + box.height * 0.4;
+    const layer = getPetalLayer();
+    for (let i = 0; i < 8; i++) {
+      const angle = (-165 + (150 / 7) * i + rand(-8, 8)) * (Math.PI / 180);
+      const dist = rand(80, 150);
+      const tx = cx + Math.cos(angle) * dist * 1.25;
+      const ty = cy + Math.sin(angle) * dist;
+      if (i % 2) {
+        flyPetal(cx, cy, tx, ty, { duration: rand(800, 1100) });
+        continue;
+      }
+      const species = pick(BURST_SPECIES);
+      const size = rand(22, 34);
+      const bloom = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      bloom.setAttribute('viewBox', '0 0 100 100');
+      bloom.setAttribute('class', `burst-bloom sp-${species}`);
+      bloom.style.cssText = `width:${size}px;height:${size}px;margin:${-size / 2}px 0 0 ${-size / 2}px`;
+      bloom.innerHTML = `<use href="#fl-${species}"/>`;
+      layer.appendChild(bloom);
+      const spin = rand(-200, 200);
+      bloom.animate([
+        { transform: `translate(${cx}px, ${cy}px) scale(.2) rotate(0deg)`, opacity: 1 },
+        { transform: `translate(${(cx + tx) / 2}px, ${(cy + ty) / 2 - 20}px) scale(1.1) rotate(${spin / 2}deg)`, opacity: 1, offset: 0.45 },
+        { transform: `translate(${tx}px, ${ty + 30}px) scale(.8) rotate(${spin}deg)`, opacity: 0 }
+      ], { duration: rand(950, 1250), easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }).finished.catch(() => {}).finally(() => bloom.remove());
+    }
+  }
+
+  // Easter egg: the glowing sampaguita (the national flower) says hello
+  let mabuhayTimer = 0;
+  function mabuhay(plant) {
+    const bubble = night?.querySelector('[data-mabuhay]');
+    if (!bubble) return;
+    const garden = bubble.parentElement.getBoundingClientRect();
+    const head = plant.querySelector('.plant__head').getBoundingClientRect();
+    bubble.style.setProperty('--egg-x', `${(head.left + head.width * 0.6 - garden.left).toFixed(0)}px`);
+    bubble.style.setProperty('--egg-y', `${(garden.bottom - head.top + 6).toFixed(0)}px`);
+    bubble.classList.remove('is-on');
+    void bubble.offsetWidth;
+    bubble.classList.add('is-on');
+    window.clearTimeout(mabuhayTimer);
+    mabuhayTimer = window.setTimeout(() => bubble.classList.remove('is-on'), 2600);
+  }
+
   /* ---------- Scroll: sky parallax + flowers sway with scroll velocity ---------- */
   function setupScroll(swayZones) {
     hero.querySelectorAll('[data-speed]').forEach((el) => el.style.setProperty('--speed', el.dataset.speed));
@@ -612,7 +757,12 @@
       return;
     }
     const head = target.closest('.plant__head');
-    if (head) { boop(head.closest('.plant')); return; }
+    if (head) {
+      const plant = head.closest('.plant');
+      boop(plant);
+      if (plant?.dataset.egg) mabuhay(plant);
+      return;
+    }
     const letter = target.closest('.hl__ch');
     if (letter) { sproutLetter(letter); return; }
     if (arch.contains(target)) { petalShower(); return; }
@@ -636,10 +786,13 @@
   plantArchGarden();
   makeReactive(hero, [bed, archBack, archFront]);
   makeReactive(document, [plantedLayer]);
+  if (night) makeReactive(night, [nightFlowers]);
   plantSprouts();
   setupFireflies();
   setupCursor();
   setupArchTilt();
-  setupScroll([bed, archBack, archFront, sproutRow, plantedLayer]);
+  setupBouquet();
+  setupNight();
+  setupScroll([bed, archBack, archFront, sproutRow, plantedLayer, nightFlowers]);
   setupCritters();
 })();

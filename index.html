@@ -273,7 +273,7 @@
 
     <section class="card section-card about-garden" id="about" aria-labelledby="aboutTitle">
       <div class="about-garden__intro">
-        <div class="section-heading">
+        <div class="section-heading sh sh--squiggle">
           <p class="eyebrow">A LITTLE ABOUT ME</p>
           <h2 class="card__title" id="aboutTitle">About</h2>
         </div>
@@ -291,42 +291,105 @@
       <div class="sprout-row" aria-hidden="true" data-sprouts></div>
     </section>
 
-    <section class="card section-card" id="skills" aria-labelledby="skillsTitle">
-      <div class="section-heading">
+    <section class="section-card skills-garden" id="skills" aria-labelledby="skillsTitle">
+      <header class="section-heading sh sh--center">
+        <span class="sh__sprig" aria-hidden="true">
+          <svg class="sh__sprig-flower sp-tulip" viewBox="0 0 100 100"><use href="#fl-tulip"/></svg>
+          <svg class="sh__sprig-flower sp-sunflower" viewBox="0 0 100 100"><use href="#fl-sunflower"/></svg>
+          <svg class="sh__sprig-flower sp-hibiscus" viewBox="0 0 100 100"><use href="#fl-hibiscus"/></svg>
+          <svg class="sh__sprig-flower sp-lavender" viewBox="0 0 100 100"><use href="#fl-lavender"/></svg>
+        </span>
         <p class="eyebrow">WHAT I WORK WITH</p>
         <h2 class="card__title" id="skillsTitle">Skills &amp; Tools</h2>
-      </div>
-      <div class="skills-grid">
-        <div class="skills__panel">
-          <h3 class="skills__group-title">UI/UX Design</h3>
-          <ul class="skills">
-            <li>Figma</li><li>Wireframing</li><li>Prototyping</li><li>Visual hierarchy</li>
-            <li>Responsive UI design</li><li>Accessibility basics</li><li>WordPress</li><li>Framer</li>
+        <p class="section-heading__description">One flower for each skill set. Bigger blooms are my core skills. Tap a flower to open or close it.</p>
+      </header>
+
+      <ul class="bq-legend" aria-label="Key">
+        <li><span class="sk sk--core sk--sample" aria-hidden="true"><svg class="sk__icon sp-tulip" viewBox="0 0 100 100"><use href="#fl-tulip"/></svg></span>Large bloom: core skill</li>
+        <li><span class="sk sk--mid sk--sample" aria-hidden="true"><svg class="sk__icon sp-tulip" viewBox="0 0 100 100"><use href="#fl-tulip"/></svg></span>Flower: working knowledge</li>
+        <li><span class="sk sk--bud sk--sample" aria-hidden="true"><svg class="sk__icon" viewBox="0 0 60 30"><use href="#leaf"/></svg></span>Bud: tools I use</li>
+      </ul>
+
+      <div class="bouquet" data-bouquet>
+        <div class="bq__group bq__group--uiux sp-tulip" data-bq-group>
+          <h3 class="bq__name">
+            <button class="bq__head" type="button" aria-expanded="true" aria-controls="bq-uiux">
+              <svg class="bq__bloom" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>
+              <span class="bq__tag">UI/UX Design</span>
+            </button>
+          </h3>
+          <ul class="bq__skills" id="bq-uiux">
+            <li class="sk sk--core"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>Figma<span class="sr-only">, core skill</span></li>
+            <li class="sk sk--core"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>Prototyping<span class="sr-only">, core skill</span></li>
+            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>Wireframing</li>
+            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>Visual hierarchy</li>
+            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>Responsive UI design</li>
+            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>Accessibility basics</li>
+            <li class="sk sk--bud"><svg class="sk__icon" viewBox="0 0 60 30" aria-hidden="true"><use href="#leaf"/></svg>WordPress<span class="sr-only">, tool</span></li>
+            <li class="sk sk--bud"><svg class="sk__icon" viewBox="0 0 60 30" aria-hidden="true"><use href="#leaf"/></svg>Framer<span class="sr-only">, tool</span></li>
           </ul>
         </div>
-        <div class="skills__panel">
-          <h3 class="skills__group-title">Frontend Development</h3>
-          <ul class="skills">
-            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Svelte</li><li>SvelteKit</li><li>Responsive layouts</li>
+
+        <div class="bq__group bq__group--front sp-sunflower" data-bq-group>
+          <h3 class="bq__name">
+            <button class="bq__head" type="button" aria-expanded="true" aria-controls="bq-front">
+              <svg class="bq__bloom" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>
+              <span class="bq__tag">Frontend Development</span>
+            </button>
+          </h3>
+          <ul class="bq__skills" id="bq-front">
+            <li class="sk sk--core"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>JavaScript<span class="sr-only">, core skill</span></li>
+            <li class="sk sk--core"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>SvelteKit<span class="sr-only">, core skill</span></li>
+            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>HTML</li>
+            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>CSS</li>
+            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>Svelte</li>
+            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>Responsive layouts</li>
           </ul>
         </div>
-        <div class="skills__panel">
-          <h3 class="skills__group-title">Backend &amp; Database</h3>
-          <ul class="skills">
-            <li>Node.js</li><li>MySQL</li><li>PostgreSQL</li>
+
+        <div class="bq__group bq__group--back sp-hibiscus" data-bq-group>
+          <h3 class="bq__name">
+            <button class="bq__head" type="button" aria-expanded="true" aria-controls="bq-back">
+              <svg class="bq__bloom" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-hibiscus"/></svg>
+              <span class="bq__tag">Backend &amp; Database</span>
+            </button>
+          </h3>
+          <ul class="bq__skills" id="bq-back">
+            <li class="sk sk--core"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-hibiscus"/></svg>Node.js<span class="sr-only">, core skill</span></li>
+            <li class="sk sk--core"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-hibiscus"/></svg>PostgreSQL<span class="sr-only">, core skill</span></li>
+            <li class="sk sk--core"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-hibiscus"/></svg>MySQL<span class="sr-only">, core skill</span></li>
           </ul>
         </div>
-        <div class="skills__panel">
-          <h3 class="skills__group-title">Development Tools</h3>
-          <ul class="skills">
-            <li>VS Code</li><li>Git</li><li>GitHub</li><li>Chrome DevTools</li><li>Aiven</li><li>HeidiSQL</li><li>Vercel</li><li>Render</li><li>Netlify</li>
+
+        <div class="bq__group bq__group--tools sp-lavender" data-bq-group>
+          <h3 class="bq__name">
+            <button class="bq__head" type="button" aria-expanded="true" aria-controls="bq-tools">
+              <svg class="bq__bloom" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-lavender"/></svg>
+              <span class="bq__tag">Development Tools</span>
+            </button>
+          </h3>
+          <ul class="bq__skills" id="bq-tools">
+            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-lavender"/></svg>Git</li>
+            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-lavender"/></svg>GitHub</li>
+            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-lavender"/></svg>Vercel</li>
+            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-lavender"/></svg>Chrome DevTools</li>
+            <li class="sk sk--bud"><svg class="sk__icon" viewBox="0 0 60 30" aria-hidden="true"><use href="#leaf"/></svg>VS Code<span class="sr-only">, tool</span></li>
+            <li class="sk sk--bud"><svg class="sk__icon" viewBox="0 0 60 30" aria-hidden="true"><use href="#leaf"/></svg>HeidiSQL<span class="sr-only">, tool</span></li>
+            <li class="sk sk--bud"><svg class="sk__icon" viewBox="0 0 60 30" aria-hidden="true"><use href="#leaf"/></svg>Aiven<span class="sr-only">, tool</span></li>
+            <li class="sk sk--bud"><svg class="sk__icon" viewBox="0 0 60 30" aria-hidden="true"><use href="#leaf"/></svg>Render<span class="sr-only">, tool</span></li>
+            <li class="sk sk--bud"><svg class="sk__icon" viewBox="0 0 60 30" aria-hidden="true"><use href="#leaf"/></svg>Netlify<span class="sr-only">, tool</span></li>
           </ul>
+        </div>
+
+        <div class="bq__wrap" aria-hidden="true">
+          <svg class="bq__stems" viewBox="0 0 1000 170" preserveAspectRatio="none"><path d="M115 0C115 60 330 120 478 165"/><path d="M372 0C372 70 450 130 492 165"/><path d="M628 0C628 70 550 130 508 165"/><path d="M885 0C885 60 670 120 522 165"/><path class="bq__stems-leaf" d="M232 84C246 62 276 58 290 62C282 82 256 92 232 84Z"/><path class="bq__stems-leaf" d="M770 84C756 62 726 58 712 62C720 82 746 92 770 84Z"/></svg>
+          <svg class="bq__paper" viewBox="0 0 200 150"><path class="bq__paper-back" d="M20 18L100 146L180 18C150 30 50 30 20 18Z"/><path class="bq__paper-front" d="M8 34C60 52 140 52 192 34L112 146H88Z"/><path class="bq__paper-fold" d="M60 60L96 140M140 60L104 140"/><g class="bq__bow"><path d="M100 70C80 48 52 54 58 74C64 92 88 82 100 74Z"/><path d="M100 70C120 48 148 54 142 74C136 92 112 82 100 74Z"/><path d="M96 76L80 112L92 108L98 80M104 76L120 112L108 108L102 80"/><circle cx="100" cy="72" r="8"/></g></svg>
         </div>
       </div>
     </section>
 
     <section class="card section-card" id="projects" aria-labelledby="projectsTitle">
-      <div class="section-heading">
+      <div class="section-heading sh sh--doodle">
         <p class="eyebrow">SELECTED WORK</p>
         <h2 class="card__title" id="projectsTitle">Featured Projects</h2>
         <p class="section-heading__description">A closer look at the interfaces and systems I’ve designed and built.</p>
@@ -436,7 +499,7 @@
     </section>
 
     <section class="card section-card ui-designs" id="designs" aria-labelledby="designsTitle">
-      <div class="section-heading">
+      <div class="section-heading sh sh--tag">
         <p class="eyebrow">THE CREATIVE PLAYGROUND</p>
         <h2 class="card__title" id="designsTitle">UI Lab</h2>
         <p class="section-heading__description">A hands-on collection of interface explorations. Move through the canvas to explore the screens.</p>
@@ -465,7 +528,7 @@
     </section>
 
     <section class="card section-card" id="process" aria-labelledby="processTitle">
-      <div class="section-heading">
+      <div class="section-heading sh sh--split">
         <p class="eyebrow">HOW I APPROACH A PROJECT</p>
         <h2 class="card__title" id="processTitle">Design &amp; Development Process</h2>
         <p class="section-heading__description">A flexible framework I adapt to the scope and needs of each project.</p>
@@ -479,19 +542,44 @@
       </ol>
     </section>
 
-    <section class="card section-card contact-section" id="contact" aria-labelledby="contactTitle">
+    <section class="card section-card contact-section contact-night" id="contact" aria-labelledby="contactTitle" data-night>
+      <div class="night__sky" aria-hidden="true">
+        <span class="night__glow"></span>
+        <span class="night__moon"></span>
+        <span class="night__petal" style="--px:3%;--pd:13s;--pdl:-2s;--ps:30px;--pc:#F9C3D0"></span>
+        <span class="night__petal" style="--px:46%;--pd:16s;--pdl:-9s;--ps:24px;--pc:#FFFFFF"></span>
+        <span class="night__petal" style="--px:54%;--pd:12s;--pdl:-5s;--ps:34px;--pc:#F38DA8"></span>
+        <span class="night__petal" style="--px:63%;--pd:15s;--pdl:-12s;--ps:26px;--pc:#E2B6F2"></span>
+        <span class="night__petal" style="--px:93%;--pd:14s;--pdl:-1s;--ps:30px;--pc:#FAD0DC"></span>
+        <span class="night__petal" style="--px:98%;--pd:17s;--pdl:-7s;--ps:24px;--pc:#F7C948"></span>
+        <div class="night__fireflies" data-night-fireflies></div>
+      </div>
+
+      <figure class="contact-photo" aria-hidden="true">
+        <span class="contact-photo__frame"><img src="images/kyy.jpeg" alt="" width="512" height="512" loading="lazy" decoding="async"></span>
+        <svg class="contact-photo__wave" viewBox="0 0 48 48"><g class="contact-photo__hand"><path d="M17 40c-5-3-9-9-10-14-.5-2 1.6-3 3-1.6l4 4.6V10.5c0-1.8 3-1.8 3 0V22h1V7.5c0-1.8 3-1.8 3 0V22h1V9.5c0-1.8 3-1.8 3 0V23h1v-9c0-1.8 3-1.8 3 0V28c0 7-4 12.6-11 12Z"/></g><path class="contact-photo__lines" d="M36 8c3 1.4 5 3.6 6 6.4M38 3.6c4 2 6.8 5 8 9"/></svg>
+      </figure>
+
       <div class="contact-section__copy">
-        <p class="contact-section__availability"><span aria-hidden="true"></span>Open to opportunities</p>
-        <h2 class="card__title" id="contactTitle">Have a project in mind?<br>Let's make it happen.</h2>
+        <div class="contact-status">
+          <p class="contact-section__availability"><span aria-hidden="true"></span>Open to opportunities</p>
+          <!-- EDIT ME: change the reply-time line below to whatever is true for you. -->
+          <p class="contact-status__reply">Usually replies within a day</p>
+        </div>
+        <h2 class="card__title" id="contactTitle"><span class="contact-title__line">Have a project in mind?</span><br><span class="contact-title__line">Let's make it happen.</span></h2>
         <p>I'm interested in UI/UX design, frontend development, and meaningful collaborations. Let's connect and create something great.</p>
       </div>
+
       <div class="contact-links">
-        <a class="contact-action contact-action--primary" href="mailto:jinkysuson09@gmail.com">
+        <a class="contact-action contact-action--primary" href="mailto:jinkysuson09@gmail.com" data-bouquet-burst>
           <svg class="contact-action__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h16.5v12.5H3.75zM4.5 6.5l7.5 6 7.5-6"/></svg>
-          <span>Email Me</span>
+          <span class="contact-action__label">
+            <span>Email Me</span>
+            <span class="contact-action__sub">jinkysuson09@gmail.com</span>
+          </span>
           <span class="contact-action__arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="contact-action" href="https://wa.me/639855162530" target="_blank" rel="noopener noreferrer">
+        <a class="contact-action contact-action--whatsapp" href="https://wa.me/639855162530" target="_blank" rel="noopener noreferrer">
           <svg class="contact-action__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.6.7-.5 1-.2l1 1.4c.2.3.1.6-.2.9l-.6.6c.5 1 1.3 1.8 2.4 2.3l.6-.6c.3-.3.6-.4.9-.2l1.4 1c.3.2.4.7.1 1-.5.7-1.2 1-2 .8-2.8-.7-5-2.9-5.7-5.7-.2-.6.2-1 .9-1.3Z"/></svg>
           <span>WhatsApp</span>
           <span class="contact-action__arrow" aria-hidden="true">↗</span>
@@ -501,6 +589,7 @@
             <svg class="contact-action__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.75v11.5m-4.25-4.25L12 15.75l4.25-4.75M4.75 17v3.25h14.5V17"/></svg>
             <span>Download Resume</span>
             <span class="contact-action__arrow" aria-hidden="true">↓</span>
+            <span class="cv-dangle" aria-hidden="true"><span class="cv-dangle__tag"></span><span class="cv-dangle__tag"></span></span>
           </button>
           <div class="cv-menu" id="cvMenu" aria-label="Choose a resume to download" aria-hidden="true">
             <a class="cv-menu__option" href="assets/UI-UX-Designer-CV.pdf" download="Jinky-Suson-UI-UX-Designer-Resume.pdf">
@@ -513,6 +602,12 @@
             </a>
           </div>
         </div>
+      </div>
+
+      <div class="night__garden" aria-hidden="true">
+        <div class="night__flowers" data-night-flowers></div>
+        <svg class="night__grass" viewBox="0 0 1440 70" preserveAspectRatio="none"><path class="night__grass-fill" d="M0 22C120 8 240 30 380 18C520 6 640 28 800 16C960 4 1100 26 1240 14C1330 7 1400 12 1440 10V70H0Z"/><path class="night__grass-line" d="M0 22C120 8 240 30 380 18C520 6 640 28 800 16C960 4 1100 26 1240 14C1330 7 1400 12 1440 10"/></svg>
+        <span class="mabuhay" data-mabuhay>Mabuhay!</span>
       </div>
     </section>
   </main>

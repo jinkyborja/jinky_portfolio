@@ -116,7 +116,6 @@ body.garden-page { overflow-x: clip; }
 /* Shared section look (sections other than the hero get their redesign later) */
 .garden-page .section-card { border: 1.5px solid var(--border); border-radius: 36px; padding: clamp(24px, 5vw, 56px); }
 .garden-page .eyebrow { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; }
-.garden-page .card__title { font-size: clamp(34px, 4.6vw, 54px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.04; }
 
 /* ==========================================================================
    BUTTONS: wiggle on hover, squish on press, flowers pop out
@@ -207,7 +206,7 @@ body.garden-page { overflow-x: clip; }
 .garden-hero .hero__title {
   max-width: none;
   color: var(--text);
-  font-size: clamp(44px, 5.9vw, 92px);
+  font-size: var(--fs-h1);
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: .98;
@@ -507,6 +506,7 @@ body.garden-page { overflow-x: clip; }
   box-shadow: inset 0 0 0 1px rgba(59, 42, 63, .28);
   will-change: transform, opacity;
 }
+.burst-bloom { position: absolute; left: 0; top: 0; overflow: visible; --fl-w: 1.1px; will-change: transform, opacity; }
 .garden-petal--sm { width: 8px; height: 10px; margin: -5px 0 0 -4px; }
 
 .garden-toast {
@@ -627,6 +627,479 @@ html[data-intro].is-skipping .garden-intro, html[data-intro].is-skipping .garden
 .sprout-row .plant { --ground-offset: 18px; }
 
 /* ==========================================================================
+   HIERARCHY SYSTEM: one type scale for the whole page.
+   H1 (hero) > display (contact) > H2 sections (~60% of H1) > H3 cards (~50% of H2) > body.
+   ========================================================================== */
+:root {
+  --fs-h1: clamp(46px, 5.9vw, 92px);
+  --fs-display: clamp(40px, 4.8vw, 72px);
+  --fs-h2: clamp(34px, 3.7vw, 56px);
+  --fs-h3: clamp(20px, 1.75vw, 26px);
+  --fs-lead: clamp(18px, 1.35vw, 20px);
+  --fs-body: clamp(16px, 1.15vw, 17px);
+  --fs-label: 14px;
+  --lh-body: 1.65;
+  --measure: 65ch;
+}
+.garden-page .card__title { font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.025em; line-height: 1.04; }
+.garden-page .contact-section .card__title { font-size: var(--fs-display); }
+.garden-page .project__title, .garden-page .process-list h3 { font-size: var(--fs-h3); line-height: 1.15; letter-spacing: -0.01em; }
+.garden-page .section-heading__description, .garden-page .about__text, .garden-page .project__description,
+.garden-page .process-list p, .garden-page .contact-section__copy p { font-size: var(--fs-body); line-height: var(--lh-body); max-width: var(--measure); }
+.garden-page .section-heading__description { margin-top: 14px; color: var(--text-dim); }
+.about-garden .about__text:first-child { font-size: var(--fs-lead); }
+
+/* ---------- Section headers: one system, five treatments ---------- */
+.garden-page .sh { position: relative; margin-bottom: clamp(28px, 4vw, 48px); }
+.garden-page .sh .eyebrow { margin-bottom: 12px; }
+
+/* Centred, crowned with a little sprig of flowers (Skills) */
+.sh--center { display: grid; justify-items: center; text-align: center; }
+.sh--center .section-heading__description { margin-inline: auto; max-width: 52ch; }
+.sh__sprig { display: flex; align-items: flex-end; margin-bottom: 14px; }
+.sh__sprig-flower { width: 36px; height: 36px; margin: 0 -3px; --fl-w: 1.1px; transition: rotate var(--dur-l) var(--ease-pop), translate var(--dur-m) var(--ease-pop); }
+.sh__sprig-flower:nth-child(1) { rotate: -24deg; translate: 0 6px; }
+.sh__sprig-flower:nth-child(2) { rotate: -6deg; width: 44px; height: 44px; }
+.sh__sprig-flower:nth-child(3) { rotate: 8deg; width: 42px; height: 42px; }
+.sh__sprig-flower:nth-child(4) { rotate: 24deg; translate: 0 6px; }
+@media (hover: hover) { .sh--center:hover .sh__sprig-flower { translate: 0 -4px; } .sh--center:hover .sh__sprig-flower:nth-child(even) { rotate: 20deg; } }
+
+/* Left-aligned with a wavy hand-drawn underline (About) */
+.sh--squiggle .card__title::after {
+  content: ''; display: block; width: 2.6em; height: .2em; margin-top: .14em;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cpath d='M0 5Q6 0 12 5T24 5' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") left center / .5em 100% repeat-x;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cpath d='M0 5Q6 0 12 5T24 5' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") left center / .5em 100% repeat-x;
+}
+
+/* Left-aligned with a curly arrow doodle pointing at the work (Projects) */
+.sh--doodle { padding-right: clamp(0px, 12vw, 150px); }
+.sh--doodle::after {
+  content: ''; position: absolute; right: 0; bottom: -18px; width: clamp(70px, 9vw, 120px); aspect-ratio: 120 / 90;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cpath d='M6 14C40 2 74 10 72 34C70 52 46 54 48 38C50 22 78 26 88 46C96 62 96 72 92 84M80 72L92 85L104 72' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90'%3E%3Cpath d='M6 14C40 2 74 10 72 34C70 52 46 54 48 38C50 22 78 26 88 46C96 62 96 72 92 84M80 72L92 85L104 72' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* A rotated, handwritten label instead of the eyebrow (UI Lab) */
+.sh--tag .eyebrow {
+  display: inline-block; padding: 4px 14px 6px;
+  border: 1.5px solid var(--border-strong); border-radius: 8px;
+  background: var(--butter); color: var(--on-petal);
+  font-family: 'Fraunces', Georgia, serif; font-size: 20px; font-style: italic; font-weight: 600; letter-spacing: 0; text-transform: lowercase;
+  rotate: -4deg;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--border-strong) 18%, transparent);
+}
+
+/* Split: title on the left, description on the right (Process) */
+.sh--split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "eyebrow ." "title desc"; align-items: end; column-gap: clamp(24px, 5vw, 72px); }
+.sh--split .eyebrow { grid-area: eyebrow; }
+.sh--split .card__title { grid-area: title; }
+.sh--split .section-heading__description { grid-area: desc; margin: 0; }
+
+/* ==========================================================================
+   SKILLS: "The Bouquet" (a full-bleed sage band with wavy edges)
+   ========================================================================== */
+.garden-page .section-card.skills-garden {
+  --band: color-mix(in srgb, var(--sage) 72%, var(--bg));
+  position: relative;
+  width: 100vw;
+  max-width: none;
+  margin: 32px 0 32px calc(50% - 50vw);
+  padding: clamp(48px, 6vw, 80px) max(20px, calc((100vw - 1200px) / 2)) clamp(40px, 5vw, 64px);
+  border: 0;
+  border-radius: 0;
+  background: var(--band);
+  box-shadow: none;
+}
+.skills-garden::before, .skills-garden::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 40px;
+  background: var(--band);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C40 4 80 4 120 20S200 38 240 22V40Z'/%3E%3C/svg%3E") left top / 240px 40px repeat-x;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C40 4 80 4 120 20S200 38 240 22V40Z'/%3E%3C/svg%3E") left top / 240px 40px repeat-x;
+  pointer-events: none;
+}
+.skills-garden::before { top: -39px; }
+.skills-garden::after { bottom: -39px; scale: 1 -1; -webkit-mask-position: 90px top; mask-position: 90px top; }
+
+.bq-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: calc(clamp(28px, 4vw, 48px) * -.45) 0 clamp(28px, 4vw, 48px); padding: 0; list-style: none; color: var(--text-dim); font-size: var(--fs-label); font-weight: 600; }
+.bq-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.sk.sk--sample { padding: 0; border: 0; background: none; box-shadow: none; rotate: 0deg; }
+
+.bouquet { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: clamp(14px, 2.2vw, 32px); max-width: 1200px; margin: 0 auto; padding-bottom: 128px; transform-origin: 50% 100%; }
+.bouquet.is-shaking { animation: wiggle var(--dur-l) var(--ease-pop); }
+
+.bq__group { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; padding-top: var(--dome, 0px); }
+.bq__head { rotate: var(--fan, 0deg); transform-origin: 50% 100%; }
+.bq__group--uiux  { --fan: -6deg;   --dome: 44px; --tag-bg: var(--blush); }
+.bq__group--front { --fan: -2deg;   --dome: 0px;  --tag-bg: var(--butter); }
+.bq__group--back  { --fan: 2deg;    --dome: 0px;  --tag-bg: var(--surface); }
+.bq__group--tools { --fan: 6deg;    --dome: 44px; --tag-bg: var(--lavender); }
+/* Each group's stem runs from its bloom down into the bouquet wrap */
+.bq__group::before { content: ''; position: absolute; z-index: -1; left: 50%; top: calc(var(--dome) + 60px); bottom: -2px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--stem); }
+
+.bq__name { margin: 0; font-size: inherit; }
+.bq__head { display: grid; justify-items: center; gap: 8px; padding: 4px 6px 6px; border: 0; border-radius: 22px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.bq__bloom { width: clamp(88px, 9vw, 128px); height: clamp(88px, 9vw, 128px); overflow: visible; --fl-w: 1.6px; filter: drop-shadow(0 5px 0 rgba(59, 42, 63, .08)); transition: scale var(--dur-l) var(--ease-pop), rotate var(--dur-l) var(--ease-pop); }
+.bq__tag {
+  display: inline-block; max-width: 100%; padding: 5px 16px 6px;
+  border: 1.5px solid var(--border-strong); border-radius: 12px;
+  background: var(--tag-bg); color: var(--on-petal);
+  font-family: 'Fraunces', Georgia, serif; font-size: clamp(19px, 1.6vw, 23px); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; text-align: center; white-space: nowrap;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--border-strong) 18%, transparent);
+  rotate: -2deg;
+  transition: rotate var(--dur-s) var(--ease-pop);
+}
+.bq__group:nth-child(even) .bq__tag { rotate: 2deg; }
+.bq__group--front .bq__tag { rotate: -3deg; }
+.bq__group--back .bq__tag { rotate: 2.5deg; }
+
+/* Skill pills: three tiers, clearly different in size and weight */
+.bq__skills { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 10px 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.sk {
+  --k: 0;
+  display: inline-flex; align-items: center; gap: 8px;
+  border-radius: 999px;
+  color: var(--text); font-weight: 600; line-height: 1.2; white-space: nowrap;
+  rotate: var(--tilt, 0deg);
+  transition: opacity var(--dur-s) var(--ease-soft) calc(var(--k) * 45ms), transform var(--dur-m) var(--ease-pop) calc(var(--k) * 45ms), visibility 0s linear 0s;
+}
+.sk:nth-child(odd) { --tilt: -1.5deg; }
+.sk:nth-child(even) { --tilt: 1.5deg; }
+.sk__icon { flex: none; overflow: visible; transition: rotate var(--dur-l) var(--ease-pop), scale var(--dur-s) var(--ease-pop); }
+.sk--core { padding: 7px 18px 7px 7px; border: 1.5px solid var(--border-strong); background: var(--surface); font-size: 17px; font-weight: 700; box-shadow: 0 3px 0 color-mix(in srgb, var(--border-strong) 20%, transparent); }
+.sk--core .sk__icon { width: 34px; height: 34px; --fl-w: 1.2px; }
+.sk--mid { padding: 5px 14px 5px 6px; border: 1.5px solid color-mix(in srgb, var(--border-strong) 30%, transparent); background: var(--surface); font-size: 15px; }
+.sk--mid .sk__icon { width: 22px; height: 22px; --fl-w: 1px; }
+.sk--bud { padding: 4px 12px 4px 8px; border: 1.5px dashed color-mix(in srgb, var(--border-strong) 45%, transparent); background: color-mix(in srgb, var(--surface) 45%, transparent); color: var(--text); font-size: 14px; font-weight: 500; }
+.sk--bud .sk__icon { width: 20px; height: 10px; --fl-w: 1px; }
+
+/* Closed: the flower folds into a bud and its skills tuck back inside */
+.bq__group.is-closed .bq__bloom { scale: .52; rotate: -48deg; }
+.bq__group.is-closed .sk { opacity: 0; visibility: hidden; transform: translateY(-48px) scale(.3); transition: opacity var(--dur-xs) var(--ease-soft), transform var(--dur-s) var(--ease-soft), visibility 0s linear var(--dur-s); }
+
+@media (hover: hover) {
+  .bq__head:hover .bq__bloom { rotate: 16deg; scale: 1.08; }
+  .bq__group.is-closed .bq__head:hover .bq__bloom { rotate: -30deg; scale: .62; }
+  .bq__head:hover .bq__tag { rotate: 0deg; }
+  .bq__group:hover .sk:nth-child(odd) { transform: translateY(-5px); }
+  .bq__group:hover .sk:nth-child(even) { transform: translateY(3px); }
+  .bq__group .sk:hover { transform: translateY(-7px) scale(1.06); transition-delay: 0s; }
+  .sk:hover .sk__icon { rotate: 160deg; scale: 1.2; }
+  .sk--bud:hover .sk__icon { rotate: -20deg; }
+}
+.bq__head:focus-visible .bq__bloom { rotate: 16deg; scale: 1.08; }
+.bq__group.is-closed .bq__head:focus-visible .bq__bloom { rotate: -30deg; scale: .62; }
+
+/* Stems gathered into kraft paper with a bow */
+.bq__wrap { position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: 128px; pointer-events: none; }
+.bq__stems { position: absolute; left: 0; top: 0; width: 100%; height: 110px; overflow: visible; fill: none; stroke: var(--stem); stroke-width: 3; stroke-linecap: round; }
+.bq__stems path { vector-effect: non-scaling-stroke; }
+.bq__stems .bq__stems-leaf { fill: var(--leaf); stroke: var(--fl-line); stroke-width: 1.3; }
+.bq__paper { position: absolute; left: 50%; bottom: -18px; width: 180px; height: 135px; margin-left: -90px; overflow: visible; }
+.bq__paper path, .bq__paper circle { stroke: var(--fl-line); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.bq__paper-back { fill: #DCC19B; }
+.bq__paper-front { fill: #EED9B8; }
+.bq__paper-fold { fill: none; opacity: .35; }
+.bq__bow path, .bq__bow circle { fill: #F38DA8; }
+.bq__bow { transform-origin: 100px 72px; transition: rotate var(--dur-l) var(--ease-pop); }
+.bouquet.is-shaking .bq__bow { rotate: 14deg; }
+[data-theme="dark"] .bq__paper-back { fill: #6B5843; }
+[data-theme="dark"] .bq__paper-front { fill: #85705A; }
+[data-theme="dark"] .bq__bow path, [data-theme="dark"] .bq__bow circle { fill: #D9708F; }
+
+@media (max-width: 760px) {
+  .sh--split { grid-template-columns: 1fr; grid-template-areas: "eyebrow" "title" "desc"; }
+  .sh--split .section-heading__description { margin-top: 14px; }
+  .sh--doodle { padding-right: 76px; }
+  .sh--doodle::after { width: 64px; bottom: -8px; }
+
+  .garden-page .section-card.skills-garden { padding-inline: 20px; }
+  .bq-legend { justify-content: flex-start; gap: 8px 18px; }
+  .sh--center { justify-items: start; text-align: left; }
+  .sh--center .section-heading__description { margin-inline: 0; }
+  .bouquet { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-bottom: 104px; }
+  .bq__group { align-items: flex-start; padding-top: 0; rotate: 0deg; }
+  .bq__group::before { left: 34px; top: 66px; bottom: -32px; }
+  .bq__group--tools::before { bottom: -64px; }
+  .bq__head { grid-auto-flow: column; align-items: center; justify-items: start; gap: 6px; padding: 0; }
+  .bq__bloom { width: 68px; height: 68px; }
+  .bq__skills { justify-content: flex-start; margin-top: 10px; padding-left: 72px; }
+  .bq__stems { display: none; }
+  .bq__paper { left: 34px; width: 112px; height: 84px; margin-left: -48px; bottom: -6px; }
+  .bq__head { rotate: 0deg; }
+}
+
+/* ==========================================================================
+   CONTACT: "Plant a Message", a moonlit garden at the end of the page.
+   Always a night palette (in light and dark themes); its grass runs into the footer.
+   ========================================================================== */
+.contact-night {
+  --n-1: #33244A;
+  --n-2: #1A2244;
+  --n-text: #FBF4EA;
+  --n-muted: #D6CCE2;
+  --n-pink: #F2A7C3;
+  --n-ink: #2A1530;
+  --n-grass: #24463B;
+  --n-grass-line: #4F7E69;
+  --n-pad-x: max(24px, calc((100vw - 1200px) / 2));
+}
+.garden-page .section-card.contact-night {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr);
+  grid-template-areas: "copy links" "garden garden";
+  align-items: center;
+  column-gap: clamp(32px, 6vw, 96px);
+  width: 100vw;
+  max-width: none;
+  margin: 64px 0 0 calc(50% - 50vw);
+  padding: clamp(84px, 8vw, 120px) var(--n-pad-x) 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 16% 30%, rgba(242, 167, 195, .16), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 88% 45%, rgba(130, 118, 230, .2), transparent 70%),
+    linear-gradient(180deg, var(--n-1) 0%, var(--n-2) 78%);
+  box-shadow: none;
+  color: var(--n-text);
+}
+/* Wavy top edge, the same colour as the top of the gradient */
+.contact-night::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -39px; height: 40px;
+  background: var(--n-1);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C40 4 80 4 120 20S200 38 240 22V40Z'/%3E%3C/svg%3E") 40px top / 240px 40px repeat-x;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C40 4 80 4 120 20S200 38 240 22V40Z'/%3E%3C/svg%3E") 40px top / 240px 40px repeat-x;
+  pointer-events: none;
+}
+.garden-page .page:has(.contact-night) { padding-bottom: 0; }
+
+/* ---------- Sky: moon, glow, big drifting petals, fireflies ---------- */
+.night__sky { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.night__moon {
+  position: absolute; top: 44px; left: 47%; width: 54px; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 36% 34%, #FFF9EA 0 40%, #F1E3C0 100%);
+  box-shadow: 0 0 40px 10px rgba(255, 236, 190, .2), 0 0 120px 40px rgba(255, 236, 190, .07);
+}
+.night__moon::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 62% 58%, rgba(196, 176, 130, .35) 0 9%, transparent 10%), radial-gradient(circle at 40% 66%, rgba(196, 176, 130, .3) 0 6%, transparent 7%); }
+.night__petal {
+  position: absolute; top: -50px; left: var(--px);
+  width: var(--ps); height: calc(var(--ps) * 1.25);
+  border-radius: 80% 0 80% 0;
+  background: var(--pc);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--pc) 55%, transparent), inset 0 0 0 1.5px rgba(42, 21, 48, .18);
+  opacity: 0;
+  animation: night-petal var(--pd) linear var(--pdl) infinite;
+}
+@keyframes night-petal {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: .9; }
+  50% { transform: translate(70px, 230px) rotate(190deg); }
+  80% { opacity: .75; }
+  100% { transform: translate(-10px, 470px) rotate(380deg); opacity: 0; }
+}
+.night__fireflies { position: absolute; inset: 0; }
+:root .night__fireflies .firefly { animation-play-state: running; }
+
+/* ---------- Photo peeking over the top corner, with a waving hand ---------- */
+.contact-photo {
+  position: absolute; z-index: 4;
+  top: -62px; right: calc(var(--n-pad-x) + 12px);
+  width: 118px; margin: 0;
+  rotate: 6deg;
+  transition: rotate var(--dur-m) var(--ease-pop), translate var(--dur-m) var(--ease-pop);
+}
+.contact-photo__frame { display: block; aspect-ratio: 1; overflow: hidden; border: 5px solid var(--n-text); border-radius: 50%; background: var(--n-pink); box-shadow: 0 0 0 1.5px var(--n-ink), 0 12px 30px rgba(10, 8, 30, .35); }
+.contact-photo__frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 63% 30%; scale: 1.5; transform-origin: 63% 30%; }
+.contact-photo__wave { position: absolute; left: -38px; bottom: 2px; width: 46px; height: 46px; overflow: visible; fill: var(--n-pink); stroke: var(--n-ink); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.contact-photo__lines { fill: none; stroke: var(--n-text); stroke-width: 2.2; }
+.contact-photo__hand { transform-origin: 20px 40px; animation: hand-wave 2.6s var(--ease-soft) infinite; }
+@keyframes hand-wave { 0%, 55%, 100% { transform: rotate(0deg); } 62% { transform: rotate(-16deg); } 70% { transform: rotate(12deg); } 78% { transform: rotate(-12deg); } 86% { transform: rotate(8deg); } }
+@media (hover: hover) { .contact-photo:hover { rotate: -4deg; translate: 0 -6px; } }
+
+/* ---------- Copy: badge, headline (largest text here), body ---------- */
+.contact-night .contact-section__copy { grid-area: copy; position: relative; z-index: 2; max-width: none; min-width: 0; }
+.contact-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 26px; }
+.contact-night .contact-section__availability {
+  gap: 10px; margin: 0; padding: 7px 16px 7px 12px;
+  border: 1.5px solid rgba(127, 211, 154, .5); border-radius: 999px;
+  background: rgba(127, 211, 154, .14);
+  color: #E2F7E8; font-size: 13px; letter-spacing: .1em;
+}
+.contact-night .contact-section__availability span { position: relative; width: 12px; height: 12px; background: #7FD39A; box-shadow: 0 0 10px rgba(127, 211, 154, .8); }
+.contact-night .contact-section__availability span::after { content: ''; position: absolute; inset: -5px; border: 2px solid #7FD39A; border-radius: 50%; animation: pulse-ring 2s var(--ease-soft) infinite; }
+.contact-status__reply { margin: 0; color: var(--n-muted); font-size: 14px; font-weight: 500; }
+.contact-night .contact-section__copy .card__title {
+  max-width: none;
+  color: var(--n-text);
+  font-size: clamp(38px, 4vw, 60px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.contact-title__line { white-space: nowrap; }
+.contact-title__line + br + .contact-title__line { color: var(--n-pink); font-style: italic; font-weight: 500; }
+.contact-night .contact-section__copy > p:last-child { max-width: 52ch; margin: 22px 0 0; color: var(--n-muted); font-size: var(--fs-body); line-height: var(--lh-body); }
+
+/* ---------- Actions: one clear primary, one secondary, a tertiary resume tag ---------- */
+.contact-night .contact-links { grid-area: links; position: relative; z-index: 3; display: grid; gap: 14px; align-self: center; }
+.contact-night .contact-action {
+  position: relative;
+  min-height: 60px;
+  gap: 12px;
+  padding: 0 20px;
+  border-radius: 18px;
+  color: var(--n-text);
+  font-size: 16px;
+  font-weight: 700;
+  transition: translate var(--dur-s) var(--ease-pop), scale var(--dur-xs) var(--ease-pop), background-color var(--dur-xs) var(--ease-soft), border-color var(--dur-xs) var(--ease-soft), box-shadow var(--dur-xs) var(--ease-soft);
+}
+.contact-night .contact-action:hover { transform: none; translate: 0 -3px; }
+.contact-night .contact-action:focus-visible { outline: 3px solid var(--n-pink); outline-offset: 4px; }
+.contact-night .contact-action__icon { width: 22px; height: 22px; }
+.contact-night .contact-action__arrow { transition: translate var(--dur-s) var(--ease-pop); }
+.contact-night .contact-action:hover .contact-action__arrow { transform: none; translate: 3px -3px; }
+
+/* Primary: Email (filled, ~1.3x taller, shows the address) */
+.contact-night .contact-action--primary {
+  min-height: 80px;
+  padding: 0 26px 0 22px;
+  gap: 16px;
+  border: 2px solid var(--n-ink);
+  background: var(--n-pink);
+  color: var(--n-ink);
+  font-size: 21px;
+  font-weight: 800;
+  box-shadow: 0 6px 0 #A9566F, 0 20px 44px rgba(242, 167, 195, .22);
+}
+.contact-night .contact-action--primary:hover { border-color: var(--n-ink); background: #F6B8CF; box-shadow: 0 9px 0 #A9566F, 0 24px 50px rgba(242, 167, 195, .3); animation: wiggle var(--dur-m) var(--ease-pop); }
+.contact-night .contact-action--primary:active { scale: 1.04 .9; translate: 0 4px; box-shadow: 0 2px 0 #A9566F; }
+.contact-night .contact-action--primary .contact-action__icon { width: 28px; height: 28px; stroke-width: 1.8; }
+.contact-night .contact-action--primary .contact-action__arrow { font-size: 22px; }
+.contact-action__label { display: grid; gap: 2px; line-height: 1.15; }
+.contact-action__sub { color: #4A2440; font-size: 14px; font-weight: 600; letter-spacing: 0; }
+
+/* Secondary: WhatsApp (outlined) */
+.contact-night .contact-action--whatsapp { border: 1.5px solid rgba(251, 244, 234, .6); background: rgba(255, 255, 255, .04); }
+.contact-night .contact-action--whatsapp:hover { border-color: var(--n-text); background: rgba(255, 255, 255, .1); }
+.contact-night .contact-action--whatsapp:active { scale: 1.03 .93; }
+
+/* Tertiary: the resume toggle, with two little tags dangling from it */
+.contact-night .contact-cv { justify-self: start; width: auto; margin-top: 2px; }
+.contact-night .contact-action--cv {
+  width: auto; min-height: 44px; padding: 0 6px;
+  border: 0; border-radius: 10px; background: none;
+  color: var(--n-muted); font-size: 15px; font-weight: 600;
+  text-decoration: underline; text-decoration-style: dotted; text-decoration-color: rgba(214, 204, 226, .6); text-underline-offset: 5px;
+}
+.contact-night .contact-action--cv:hover { background: none; color: var(--n-text); translate: none; }
+.contact-night .contact-action--cv .contact-action__icon { width: 19px; height: 19px; }
+.cv-dangle { position: absolute; left: 100%; top: 6px; display: flex; gap: 6px; margin-left: 6px; pointer-events: none; }
+.cv-dangle__tag { position: relative; display: block; width: 16px; height: 22px; margin-top: 12px; border: 1.5px solid var(--n-ink); border-radius: 3px 3px 5px 5px; background: #EED9B8; transform-origin: 50% -12px; transition: rotate var(--dur-l) var(--ease-pop); }
+.cv-dangle__tag:nth-child(2) { margin-top: 18px; background: #F9C3D0; transform-origin: 50% -18px; }
+.cv-dangle__tag::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 1.5px; height: 13px; margin-left: -.75px; background: var(--n-muted); }
+.cv-dangle__tag:nth-child(2)::before { height: 19px; }
+.cv-dangle__tag::after { content: ''; position: absolute; left: 50%; top: 3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--n-ink); }
+@media (hover: hover) {
+  .contact-action--cv:hover .cv-dangle__tag { animation: tag-swing var(--dur-l) var(--ease-soft); }
+  .contact-action--cv:hover .cv-dangle__tag:nth-child(2) { animation-delay: 60ms; }
+}
+.contact-cv.is-open .cv-dangle { opacity: 0; transition: opacity var(--dur-xs); }
+@keyframes tag-swing { 20% { rotate: 16deg; } 45% { rotate: -11deg; } 70% { rotate: 6deg; } 100% { rotate: 0deg; } }
+
+/* The open menu: two labelled kraft tags hanging on strings */
+.contact-night .cv-menu {
+  top: calc(100% + 4px); left: 4px; right: auto;
+  display: flex; gap: 14px;
+  width: max-content; padding: 0;
+  border: 0; border-radius: 0; background: none; box-shadow: none;
+  transform: translateY(-14px) scale(.9);
+  transform-origin: top left;
+  transition: opacity var(--dur-xs) var(--ease-soft), transform var(--dur-m) var(--ease-pop), visibility 0s linear var(--dur-xs);
+}
+.contact-night .cv-menu.is-open { transform: none; }
+.contact-night .cv-menu__option {
+  position: relative;
+  min-height: 48px; margin-top: 20px; padding: 10px 16px 10px 14px;
+  border: 1.5px solid var(--n-ink); border-radius: 8px;
+  background: #EED9B8; color: var(--n-ink);
+  font-size: 14px; font-weight: 700;
+  box-shadow: 0 4px 0 rgba(10, 8, 30, .35);
+  transform-origin: 50% -20px;
+  rotate: -3deg;
+  transition: rotate var(--dur-l) var(--ease-pop), background-color var(--dur-xs);
+}
+.contact-night .cv-menu__option + .cv-menu__option { rotate: 2.5deg; margin-top: 30px; background: #F9C3D0; transform-origin: 50% -30px; }
+.contact-night .cv-menu__option::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 1.5px; height: 21px; margin-left: -.75px; background: var(--n-muted); }
+.contact-night .cv-menu__option + .cv-menu__option::before { height: 31px; }
+.contact-night .cv-menu__option::after { content: ''; position: absolute; left: 50%; top: 5px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--n-ink); }
+.contact-night .cv-menu__option:hover { background: #FFF3DF; color: var(--n-ink); animation: tag-swing var(--dur-l) var(--ease-soft); }
+.contact-night .cv-menu__option + .cv-menu__option:hover { background: #FCD9E4; }
+.contact-night .cv-menu__option:focus-visible { outline: 3px solid var(--n-pink); outline-offset: 3px; }
+.contact-night .cv-menu__option svg { width: 18px; height: 18px; }
+
+/* ---------- The flower row and grass, flowing into the footer ---------- */
+.night__garden { grid-area: garden; position: relative; z-index: 1; height: 196px; margin: -8px calc(var(--n-pad-x) * -1) 0; pointer-events: none; }
+.night__flowers { position: absolute; left: 0; right: 0; top: 0; bottom: 30px; }
+.night__flowers .plant { --ground-offset: 0px; }
+.night__flowers .plant__head { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--c1) 50%, transparent)); }
+[data-theme="dark"] .contact-night .night__flowers .plant .plant__head { scale: var(--perk, 1); }
+.night__flowers .plant[data-egg] .plant__head { filter: drop-shadow(0 0 8px rgba(255, 246, 214, .9)) drop-shadow(0 0 18px rgba(255, 236, 180, .4)); }
+.night__grass { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 70px; overflow: visible; }
+.night__grass-fill { fill: var(--n-grass); }
+.night__grass-line { fill: none; stroke: var(--n-grass-line); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.mabuhay {
+  position: absolute; z-index: 5; left: var(--egg-x, 60%); bottom: var(--egg-y, 120px);
+  padding: 8px 18px;
+  border: 2px solid var(--n-ink); border-radius: 20px 20px 20px 6px;
+  background: var(--n-text); color: var(--n-ink);
+  font-family: 'Fraunces', Georgia, serif; font-size: 22px; font-style: italic; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 6px 0 rgba(10, 8, 30, .35);
+  transform-origin: 0% 100%;
+  scale: 0; rotate: -10deg;
+  transition: scale var(--dur-s) var(--ease-pop), rotate var(--dur-m) var(--ease-pop);
+}
+.mabuhay.is-on { scale: 1; rotate: -4deg; }
+
+.garden-page .site-footer { border-top: 0; background: var(--footer-grass, #24463B); }
+.garden-page .site-footer__inner { padding-top: 6px; color: #DCEBE2; font-size: 13px; }
+.garden-page .site-footer__inner a, .garden-page .site-footer__links button { color: #F7C3D6; }
+.garden-page .site-footer__links .site-footer__preferences { border-color: rgba(220, 235, 226, .4); background: transparent; color: #F7C3D6; }
+.garden-page .site-footer__links .site-footer__preferences:hover { border-color: #F7C3D6; background: rgba(255, 255, 255, .08); }
+.garden-page .site-footer :focus-visible { outline-color: #F7C3D6; }
+body.has-analytics-consent.garden-page .site-footer { padding-bottom: clamp(240px, 30vh, 300px); }
+
+@media (max-width: 860px) {
+  .garden-page .section-card.contact-night {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "photo" "copy" "links" "garden";
+    row-gap: 30px;
+    margin-top: 96px;
+    padding: 0 20px;
+  }
+  .contact-photo { position: relative; grid-area: photo; top: auto; right: auto; justify-self: center; width: 112px; margin-top: -48px; }
+  .contact-photo__wave { left: -40px; }
+  .contact-night .contact-section__copy { text-align: left; }
+  .contact-title__line { white-space: normal; }
+  .contact-night .contact-section__copy .card__title { font-size: clamp(36px, 10vw, 52px); }
+  .contact-night .contact-links { width: 100%; }
+  .contact-night .contact-action { width: 100%; }
+  .contact-night .contact-action--primary { min-height: 76px; font-size: 20px; }
+  .contact-night .contact-cv { width: 100%; }
+  .contact-night .contact-action--cv { width: auto; }
+  .night__garden { height: 160px; margin: 6px -20px 0; }
+  .night__moon { left: auto; right: 7%; top: 58px; width: 38px; }
+  .night__garden { margin-top: 0; }
+  .night__petal { --ps: 20px !important; }
+  .night__sky { opacity: .85; }
+}
+
+/* ==========================================================================
    MOONLIT GARDEN (dark): flowers close, sampaguita opens and glows, fireflies come out
    ========================================================================== */
 [data-theme="dark"] .garden-page { background:
@@ -729,4 +1202,9 @@ html[data-intro].is-skipping .garden-intro, html[data-intro].is-skipping .garden
   .deco { translate: none; }
   .plant__lean { rotate: 0deg; }
   .arch__tilt { transform: none !important; }
+  .bq__bloom, .sk, .sk__icon, .sh__sprig-flower, .bq__bow, .bq__tag { transition: none !important; }
+  .bouquet.is-shaking { animation: none !important; }
+  .night__petal { animation: none !important; opacity: .55; transform: translateY(70px) rotate(40deg); }
+  .contact-photo__hand, .contact-night .contact-section__availability span::after, .cv-dangle__tag, .contact-night .cv-menu__option, .contact-night .contact-action--primary { animation: none !important; }
+  .contact-night .contact-action, .contact-photo, .mabuhay, .contact-night .cv-menu { transition: none !important; }
 }
