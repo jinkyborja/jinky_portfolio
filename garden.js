@@ -262,11 +262,12 @@
     const frame = arch.querySelector('.arch__frame');
     const height = frame.offsetHeight || 480;
     const scale = height / 500;
+    // x is a % of the garden strip (the frame covers roughly 15–85% of it)
     const back = [
-      ['lavender', 8, 0.6, 46], ['sunflower', 15, 0.96, 72], ['cosmos', 23, 0.78, 52], ['daisy', 32, 1.08, 46],
-      ['hibiscus', 67, 1.1, 56], ['tulip', 77, 0.72, 46], ['sunflower', 85, 1.0, 66], ['lavender', 93, 0.58, 44]
+      ['lavender', 5, 0.42, 40], ['sunflower', 11, 0.8, 64], ['cosmos', 19, 1.0, 48], ['daisy', 29, 1.1, 42],
+      ['hibiscus', 72, 1.06, 52], ['tulip', 81, 0.88, 44], ['sunflower', 89, 0.64, 60], ['lavender', 95, 0.4, 40]
     ];
-    const front = [['daisy', 18, 0.14, 42], ['sampaguita', 26, 0.24, 36], ['poppy', 73, 0.1, 46], ['tulip', 83, 0.2, 40]];
+    const front = [['daisy', 13, 0.12, 40], ['sampaguita', 21, 0.2, 34], ['poppy', 79, 0.1, 44], ['tulip', 87, 0.18, 38]];
     let order = 0;
     const add = (container, list) => list.forEach(([species, x, frac, s]) => {
       const plant = createPlant(species, { x, h: frac * height, s: s * scale, tilt: rand(-6, 6) });
@@ -456,6 +457,22 @@
     }, { passive: true });
   }
 
+  /* ---------- Portrait: small 3D tilt toward the cursor (the flowers lean via makeReactive) ---------- */
+  function setupArchTilt() {
+    let frame = 0;
+    let rx = 0;
+    let ry = 0;
+    const apply = () => { frame = 0; arch.style.setProperty('--rx', rx.toFixed(3)); arch.style.setProperty('--ry', ry.toFixed(3)); };
+    arch.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse' || !fancyPointer()) return;
+      const box = arch.getBoundingClientRect();
+      rx = clamp(((event.clientX - box.left) / box.width) * 2 - 1, -1, 1);
+      ry = clamp(((event.clientY - box.top) / box.height) * 2 - 1, -1, 1);
+      if (!frame) frame = requestAnimationFrame(apply);
+    }, { passive: true });
+    arch.addEventListener('pointerleave', () => { rx = 0; ry = 0; if (!frame) frame = requestAnimationFrame(apply); });
+  }
+
   /* ---------- Scroll: sky parallax + flowers sway with scroll velocity ---------- */
   function setupScroll(swayZones) {
     hero.querySelectorAll('[data-speed]').forEach((el) => el.style.setProperty('--speed', el.dataset.speed));
@@ -622,6 +639,7 @@
   plantSprouts();
   setupFireflies();
   setupCursor();
+  setupArchTilt();
   setupScroll([bed, archBack, archFront, sproutRow, plantedLayer]);
   setupCritters();
 })();

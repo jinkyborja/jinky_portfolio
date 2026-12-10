@@ -181,9 +181,6 @@
   <main class="page" id="main-content">
     <section class="hero garden-hero" id="intro" aria-labelledby="heroTitle" data-garden-hero>
       <div class="garden-hero__sky" aria-hidden="true">
-        <span class="garden-hero__blob garden-hero__blob--a" data-speed="0.18"></span>
-        <span class="garden-hero__blob garden-hero__blob--b" data-speed="0.32"></span>
-        <span class="garden-hero__blob garden-hero__blob--c" data-speed="0.1"></span>
         <span class="garden-hero__star" style="--sx:8%;--sy:12%"></span>
         <span class="garden-hero__star" style="--sx:31%;--sy:6%"></span>
         <span class="garden-hero__star" style="--sx:55%;--sy:16%"></span>
@@ -193,66 +190,79 @@
         <svg class="sky-flower sky-flower--a sp-cosmos" data-speed="0.45" viewBox="0 0 100 100"><use href="#fl-cosmos"/></svg>
         <svg class="sky-flower sky-flower--b sp-cherry" data-speed="0.6" viewBox="0 0 100 100"><use href="#fl-cherry"/></svg>
         <svg class="sky-flower sky-flower--c sp-daisy" data-speed="0.3" viewBox="0 0 100 100"><use href="#fl-daisy"/></svg>
-        <svg class="sky-flower sky-flower--d sp-sampaguita" data-speed="0.75" viewBox="0 0 100 100"><use href="#fl-sampaguita"/></svg>
       </div>
 
-      <div class="hero__copy">
-        <p class="eyebrow hero__eyebrow"><svg class="hero__eyebrow-flower sp-sampaguita" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sampaguita"/></svg>JINKY SUSON <span aria-hidden="true">/</span> UI/UX DESIGN &amp; FRONTEND</p>
-        <h1 class="hero__title" id="heroTitle">
-          <span class="sr-only">Designing thoughtful digital experiences.</span>
-          <span class="hl" aria-hidden="true" data-headline>
-            <span class="hl__line hl__line--1"><span class="hl__word" data-word>Designing</span></span>
-            <span class="hl__line hl__line--2"><span class="hl__word hl__word--bloom" data-word>thoughtful</span><svg class="hero__underline" viewBox="0 0 300 40" preserveAspectRatio="none"><path class="hero__underline-stem" d="M4 26C60 18 120 30 180 22C220 17 262 20 296 14"/><path class="hero__underline-leaf" d="M150 24C156 12 170 8 178 10C174 20 164 26 150 24Z"/><path class="hero__underline-leaf hero__underline-leaf--b" d="M92 26C88 36 78 39 70 38C74 30 82 26 92 26Z"/></svg><svg class="hero__underline-bud sp-cherry" viewBox="0 0 100 100"><use href="#fl-cherry"/></svg></span>
-            <span class="hl__line hl__line--3"><span class="hl__word" data-word>digital</span></span>
-            <span class="hl__line hl__line--4"><span class="hl__word" data-word>experiences.</span></span>
-          </span>
-        </h1>
-        <script>
-          // Split the decorative headline into letters before first paint (the h1 keeps an sr-only copy for screen readers).
-          (function () { var i = 0; document.querySelectorAll('[data-headline] [data-word]').forEach(function (w) { var t = w.textContent; w.textContent = ''; Array.from(t).forEach(function (c) { var s = document.createElement('span'); s.className = 'hl__ch'; s.style.setProperty('--i', i++); s.textContent = c; w.appendChild(s); }); }); })();
-        </script>
-      </div>
-
-      <div class="hero__packet">
-        <p class="hero__description">I’m Jinky Suson, a UI/UX designer and frontend developer focused on clean interfaces, intuitive flows, and responsive websites that feel effortless to use.</p>
-        <div class="hero__actions">
-          <a href="#projects" class="btn btn--primary btn--bloom" data-burst>
-            <span>View my work <span class="btn__arrow" aria-hidden="true">&darr;</span></span>
-            <svg class="btn__pop btn__pop--tulip sp-tulip" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>
-            <svg class="btn__pop btn__pop--daisy sp-daisy" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-daisy"/></svg>
-          </a>
-          <a href="#contact" class="btn btn--ghost btn--bloom">
-            <span>Contact me</span>
-            <svg class="btn__pop btn__pop--cherry sp-cherry" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cherry"/></svg>
-          </a>
+      <div class="hero__main">
+        <div class="hero__copy">
+          <p class="eyebrow hero__eyebrow"><svg class="hero__eyebrow-flower sp-sampaguita" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sampaguita"/></svg>JINKY SUSON <span aria-hidden="true">/</span> UI/UX DESIGN &amp; FRONTEND</p>
+          <h1 class="hero__title" id="heroTitle">
+            <span class="sr-only">Designing thoughtful digital experiences.</span>
+            <span class="hl" aria-hidden="true" data-headline>
+              <span class="hl__line hl__line--1"><span class="hl__word" data-word>Designing</span></span>
+              <span class="hl__line hl__line--2"><span class="hl__word hl__word--bloom" data-word>thoughtful</span><svg class="hero__underline" viewBox="0 0 300 40" preserveAspectRatio="none"><path class="hero__underline-stem" d="M4 26C60 18 120 30 180 22C220 17 262 20 296 14"/><path class="hero__underline-leaf" d="M150 24C156 12 170 8 178 10C174 20 164 26 150 24Z"/><path class="hero__underline-leaf hero__underline-leaf--b" d="M92 26C88 36 78 39 70 38C74 30 82 26 92 26Z"/></svg><svg class="hero__underline-bud sp-cherry" viewBox="0 0 100 100"><use href="#fl-cherry"/></svg></span>
+              <span class="hl__line hl__line--3"><span class="hl__word" data-word>digital</span></span>
+              <span class="hl__line hl__line--4"><span class="hl__word" data-word>experiences.</span></span>
+            </span>
+          </h1>
+          <script>
+            // Split the decorative headline into letters before first paint (the h1 keeps an sr-only copy for screen readers).
+            (function () { var i = 0; document.querySelectorAll('[data-headline] [data-word]').forEach(function (w) { var t = w.textContent; w.textContent = ''; Array.from(t).forEach(function (c) { var s = document.createElement('span'); s.className = 'hl__ch'; s.style.setProperty('--i', i++); s.textContent = c; w.appendChild(s); }); }); })();
+          </script>
         </div>
-        <p class="hero__education">BSIT, Eastern Samar State University <span aria-hidden="true">/</span> Philippines</p>
-        <button class="plant-hint" type="button" data-plant-button>
-          <svg class="plant-hint__seedling" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V15"/><path class="plant-hint__leaf" d="M16 17C10 17 6 13 6 7C12 7 16 11 16 17Z"/><path class="plant-hint__leaf" d="M16 14C16 8 20 4 26 4C26 10 22 14 16 14Z"/></svg>
-          <span data-plant-label>Click any empty spot to plant a flower</span>
-        </button>
+
+        <div class="hero__packet">
+          <p class="hero__description">I’m Jinky Suson, a UI/UX designer and frontend developer focused on clean interfaces, intuitive flows, and responsive websites that feel effortless to use.</p>
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--primary btn--bloom" data-burst>
+              <span>View my work <span class="btn__arrow" aria-hidden="true">&darr;</span></span>
+              <svg class="btn__pop btn__pop--tulip sp-tulip" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>
+              <svg class="btn__pop btn__pop--daisy sp-daisy" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-daisy"/></svg>
+            </a>
+            <a href="#contact" class="btn btn--ghost btn--bloom">
+              <span>Contact me</span>
+              <svg class="btn__pop btn__pop--cherry sp-cherry" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cherry"/></svg>
+            </a>
+          </div>
+          <div class="hero__meta">
+            <p class="hero__education">BSIT, Eastern Samar State University <span aria-hidden="true">/</span> Philippines</p>
+            <button class="plant-hint" type="button" data-plant-button>
+              <svg class="plant-hint__seedling" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V15"/><path class="plant-hint__leaf" d="M16 17C10 17 6 13 6 7C12 7 16 11 16 17Z"/><path class="plant-hint__leaf" d="M16 14C16 8 20 4 26 4C26 10 22 14 16 14Z"/></svg>
+              <span data-plant-label>Click any empty spot to plant a flower</span>
+            </button>
+          </div>
+        </div>
       </div>
 
       <figure class="hero__portrait arch" data-arch>
+        <div class="arch__backdrop" aria-hidden="true">
+          <span class="arch__blob arch__blob--a" data-speed="-0.05"></span>
+          <span class="arch__blob arch__blob--b" data-speed="0.06"></span>
+          <span class="arch__blob arch__blob--c" data-speed="-0.1"></span>
+        </div>
         <div class="arch__garden arch__garden--back" aria-hidden="true" data-arch-back></div>
-        <div class="arch__decor" aria-hidden="true">
-          <span class="garden-hero__moon"></span>
-          <svg class="deco deco--cherry-a sp-cherry" style="--depth:14" viewBox="0 0 100 100"><use href="#fl-cherry"/></svg>
-          <svg class="deco deco--samp-a sp-sampaguita" style="--depth:18" viewBox="0 0 100 100"><use href="#fl-sampaguita"/></svg>
-          <svg class="deco deco--leaf-a" style="--depth:6" viewBox="0 0 60 30"><use href="#leaf"/></svg>
-          <svg class="deco deco--leaf-b" style="--depth:10" viewBox="0 0 60 30"><use href="#leaf"/></svg>
+        <div class="arch__tilt">
+          <div class="arch__frame">
+            <img src="images/kyy.jpeg" alt="Jinky Suson in a soft pink dress, smiling and holding a bouquet of pink flowers while taking a mirror selfie" width="512" height="512" fetchpriority="high" decoding="async">
+          </div>
+          <svg class="arch__outline" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="M5.5 123L4.6 50.5C4 22 25.5 3.6 50.6 3.4C76.4 3.2 96.6 22.6 96 50.2L95.4 122.4L5.5 123"/><path class="arch__outline-echo" d="M6.8 121.6L6.2 49.6C6.6 23.8 27 5.4 51.4 5.6C75.6 5.8 94.2 24.6 94 49.4L93.8 121.2"/></svg>
         </div>
-        <div class="arch__frame">
-          <img src="images/kyy.jpeg" alt="Jinky Suson in a soft pink dress, smiling and holding a bouquet of pink flowers while taking a mirror selfie" width="512" height="512" fetchpriority="high" decoding="async">
-        </div>
-        <svg class="arch__outline" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="M5 122L4.5 50C4 22 25 4 50.5 3.5C76 3 96.5 22 96 50L95.5 121.5"/></svg>
+        <svg class="arch__mound" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path class="arch__mound-soil" d="M4 52C30 18 110 8 200 8C290 8 370 18 396 52Z"/><path class="arch__mound-line" d="M4 52C30 18 110 8 200 8C290 8 370 18 396 52"/><path class="arch__mound-tufts" d="M70 26l3-12 3 11M74 24l6-8M300 22l3-12 3 11M200 10l2-9 3 8"/></svg>
         <div class="arch__garden arch__garden--front" aria-hidden="true" data-arch-front>
           <svg class="deco deco--peony sp-peony" style="--depth:22" viewBox="0 0 100 100"><use href="#fl-peony"/></svg>
           <svg class="deco deco--peony-sm sp-peony" style="--depth:15" viewBox="0 0 100 100"><use href="#fl-peony"/></svg>
           <svg class="deco deco--hibiscus sp-hibiscus" style="--depth:16" viewBox="0 0 100 100"><use href="#fl-hibiscus"/></svg>
         </div>
+        <div class="arch__decor" aria-hidden="true">
+          <span class="garden-hero__moon"></span>
+          <svg class="deco deco--cherry-a sp-cherry" style="--depth:14" viewBox="0 0 100 100"><use href="#fl-cherry"/></svg>
+          <svg class="deco deco--leaf-a" style="--depth:6" viewBox="0 0 60 30"><use href="#leaf"/></svg>
+          <svg class="deco deco--leaf-b" style="--depth:10" viewBox="0 0 60 30"><use href="#leaf"/></svg>
+        </div>
+        <span class="sticker sticker--open" aria-hidden="true"><span class="sticker__pulse"></span>Open to opportunities</span>
+        <span class="sticker sticker--school" aria-hidden="true">BSIT, ESSU</span>
+        <span class="sticker sticker--samp" aria-hidden="true"><svg class="sp-sampaguita" viewBox="0 0 100 100"><use href="#fl-sampaguita"/></svg></span>
+        <span class="arch__bubble" aria-hidden="true">Hi, I’m Jinky!</span>
         <figcaption class="arch__caption">Jinky Suson</figcaption>
-        <span class="arch__sticker" aria-hidden="true">hi, that’s me!</span>
       </figure>
 
       <div class="garden-bed" aria-hidden="true" data-garden-bed>
