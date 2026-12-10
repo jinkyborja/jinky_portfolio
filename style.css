@@ -1,8 +1,3 @@
-/* Self-hosted fonts (latin subset) */
-@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/fraunces-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("fonts/fraunces-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Figtree"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/figtree-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-
 :root {
   --text-primary: #1a1a1a;
   --text-secondary: #5a5a5a;
@@ -25,64 +20,45 @@
   --space-md: 16px;
   --space-lg: 1.5rem;
   --space-xl: 2rem;
-  /* Garden palette — verified by scripts/check-contrast.mjs */
-  --bg: #FBF6EC;
-  --surface: #FFFDF8;
-  --text: #3B2A3F;
-  --text-dim: #6B5A63;
-  --border: #EADFD0;
-  --border-strong: #3B2A3F;
-  --accent: #8A3B5C;
-  --accent-bg: #F6D5DC;
+  --bg: #F6F7F9;
+  --surface: #FFFFFF;
+  --text: #14171F;
+  --text-dim: #666B78;
+  --border: #E7E9ED;
+  --accent: #5B4CFF;
+  --accent-bg: #F0EEFF;
   --control-accent-text: #FFFFFF;
-  --focus: #8A3B5C;
-  --blush: #F6D5DC;
-  --butter: #F8E7A8;
-  --sage: #D5E2CC;
-  --lavender: #E3DAF2;
-  --on-petal: #3B2A3F;
-  --hero-bg-1: #FFF6E4;
-  --hero-bg-2: #FCEBEC;
-  --radius: 28px;
-  --shadow: 0 1px 2px rgba(59,42,63,0.05), 0 14px 34px rgba(138,59,92,0.08);
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(20,23,31,0.04), 0 8px 24px rgba(20,23,31,0.05);
 }
 
 [data-theme="dark"] {
-  --bg: #141A2B;
-  --surface: #1C2338;
-  --text: #F3EDE4;
-  --text-dim: #B9B3C8;
-  --border: #2E3650;
-  --border-strong: #F3EDE4;
-  --accent: #F2A7C3;
-  --accent-bg: #3A2A44;
-  --control-accent-text: #141A2B;
-  --focus: #F2A7C3;
-  --blush: #4A2F45;
-  --butter: #463F2B;
-  --sage: #2B3D36;
-  --lavender: #3A3459;
-  --on-petal: #F3EDE4;
-  --hero-bg-1: #1F2848;
-  --hero-bg-2: #151B2E;
-  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 14px 34px rgba(0,0,0,0.35);
+  --bg: #0F1117;
+  --surface: #1A1D27;
+  --text: #EDEFF4;
+  --text-dim: #9A9FAE;
+  --border: #2A2E3A;
+  --accent: #8B7CFF;
+  --accent-bg: #2B2746;
+  --control-accent-text: #14171F;
+  --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
- :focus-visible { outline: 3px solid var(--focus, var(--accent)); outline-offset: 3px; }
+ :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 body {
   container-type: inline-size;
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Figtree', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   transition: background 0.25s ease, color 0.25s ease;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 { margin: 0; font-family: 'Fraunces', Georgia, serif; font-optical-sizing: auto; }
+h1, h2, h3 { margin: 0; font-family: 'Space Grotesk', 'Inter', sans-serif; }
 .icon { flex-shrink: 0; vertical-align: -2px; }
 
 .topbar {

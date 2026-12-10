@@ -5,159 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jinky Suson — UI/UX Designer &amp; Frontend Developer</title>
   <meta name="description" content="Jinky Suson is a UI/UX Designer and Frontend Developer creating clean, accessible, responsive digital experiences.">
-  <script>
-    // Apply the saved theme before first paint (same key and logic as script.js) to avoid a light flash.
-    try { var t = localStorage.getItem('portfolio-theme'); if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', t); } catch (e) {}
-    // Seed-to-flower intro: once per session, never with reduced motion.
-    try { if (!sessionStorage.getItem('garden-intro-seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.setAttribute('data-intro', ''); } catch (e) {}
-  </script>
-  <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="images/kyy.jpeg" as="image" fetchpriority="high">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="garden.css">
-  <link rel="stylesheet" href="dog.css">
 </head>
-<body class="garden-page">
-  <div class="garden-intro" aria-hidden="true" data-intro-overlay>
-    <div class="garden-intro__stage">
-      <span class="garden-intro__seed"></span>
-      <svg class="garden-intro__stem" viewBox="0 0 40 160"><path d="M20 160C14 120 26 80 20 40"/></svg>
-      <svg class="garden-intro__leaf garden-intro__leaf--l" viewBox="0 0 60 30"><use href="#leaf"/></svg>
-      <svg class="garden-intro__leaf garden-intro__leaf--r" viewBox="0 0 60 30"><use href="#leaf"/></svg>
-      <svg class="garden-intro__bloom sp-sunflower" viewBox="0 0 100 100"><use href="#fl-sunflower"/></svg>
-      <span class="garden-intro__mound"></span>
-      <span class="garden-intro__name">Jinky Suson</span>
-    </div>
-  </div>
-  <button class="garden-intro__skip" type="button" data-intro-skip>Skip intro</button>
+<body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <!-- Garden sprite: hand-drawn flowers. Colours come from CSS custom properties (--c1…--c4, --leaf) set per species. -->
-  <svg class="garden-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <path id="pt-daisy-a" d="M50 47C44 37 43 20 50 9C57 20 56 37 50 47Z"/>
-      <path id="pt-daisy-b" d="M50 47C45 36 45 22 51 12C56 22 56 37 50 47Z"/>
-      <path id="pt-sun" d="M50 46C44 36 45 21 50 7C55 21 56 36 50 46Z"/>
-      <path id="pt-cherry" d="M50 50C40 44 35 31 40 22C43 18 47 19 50 24C53 19 57 18 60 22C65 31 60 44 50 50Z"/>
-      <path id="pt-peony" d="M50 50C34 46 27 31 36 20C42 13 49 15 50 21C52 14 60 12 66 19C74 30 66 46 50 50Z"/>
-      <path id="pt-cosmos" d="M50 50C43 41 39 26 41 14L45 17L48 11L52 16L55 11L59 15C61 27 57 41 50 50Z"/>
-      <path id="pt-poppy" d="M50 50C36 47 22 37 24 24C26 13 40 10 50 19C60 10 74 13 76 24C78 37 64 47 50 50Z"/>
-      <path id="pt-hibiscus" d="M50 50C38 45 26 34 28 21C30 11 42 9 46 15C48 10 54 9 57 13C62 8 72 12 72 22C72 35 62 45 50 50Z"/>
-      <path id="pt-samp" d="M50 50C42 44 40 25 50 16C60 25 58 44 50 50Z"/>
-    </defs>
-
-    <symbol id="fl-daisy" viewBox="0 0 100 100">
-      <g class="fl-ln f-c1">
-        <use href="#pt-daisy-a"/><use href="#pt-daisy-b" transform="rotate(31 50 50)"/><use href="#pt-daisy-a" transform="rotate(59 50 50)"/>
-        <use href="#pt-daisy-b" transform="rotate(92 50 50)"/><use href="#pt-daisy-a" transform="rotate(119 50 50)"/><use href="#pt-daisy-b" transform="rotate(151 50 50)"/>
-        <use href="#pt-daisy-a" transform="rotate(182 50 50)"/><use href="#pt-daisy-b" transform="rotate(209 50 50)"/><use href="#pt-daisy-a" transform="rotate(240 50 50)"/>
-        <use href="#pt-daisy-b" transform="rotate(271 50 50)"/><use href="#pt-daisy-a" transform="rotate(299 50 50)"/><use href="#pt-daisy-b" transform="rotate(331 50 50)"/>
-      </g>
-      <circle class="fl-ln f-c3" cx="50" cy="50" r="10"/>
-      <path class="fl-ln fl-open" d="M45 48q2-3 5-1M51 54q3 0 4-3"/>
-    </symbol>
-
-    <symbol id="fl-sunflower" viewBox="0 0 100 100">
-      <g class="fl-ln f-c2">
-        <use href="#pt-sun" transform="rotate(14 50 50)"/><use href="#pt-sun" transform="rotate(50 50 50)"/><use href="#pt-sun" transform="rotate(86 50 50)"/>
-        <use href="#pt-sun" transform="rotate(122 50 50)"/><use href="#pt-sun" transform="rotate(158 50 50)"/><use href="#pt-sun" transform="rotate(194 50 50)"/>
-        <use href="#pt-sun" transform="rotate(230 50 50)"/><use href="#pt-sun" transform="rotate(266 50 50)"/><use href="#pt-sun" transform="rotate(302 50 50)"/><use href="#pt-sun" transform="rotate(338 50 50)"/>
-      </g>
-      <g class="fl-ln f-c1">
-        <use href="#pt-sun"/><use href="#pt-sun" transform="rotate(37 50 50)"/><use href="#pt-sun" transform="rotate(71 50 50)"/>
-        <use href="#pt-sun" transform="rotate(107 50 50)"/><use href="#pt-sun" transform="rotate(144 50 50)"/><use href="#pt-sun" transform="rotate(180 50 50)"/>
-        <use href="#pt-sun" transform="rotate(215 50 50)"/><use href="#pt-sun" transform="rotate(252 50 50)"/><use href="#pt-sun" transform="rotate(288 50 50)"/><use href="#pt-sun" transform="rotate(323 50 50)"/>
-      </g>
-      <path class="fl-ln f-c3" d="M50 33C61 33 67 41 67 50C67 60 60 67 50 67C40 67 33 60 34 50C34 40 40 33 50 33Z"/>
-      <g class="f-c4"><circle cx="44" cy="44" r="2"/><circle cx="53" cy="42" r="2"/><circle cx="58" cy="50" r="2"/><circle cx="51" cy="57" r="2"/><circle cx="43" cy="54" r="2"/><circle cx="50" cy="50" r="2.2"/></g>
-    </symbol>
-
-    <symbol id="fl-tulip" viewBox="0 0 100 100">
-      <path class="fl-ln f-c2" d="M27 32C25 57 35 79 50 81C65 79 75 57 73 31C65 39 58 45 50 50C42 45 35 39 27 32Z"/>
-      <path class="fl-ln f-c1" d="M50 17C37 29 33 52 37 69C41 78 47 81 50 81C53 81 59 78 63 69C67 52 63 29 50 17Z"/>
-      <path class="fl-ln fl-open" d="M50 30C47 42 47 58 50 72"/>
-    </symbol>
-
-    <symbol id="fl-cherry" viewBox="0 0 100 100">
-      <g class="fl-ln f-c1">
-        <use href="#pt-cherry"/><use href="#pt-cherry" transform="rotate(73 50 50)"/><use href="#pt-cherry" transform="rotate(143 50 50)"/>
-        <use href="#pt-cherry" transform="rotate(217 50 50)"/><use href="#pt-cherry" transform="rotate(289 50 50)"/>
-      </g>
-      <path class="fl-ln fl-open" d="M50 50L50 37M50 50L61 45M50 50L58 60M50 50L42 60M50 50L39 45"/>
-      <g class="f-c4"><circle cx="50" cy="36" r="2.4"/><circle cx="62" cy="44.5" r="2.4"/><circle cx="58.6" cy="61" r="2.4"/><circle cx="41.4" cy="61" r="2.4"/><circle cx="38" cy="44.5" r="2.4"/></g>
-      <circle class="fl-ln f-c3" cx="50" cy="50" r="4.5"/>
-    </symbol>
-
-    <symbol id="fl-lavender" viewBox="0 0 100 100">
-      <path class="fl-ln fl-open" d="M50 98C49 70 51 40 50 8"/>
-      <g class="fl-ln f-c1">
-        <ellipse cx="44" cy="86" rx="6" ry="8.5" transform="rotate(-26 44 86)"/><ellipse cx="56" cy="80" rx="6" ry="8.5" transform="rotate(24 56 80)"/>
-        <ellipse cx="44" cy="70" rx="6" ry="8.5" transform="rotate(-24 44 70)"/><ellipse cx="56.5" cy="63" rx="6" ry="8.5" transform="rotate(27 56.5 63)"/>
-        <ellipse cx="44.5" cy="54" rx="5.6" ry="8" transform="rotate(-25 44.5 54)"/><ellipse cx="56" cy="47" rx="5.6" ry="8" transform="rotate(23 56 47)"/>
-        <ellipse cx="45" cy="38" rx="5.2" ry="7.4" transform="rotate(-22 45 38)"/><ellipse cx="55.5" cy="31" rx="5" ry="7" transform="rotate(25 55.5 31)"/>
-      </g>
-      <g class="fl-ln f-c2"><ellipse cx="46" cy="22" rx="4.6" ry="6.4" transform="rotate(-20 46 22)"/><ellipse cx="53" cy="14" rx="4" ry="6" transform="rotate(14 53 14)"/></g>
-    </symbol>
-
-    <symbol id="fl-peony" viewBox="0 0 100 100">
-      <g class="fl-ln f-c2">
-        <use href="#pt-peony"/><use href="#pt-peony" transform="rotate(52 50 50)"/><use href="#pt-peony" transform="rotate(101 50 50)"/>
-        <use href="#pt-peony" transform="rotate(156 50 50)"/><use href="#pt-peony" transform="rotate(206 50 50)"/><use href="#pt-peony" transform="rotate(257 50 50)"/><use href="#pt-peony" transform="rotate(309 50 50)"/>
-      </g>
-      <g class="fl-ln f-c1" transform="translate(14 14) scale(.72)">
-        <use href="#pt-peony" transform="rotate(26 50 50)"/><use href="#pt-peony" transform="rotate(98 50 50)"/><use href="#pt-peony" transform="rotate(170 50 50)"/>
-        <use href="#pt-peony" transform="rotate(242 50 50)"/><use href="#pt-peony" transform="rotate(314 50 50)"/>
-      </g>
-      <path class="fl-ln f-c3" d="M37 52C36 41 46 36 50 42C55 35 65 41 63 52C60 61 41 62 37 52Z"/>
-      <path class="fl-ln fl-open" d="M44 50q6-5 12 0M46 55q4 3 8 0"/>
-    </symbol>
-
-    <symbol id="fl-cosmos" viewBox="0 0 100 100">
-      <g class="fl-ln f-c1">
-        <use href="#pt-cosmos"/><use href="#pt-cosmos" transform="rotate(46 50 50)"/><use href="#pt-cosmos" transform="rotate(89 50 50)"/><use href="#pt-cosmos" transform="rotate(136 50 50)"/>
-        <use href="#pt-cosmos" transform="rotate(181 50 50)"/><use href="#pt-cosmos" transform="rotate(226 50 50)"/><use href="#pt-cosmos" transform="rotate(269 50 50)"/><use href="#pt-cosmos" transform="rotate(316 50 50)"/>
-      </g>
-      <circle class="fl-ln f-c3" cx="50" cy="50" r="8"/>
-      <g class="f-c4"><circle cx="47" cy="48" r="1.6"/><circle cx="53" cy="49" r="1.6"/><circle cx="50" cy="54" r="1.6"/></g>
-    </symbol>
-
-    <symbol id="fl-poppy" viewBox="0 0 100 100">
-      <g class="fl-ln f-c2" transform="translate(9 9) scale(.82)">
-        <use href="#pt-poppy" transform="rotate(45 50 50)"/><use href="#pt-poppy" transform="rotate(135 50 50)"/><use href="#pt-poppy" transform="rotate(225 50 50)"/><use href="#pt-poppy" transform="rotate(315 50 50)"/>
-      </g>
-      <g class="fl-ln f-c1"><use href="#pt-poppy"/><use href="#pt-poppy" transform="rotate(92 50 50)"/><use href="#pt-poppy" transform="rotate(181 50 50)"/><use href="#pt-poppy" transform="rotate(271 50 50)"/></g>
-      <circle class="fl-ln f-c3" cx="50" cy="50" r="9"/>
-      <g class="f-c4"><circle cx="50" cy="45" r="1.6"/><circle cx="55" cy="50" r="1.6"/><circle cx="50" cy="55" r="1.6"/><circle cx="45" cy="50" r="1.6"/></g>
-    </symbol>
-
-    <symbol id="fl-hibiscus" viewBox="0 0 100 100">
-      <g class="fl-ln f-c1">
-        <use href="#pt-hibiscus"/><use href="#pt-hibiscus" transform="rotate(72 50 50)"/><use href="#pt-hibiscus" transform="rotate(145 50 50)"/>
-        <use href="#pt-hibiscus" transform="rotate(216 50 50)"/><use href="#pt-hibiscus" transform="rotate(288 50 50)"/>
-      </g>
-      <circle class="f-c3" cx="50" cy="50" r="10" opacity=".85"/>
-      <path class="fl-ln fl-open" d="M50 50C56 42 62 33 67 23"/>
-      <g class="fl-ln f-c4"><circle cx="67" cy="22" r="3"/><circle cx="62" cy="27" r="2.4"/><circle cx="70" cy="28" r="2.4"/></g>
-    </symbol>
-
-    <symbol id="fl-sampaguita" viewBox="0 0 100 100">
-      <g class="fl-ln f-c1">
-        <use href="#pt-samp"/><use href="#pt-samp" transform="rotate(44 50 50)"/><use href="#pt-samp" transform="rotate(91 50 50)"/><use href="#pt-samp" transform="rotate(134 50 50)"/>
-        <use href="#pt-samp" transform="rotate(181 50 50)"/><use href="#pt-samp" transform="rotate(226 50 50)"/><use href="#pt-samp" transform="rotate(269 50 50)"/><use href="#pt-samp" transform="rotate(316 50 50)"/>
-      </g>
-      <g class="fl-ln f-c2" transform="translate(20 20) scale(.6)">
-        <use href="#pt-samp" transform="rotate(22 50 50)"/><use href="#pt-samp" transform="rotate(112 50 50)"/><use href="#pt-samp" transform="rotate(202 50 50)"/><use href="#pt-samp" transform="rotate(292 50 50)"/>
-      </g>
-      <circle class="fl-ln f-c3" cx="50" cy="50" r="3.5"/>
-    </symbol>
-
-    <symbol id="leaf" viewBox="0 0 60 30">
-      <path class="fl-ln f-leaf" d="M2 15C14 3 40 0 58 14C41 29 15 28 2 15Z"/>
-      <path class="fl-ln fl-open" d="M5 15C22 13 40 13 55 14"/>
-    </symbol>
-  </svg>
   <header class="topbar">
     <div class="topbar__inner">
       <a class="topbar__brand" href="#intro"><span class="topbar__dot" aria-hidden="true"></span>Jinky Suson</a>
@@ -180,217 +33,70 @@
   </header>
 
   <main class="page" id="main-content">
-    <section class="hero garden-hero" id="intro" aria-labelledby="heroTitle" data-garden-hero>
-      <div class="garden-hero__sky" aria-hidden="true">
-        <span class="garden-hero__star" style="--sx:8%;--sy:12%"></span>
-        <span class="garden-hero__star" style="--sx:31%;--sy:6%"></span>
-        <span class="garden-hero__star" style="--sx:55%;--sy:16%"></span>
-        <span class="garden-hero__star" style="--sx:4%;--sy:48%"></span>
-        <span class="garden-hero__star" style="--sx:47%;--sy:44%"></span>
-        <span class="garden-hero__star" style="--sx:63%;--sy:4%"></span>
-        <svg class="sky-flower sky-flower--a sp-cosmos" data-speed="0.45" viewBox="0 0 100 100"><use href="#fl-cosmos"/></svg>
-        <svg class="sky-flower sky-flower--b sp-cherry" data-speed="0.6" viewBox="0 0 100 100"><use href="#fl-cherry"/></svg>
-        <svg class="sky-flower sky-flower--c sp-daisy" data-speed="0.3" viewBox="0 0 100 100"><use href="#fl-daisy"/></svg>
+    <section class="hero card" id="intro" aria-labelledby="heroTitle">
+      <div class="hero__copy">
+        <p class="eyebrow">JINKY SUSON <span aria-hidden="true">/</span> UI/UX DESIGN &amp; FRONTEND</p>
+        <h1 class="hero__title" id="heroTitle">Designing thoughtful digital experiences.</h1>
+        <p class="hero__description">I’m Jinky Suson, a UI/UX designer and frontend developer focused on clean interfaces, intuitive flows, and responsive websites that feel effortless to use.</p>
+        <div class="hero__actions">
+          <a href="#projects" class="btn btn--primary">View my work <span aria-hidden="true">&darr;</span></a>
+          <a href="#contact" class="btn btn--ghost">Contact me</a>
+        </div>
+        <p class="hero__education">BSIT, Eastern Samar State University <span aria-hidden="true">/</span> Philippines</p>
       </div>
-
-      <div class="hero__main">
-        <div class="hero__copy">
-          <p class="eyebrow hero__eyebrow"><svg class="hero__eyebrow-flower sp-sampaguita" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sampaguita"/></svg>JINKY SUSON <span aria-hidden="true">/</span> UI/UX DESIGN &amp; FRONTEND</p>
-          <h1 class="hero__title" id="heroTitle">
-            <span class="sr-only">Designing thoughtful digital experiences.</span>
-            <span class="hl" aria-hidden="true" data-headline>
-              <span class="hl__line hl__line--1"><span class="hl__word" data-word>Designing</span></span>
-              <span class="hl__line hl__line--2"><span class="hl__word hl__word--bloom" data-word>thoughtful</span><svg class="hero__underline" viewBox="0 0 300 40" preserveAspectRatio="none"><path class="hero__underline-stem" d="M4 26C60 18 120 30 180 22C220 17 262 20 296 14"/><path class="hero__underline-leaf" d="M150 24C156 12 170 8 178 10C174 20 164 26 150 24Z"/><path class="hero__underline-leaf hero__underline-leaf--b" d="M92 26C88 36 78 39 70 38C74 30 82 26 92 26Z"/></svg><svg class="hero__underline-bud sp-cherry" viewBox="0 0 100 100"><use href="#fl-cherry"/></svg></span>
-              <span class="hl__line hl__line--3"><span class="hl__word" data-word>digital</span></span>
-              <span class="hl__line hl__line--4"><span class="hl__word" data-word>experiences.</span></span>
-            </span>
-          </h1>
-          <script>
-            // Split the decorative headline into letters before first paint (the h1 keeps an sr-only copy for screen readers).
-            (function () { var i = 0; document.querySelectorAll('[data-headline] [data-word]').forEach(function (w) { var t = w.textContent; w.textContent = ''; Array.from(t).forEach(function (c) { var s = document.createElement('span'); s.className = 'hl__ch'; s.style.setProperty('--i', i++); s.textContent = c; w.appendChild(s); }); }); })();
-          </script>
-        </div>
-
-        <div class="hero__packet">
-          <p class="hero__description">I’m Jinky Suson, a UI/UX designer and frontend developer focused on clean interfaces, intuitive flows, and responsive websites that feel effortless to use.</p>
-          <div class="hero__actions">
-            <a href="#projects" class="btn btn--primary btn--bloom" data-burst>
-              <span>View my work <span class="btn__arrow" aria-hidden="true">&darr;</span></span>
-              <svg class="btn__pop btn__pop--tulip sp-tulip" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>
-              <svg class="btn__pop btn__pop--daisy sp-daisy" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-daisy"/></svg>
-            </a>
-            <a href="#contact" class="btn btn--ghost btn--bloom">
-              <span>Contact me</span>
-              <svg class="btn__pop btn__pop--cherry sp-cherry" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cherry"/></svg>
-            </a>
-          </div>
-          <div class="hero__meta">
-            <p class="hero__education">BSIT, Eastern Samar State University <span aria-hidden="true">/</span> Philippines</p>
-            <button class="plant-hint" type="button" data-plant-button>
-              <svg class="plant-hint__seedling" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29V15"/><path class="plant-hint__leaf" d="M16 17C10 17 6 13 6 7C12 7 16 11 16 17Z"/><path class="plant-hint__leaf" d="M16 14C16 8 20 4 26 4C26 10 22 14 16 14Z"/></svg>
-              <span data-plant-label>Click any empty spot to plant a flower</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <figure class="hero__portrait arch" data-arch>
-        <div class="arch__backdrop" aria-hidden="true">
-          <span class="arch__blob arch__blob--a" data-speed="-0.05"></span>
-          <span class="arch__blob arch__blob--b" data-speed="0.06"></span>
-          <span class="arch__blob arch__blob--c" data-speed="-0.1"></span>
-        </div>
-        <div class="arch__garden arch__garden--back" aria-hidden="true" data-arch-back></div>
-        <div class="arch__tilt">
-          <div class="arch__frame">
-            <img src="images/kyy.jpeg" alt="Jinky Suson in a soft pink dress, smiling and holding a bouquet of pink flowers while taking a mirror selfie" width="512" height="512" fetchpriority="high" decoding="async">
-          </div>
-          <svg class="arch__outline" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true"><path d="M5.5 123L4.6 50.5C4 22 25.5 3.6 50.6 3.4C76.4 3.2 96.6 22.6 96 50.2L95.4 122.4L5.5 123"/><path class="arch__outline-echo" d="M6.8 121.6L6.2 49.6C6.6 23.8 27 5.4 51.4 5.6C75.6 5.8 94.2 24.6 94 49.4L93.8 121.2"/></svg>
-        </div>
-        <svg class="arch__mound" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path class="arch__mound-soil" d="M4 52C30 18 110 8 200 8C290 8 370 18 396 52Z"/><path class="arch__mound-line" d="M4 52C30 18 110 8 200 8C290 8 370 18 396 52"/><path class="arch__mound-tufts" d="M70 26l3-12 3 11M74 24l6-8M300 22l3-12 3 11M200 10l2-9 3 8"/></svg>
-        <div class="arch__garden arch__garden--front" aria-hidden="true" data-arch-front>
-          <svg class="deco deco--peony sp-peony" style="--depth:22" viewBox="0 0 100 100"><use href="#fl-peony"/></svg>
-          <svg class="deco deco--peony-sm sp-peony" style="--depth:15" viewBox="0 0 100 100"><use href="#fl-peony"/></svg>
-          <svg class="deco deco--hibiscus sp-hibiscus" style="--depth:16" viewBox="0 0 100 100"><use href="#fl-hibiscus"/></svg>
-        </div>
-        <div class="arch__decor" aria-hidden="true">
-          <span class="garden-hero__moon"></span>
-          <svg class="deco deco--cherry-a sp-cherry" style="--depth:14" viewBox="0 0 100 100"><use href="#fl-cherry"/></svg>
-          <svg class="deco deco--leaf-a" style="--depth:6" viewBox="0 0 60 30"><use href="#leaf"/></svg>
-          <svg class="deco deco--leaf-b" style="--depth:10" viewBox="0 0 60 30"><use href="#leaf"/></svg>
-        </div>
-        <span class="sticker sticker--open" aria-hidden="true"><span class="sticker__pulse"></span>Open to opportunities</span>
-        <span class="sticker sticker--school" aria-hidden="true">BSIT, ESSU</span>
-        <span class="sticker sticker--samp" aria-hidden="true"><svg class="sp-sampaguita" viewBox="0 0 100 100"><use href="#fl-sampaguita"/></svg></span>
-        <span class="arch__bubble" aria-hidden="true">Hi, I’m Jinky!</span>
-        <figcaption class="arch__caption">Jinky Suson</figcaption>
+      <figure class="hero__portrait">
+        <img src="images/jin.webp" alt="Portrait of Jinky Suson" width="1254" height="1254" fetchpriority="high">
+        <figcaption>Jinky Suson</figcaption>
       </figure>
-
-      <div class="garden-bed" aria-hidden="true" data-garden-bed>
-        <svg class="garden-bed__ground" viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="garden-bed__soil" d="M0 46C130 30 250 54 390 42C540 28 660 56 820 42C980 28 1110 52 1260 38C1340 31 1400 36 1440 32L1440 96C1360 110 1260 92 1140 104C1000 118 880 94 720 106C560 118 430 96 300 108C180 118 80 100 0 110Z"/><path class="garden-bed__line" d="M0 46C130 30 250 54 390 42C540 28 660 56 820 42C980 28 1110 52 1260 38C1340 31 1400 36 1440 32"/><path class="garden-bed__tufts" d="M60 44l4-14 3 13M64 42l7-10M250 50l3-13 4 12M520 34l2-12 5 11M524 33l8-8M780 46l3-14 3 13M1020 38l2-12 4 11M1024 37l7-9M1300 36l3-13 3 12"/></svg>
-      </div>
-      <p class="garden-toast" role="status" aria-live="polite" data-garden-status></p>
     </section>
 
-    <section class="card section-card about-garden" id="about" aria-labelledby="aboutTitle">
-      <div class="about-garden__intro">
-        <div class="section-heading sh sh--squiggle">
-          <p class="eyebrow">A LITTLE ABOUT ME</p>
-          <h2 class="card__title" id="aboutTitle">About</h2>
-        </div>
-        <ul class="about-facts" aria-label="Quick facts">
-          <li class="about-facts__item about-facts__item--blush"><svg class="sp-cherry" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cherry"/></svg>UI/UX designer &amp; frontend developer</li>
-          <li class="about-facts__item about-facts__item--butter"><svg class="sp-sunflower" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>BSIT, Eastern Samar State University</li>
-          <li class="about-facts__item about-facts__item--sage"><svg class="sp-sampaguita" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sampaguita"/></svg>Based in the Philippines</li>
-          <li class="about-facts__item about-facts__item--lavender"><svg class="sp-lavender" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-lavender"/></svg>Designs and builds, backend included</li>
-        </ul>
+    <section class="card section-card" id="about" aria-labelledby="aboutTitle">
+      <div class="section-heading">
+        <p class="eyebrow">A LITTLE ABOUT ME</p>
+        <h2 class="card__title" id="aboutTitle">About</h2>
       </div>
       <div class="about__content">
         <p class="about__text">I’m an aspiring UI/UX designer and frontend developer who enjoys turning ideas into clear, usable, and visually polished experiences. My focus is on creating interfaces that are easy to understand, comfortable to use, and aligned with the needs of real people. I also build backends and databases for the systems I design.</p>
         <p class="about__text">Through academic and personal projects, I’ve worked on interface design, prototyping, responsive frontend development, and refining digital experiences. I’m always learning, testing new ideas, and looking for opportunities to grow as both a designer and a developer.</p>
       </div>
-      <div class="sprout-row" aria-hidden="true" data-sprouts></div>
     </section>
 
-    <section class="section-card skills-garden" id="skills" aria-labelledby="skillsTitle">
-      <header class="section-heading sh sh--center">
-        <span class="sh__sprig" aria-hidden="true">
-          <svg class="sh__sprig-flower sp-tulip" viewBox="0 0 100 100"><use href="#fl-tulip"/></svg>
-          <svg class="sh__sprig-flower sp-sunflower" viewBox="0 0 100 100"><use href="#fl-sunflower"/></svg>
-          <svg class="sh__sprig-flower sp-hibiscus" viewBox="0 0 100 100"><use href="#fl-hibiscus"/></svg>
-          <svg class="sh__sprig-flower sp-lavender" viewBox="0 0 100 100"><use href="#fl-lavender"/></svg>
-        </span>
+    <section class="card section-card" id="skills" aria-labelledby="skillsTitle">
+      <div class="section-heading">
         <p class="eyebrow">WHAT I WORK WITH</p>
         <h2 class="card__title" id="skillsTitle">Skills &amp; Tools</h2>
-        <p class="section-heading__description">One flower for each skill set. Bigger blooms are my core skills. Tap a flower to open or close it.</p>
-      </header>
-
-      <ul class="bq-legend" aria-label="Key">
-        <li><span class="sk sk--core sk--sample" aria-hidden="true"><svg class="sk__icon sp-tulip" viewBox="0 0 100 100"><use href="#fl-tulip"/></svg></span>Large bloom: core skill</li>
-        <li><span class="sk sk--mid sk--sample" aria-hidden="true"><svg class="sk__icon sp-tulip" viewBox="0 0 100 100"><use href="#fl-tulip"/></svg></span>Flower: working knowledge</li>
-        <li><span class="sk sk--bud sk--sample" aria-hidden="true"><svg class="sk__icon" viewBox="0 0 60 30"><use href="#leaf"/></svg></span>Bud: tools I use</li>
-      </ul>
-
-      <div class="bouquet" data-bouquet>
-        <div class="bq__group bq__group--uiux sp-tulip" data-bq-group>
-          <h3 class="bq__name">
-            <button class="bq__head" type="button" aria-expanded="true" aria-controls="bq-uiux">
-              <svg class="bq__bloom" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>
-              <span class="bq__tag">UI/UX Design</span>
-            </button>
-          </h3>
-          <ul class="bq__skills" id="bq-uiux">
-            <li class="sk sk--core"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>Figma<span class="sr-only">, core skill</span></li>
-            <li class="sk sk--core"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>Prototyping<span class="sr-only">, core skill</span></li>
-            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>Wireframing</li>
-            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>Visual hierarchy</li>
-            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>Responsive UI design</li>
-            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>Accessibility basics</li>
-            <li class="sk sk--bud"><svg class="sk__icon" viewBox="0 0 60 30" aria-hidden="true"><use href="#leaf"/></svg>WordPress<span class="sr-only">, tool</span></li>
-            <li class="sk sk--bud"><svg class="sk__icon" viewBox="0 0 60 30" aria-hidden="true"><use href="#leaf"/></svg>Framer<span class="sr-only">, tool</span></li>
+      </div>
+      <div class="skills-grid">
+        <div class="skills__panel">
+          <h3 class="skills__group-title">UI/UX Design</h3>
+          <ul class="skills">
+            <li>Figma</li><li>Wireframing</li><li>Prototyping</li><li>Visual hierarchy</li>
+            <li>Responsive UI design</li><li>Accessibility basics</li><li>WordPress</li><li>Framer</li>
           </ul>
         </div>
-
-        <div class="bq__group bq__group--front sp-sunflower" data-bq-group>
-          <h3 class="bq__name">
-            <button class="bq__head" type="button" aria-expanded="true" aria-controls="bq-front">
-              <svg class="bq__bloom" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>
-              <span class="bq__tag">Frontend Development</span>
-            </button>
-          </h3>
-          <ul class="bq__skills" id="bq-front">
-            <li class="sk sk--core"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>JavaScript<span class="sr-only">, core skill</span></li>
-            <li class="sk sk--core"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>SvelteKit<span class="sr-only">, core skill</span></li>
-            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>HTML</li>
-            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>CSS</li>
-            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>Svelte</li>
-            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>Responsive layouts</li>
+        <div class="skills__panel">
+          <h3 class="skills__group-title">Frontend Development</h3>
+          <ul class="skills">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Svelte</li><li>SvelteKit</li><li>Responsive layouts</li>
           </ul>
         </div>
-
-        <div class="bq__group bq__group--back sp-hibiscus" data-bq-group>
-          <h3 class="bq__name">
-            <button class="bq__head" type="button" aria-expanded="true" aria-controls="bq-back">
-              <svg class="bq__bloom" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-hibiscus"/></svg>
-              <span class="bq__tag">Backend &amp; Database</span>
-            </button>
-          </h3>
-          <ul class="bq__skills" id="bq-back">
-            <li class="sk sk--core"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-hibiscus"/></svg>Node.js<span class="sr-only">, core skill</span></li>
-            <li class="sk sk--core"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-hibiscus"/></svg>PostgreSQL<span class="sr-only">, core skill</span></li>
-            <li class="sk sk--core"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-hibiscus"/></svg>MySQL<span class="sr-only">, core skill</span></li>
+        <div class="skills__panel">
+          <h3 class="skills__group-title">Backend &amp; Database</h3>
+          <ul class="skills">
+            <li>Node.js</li><li>MySQL</li><li>PostgreSQL</li>
           </ul>
         </div>
-
-        <div class="bq__group bq__group--tools sp-lavender" data-bq-group>
-          <h3 class="bq__name">
-            <button class="bq__head" type="button" aria-expanded="true" aria-controls="bq-tools">
-              <svg class="bq__bloom" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-lavender"/></svg>
-              <span class="bq__tag">Development Tools</span>
-            </button>
-          </h3>
-          <ul class="bq__skills" id="bq-tools">
-            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-lavender"/></svg>Git</li>
-            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-lavender"/></svg>GitHub</li>
-            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-lavender"/></svg>Vercel</li>
-            <li class="sk sk--mid"><svg class="sk__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-lavender"/></svg>Chrome DevTools</li>
-            <li class="sk sk--bud"><svg class="sk__icon" viewBox="0 0 60 30" aria-hidden="true"><use href="#leaf"/></svg>VS Code<span class="sr-only">, tool</span></li>
-            <li class="sk sk--bud"><svg class="sk__icon" viewBox="0 0 60 30" aria-hidden="true"><use href="#leaf"/></svg>HeidiSQL<span class="sr-only">, tool</span></li>
-            <li class="sk sk--bud"><svg class="sk__icon" viewBox="0 0 60 30" aria-hidden="true"><use href="#leaf"/></svg>Aiven<span class="sr-only">, tool</span></li>
-            <li class="sk sk--bud"><svg class="sk__icon" viewBox="0 0 60 30" aria-hidden="true"><use href="#leaf"/></svg>Render<span class="sr-only">, tool</span></li>
-            <li class="sk sk--bud"><svg class="sk__icon" viewBox="0 0 60 30" aria-hidden="true"><use href="#leaf"/></svg>Netlify<span class="sr-only">, tool</span></li>
+        <div class="skills__panel">
+          <h3 class="skills__group-title">Development Tools</h3>
+          <ul class="skills">
+            <li>VS Code</li><li>Git</li><li>GitHub</li><li>Chrome DevTools</li><li>Aiven</li><li>HeidiSQL</li><li>Vercel</li><li>Render</li><li>Netlify</li>
           </ul>
-        </div>
-
-        <div class="bq__wrap" aria-hidden="true">
-          <svg class="bq__stems" viewBox="0 0 1000 170" preserveAspectRatio="none"><path d="M115 0C115 60 330 120 478 165"/><path d="M372 0C372 70 450 130 492 165"/><path d="M628 0C628 70 550 130 508 165"/><path d="M885 0C885 60 670 120 522 165"/><path class="bq__stems-leaf" d="M232 84C246 62 276 58 290 62C282 82 256 92 232 84Z"/><path class="bq__stems-leaf" d="M770 84C756 62 726 58 712 62C720 82 746 92 770 84Z"/></svg>
-          <svg class="bq__paper" viewBox="0 0 200 150"><path class="bq__paper-back" d="M20 18L100 146L180 18C150 30 50 30 20 18Z"/><path class="bq__paper-front" d="M8 34C60 52 140 52 192 34L112 146H88Z"/><path class="bq__paper-fold" d="M60 60L96 140M140 60L104 140"/><g class="bq__bow"><path d="M100 70C80 48 52 54 58 74C64 92 88 82 100 74Z"/><path d="M100 70C120 48 148 54 142 74C136 92 112 82 100 74Z"/><path d="M96 76L80 112L92 108L98 80M104 76L120 112L108 108L102 80"/><circle cx="100" cy="72" r="8"/></g></svg>
         </div>
       </div>
     </section>
 
     <section class="card section-card" id="projects" aria-labelledby="projectsTitle">
-      <div class="section-heading sh sh--doodle">
+      <div class="section-heading">
         <p class="eyebrow">SELECTED WORK</p>
         <h2 class="card__title" id="projectsTitle">Featured Projects</h2>
         <p class="section-heading__description">A closer look at the interfaces and systems I’ve designed and built.</p>
@@ -500,7 +206,7 @@
     </section>
 
     <section class="card section-card ui-designs" id="designs" aria-labelledby="designsTitle">
-      <div class="section-heading sh sh--tag">
+      <div class="section-heading">
         <p class="eyebrow">THE CREATIVE PLAYGROUND</p>
         <h2 class="card__title" id="designsTitle">UI Lab</h2>
         <p class="section-heading__description">A hands-on collection of interface explorations. Move through the canvas to explore the screens.</p>
@@ -529,7 +235,7 @@
     </section>
 
     <section class="card section-card" id="process" aria-labelledby="processTitle">
-      <div class="section-heading sh sh--split">
+      <div class="section-heading">
         <p class="eyebrow">HOW I APPROACH A PROJECT</p>
         <h2 class="card__title" id="processTitle">Design &amp; Development Process</h2>
         <p class="section-heading__description">A flexible framework I adapt to the scope and needs of each project.</p>
@@ -543,44 +249,19 @@
       </ol>
     </section>
 
-    <section class="card section-card contact-section contact-night" id="contact" aria-labelledby="contactTitle" data-night>
-      <div class="night__sky" aria-hidden="true">
-        <span class="night__glow"></span>
-        <span class="night__moon"></span>
-        <span class="night__petal" style="--px:3%;--pd:13s;--pdl:-2s;--ps:30px;--pc:#F9C3D0"></span>
-        <span class="night__petal" style="--px:46%;--pd:16s;--pdl:-9s;--ps:24px;--pc:#FFFFFF"></span>
-        <span class="night__petal" style="--px:54%;--pd:12s;--pdl:-5s;--ps:34px;--pc:#F38DA8"></span>
-        <span class="night__petal" style="--px:63%;--pd:15s;--pdl:-12s;--ps:26px;--pc:#E2B6F2"></span>
-        <span class="night__petal" style="--px:93%;--pd:14s;--pdl:-1s;--ps:30px;--pc:#FAD0DC"></span>
-        <span class="night__petal" style="--px:98%;--pd:17s;--pdl:-7s;--ps:24px;--pc:#F7C948"></span>
-        <div class="night__fireflies" data-night-fireflies></div>
-      </div>
-
-      <figure class="contact-photo" aria-hidden="true">
-        <span class="contact-photo__frame"><img src="images/kyy.jpeg" alt="" width="512" height="512" loading="lazy" decoding="async"></span>
-        <svg class="contact-photo__wave" viewBox="0 0 48 48"><g class="contact-photo__hand"><path d="M17 40c-5-3-9-9-10-14-.5-2 1.6-3 3-1.6l4 4.6V10.5c0-1.8 3-1.8 3 0V22h1V7.5c0-1.8 3-1.8 3 0V22h1V9.5c0-1.8 3-1.8 3 0V23h1v-9c0-1.8 3-1.8 3 0V28c0 7-4 12.6-11 12Z"/></g><path class="contact-photo__lines" d="M36 8c3 1.4 5 3.6 6 6.4M38 3.6c4 2 6.8 5 8 9"/></svg>
-      </figure>
-
+    <section class="card section-card contact-section" id="contact" aria-labelledby="contactTitle">
       <div class="contact-section__copy">
-        <div class="contact-status">
-          <p class="contact-section__availability"><span aria-hidden="true"></span>Open to opportunities</p>
-          <!-- EDIT ME: change the reply-time line below to whatever is true for you. -->
-          <p class="contact-status__reply">Usually replies within a day</p>
-        </div>
-        <h2 class="card__title" id="contactTitle"><span class="contact-title__line">Have a project in mind?</span><br><span class="contact-title__line">Let's make it happen.</span></h2>
+        <p class="contact-section__availability"><span aria-hidden="true"></span>Open to opportunities</p>
+        <h2 class="card__title" id="contactTitle">Have a project in mind?<br>Let's make it happen.</h2>
         <p>I'm interested in UI/UX design, frontend development, and meaningful collaborations. Let's connect and create something great.</p>
       </div>
-
       <div class="contact-links">
-        <a class="contact-action contact-action--primary" href="mailto:jinkysuson09@gmail.com" data-bouquet-burst>
+        <a class="contact-action contact-action--primary" href="mailto:jinkysuson09@gmail.com">
           <svg class="contact-action__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h16.5v12.5H3.75zM4.5 6.5l7.5 6 7.5-6"/></svg>
-          <span class="contact-action__label">
-            <span>Email Me</span>
-            <span class="contact-action__sub">jinkysuson09@gmail.com</span>
-          </span>
+          <span>Email Me</span>
           <span class="contact-action__arrow" aria-hidden="true">↗</span>
         </a>
-        <a class="contact-action contact-action--whatsapp" href="https://wa.me/639855162530" target="_blank" rel="noopener noreferrer">
+        <a class="contact-action" href="https://wa.me/639855162530" target="_blank" rel="noopener noreferrer">
           <svg class="contact-action__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.6.7-.5 1-.2l1 1.4c.2.3.1.6-.2.9l-.6.6c.5 1 1.3 1.8 2.4 2.3l.6-.6c.3-.3.6-.4.9-.2l1.4 1c.3.2.4.7.1 1-.5.7-1.2 1-2 .8-2.8-.7-5-2.9-5.7-5.7-.2-.6.2-1 .9-1.3Z"/></svg>
           <span>WhatsApp</span>
           <span class="contact-action__arrow" aria-hidden="true">↗</span>
@@ -590,41 +271,23 @@
             <svg class="contact-action__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.75v11.5m-4.25-4.25L12 15.75l4.25-4.75M4.75 17v3.25h14.5V17"/></svg>
             <span>Download Resume</span>
             <span class="contact-action__arrow" aria-hidden="true">↓</span>
-            <span class="cv-dangle" aria-hidden="true"><span class="cv-dangle__tag"></span><span class="cv-dangle__tag"></span></span>
           </button>
           <div class="cv-menu" id="cvMenu" aria-label="Choose a resume to download" aria-hidden="true">
-            <a class="cv-menu__option" href="assets/UI-UX-Designer-CV.pdf" download="Jinky-Suson-UI-UX-Designer-Resume.pdf" aria-label="UI/UX Designer Resume" title="UI/UX Designer Resume">
+            <a class="cv-menu__option" href="assets/UI-UX-Designer-CV.pdf" download="Jinky-Suson-UI-UX-Designer-Resume.pdf">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 5.3 4 4M4.5 19.5l4.1-.9L19 8.2a2.1 2.1 0 0 0-3-3L5.6 15.6l-1.1 3.9Z"/><path d="m13.3 6.7 4 4"/></svg>
-              <span class="cv-label"><span class="cv-label--full">UI/UX Designer Resume</span><span class="cv-label--short">UI/UX Resume</span></span>
+              <span>UI/UX Designer Resume</span>
             </a>
-            <a class="cv-menu__option" href="assets/Frontend-Developer-CV.pdf" download="Jinky-Suson-Frontend-Developer-Resume.pdf" aria-label="Frontend Developer Resume" title="Frontend Developer Resume">
+            <a class="cv-menu__option" href="assets/Frontend-Developer-CV.pdf" download="Jinky-Suson-Frontend-Developer-Resume.pdf">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
-              <span class="cv-label"><span class="cv-label--full">Frontend Developer Resume</span><span class="cv-label--short">Frontend Resume</span></span>
+              <span>Frontend Developer Resume</span>
             </a>
           </div>
         </div>
-      </div>
-
-      <div class="night__garden" aria-hidden="true">
-        <div class="night__flowers" data-night-flowers></div>
-        <svg class="night__grass" viewBox="0 0 1440 70" preserveAspectRatio="none"><path class="night__grass-fill" d="M0 22C120 8 240 30 380 18C520 6 640 28 800 16C960 4 1100 26 1240 14C1330 7 1400 12 1440 10V70H0Z"/><path class="night__grass-line" d="M0 22C120 8 240 30 380 18C520 6 640 28 800 16C960 4 1100 26 1240 14C1330 7 1400 12 1440 10"/></svg>
-        <span class="mabuhay" data-mabuhay>Mabuhay!</span>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="dog-yard" data-dog-yard>
-      <p class="dog-yard__label">Click or pet the dog <svg class="dog-yard__arrow" viewBox="0 0 40 26" aria-hidden="true"><path d="M2 5c9-4 21-2 28 15"/><path d="M24 17l6 4 3-7"/></svg></p>
-      <div class="dog-yard__strip" data-dog-strip>
-        <div class="dog" data-dog>
-          <span class="dog__shadow" aria-hidden="true"></span>
-          <button class="dog__btn" type="button" aria-label="Pet the dog"><span class="dog__flip"><span class="dog__bob"><span class="dog__win"><img class="dog__sheet" alt="" aria-hidden="true"></span></span></span></button>
-          <span class="dog__fx" aria-hidden="true"></span>
-          <p class="dog__bubble" data-dog-bubble aria-live="polite"></p>
-        </div>
-      </div>
-    </div>
     <div class="site-footer__inner">
       <p>© 2026 Jinky Suson</p>
       <div class="site-footer__links">
@@ -644,7 +307,5 @@
     </div>
   </div>
   <script src="script.js"></script>
-  <script src="garden.js" defer></script>
-  <script src="dog.js" defer></script>
 </body>
 </html>
