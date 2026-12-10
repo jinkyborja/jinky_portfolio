@@ -340,6 +340,22 @@
     window.setTimeout(() => plant.remove(), motionOK() ? 720 : 0);
   }
 
+  // Opening the resume menu clears any click-planted flower that would sit on top of its cards.
+  const cvMenuEl = document.getElementById('cvMenu');
+  if (cvMenuEl) {
+    new MutationObserver(() => {
+      if (!cvMenuEl.classList.contains('is-open')) return;
+      const box = cvMenuEl.getBoundingClientRect();
+      freePlants.slice().forEach((plant) => {
+        const hit = [plant, ...plant.querySelectorAll('*')].some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.width && r.left < box.right + 8 && r.right > box.left - 8 && r.top < box.bottom + 40 && r.bottom > box.top - 8;
+        });
+        if (hit) fadeOut(plant);
+      });
+    }).observe(cvMenuEl, { attributes: true, attributeFilter: ['class'] });
+  }
+
   function plantFree(pageX, pageY, { announce = false } = {}) {
     const species = pick(SPECIES);
     const plant = createPlant(species, { h: rand(40, 100), s: rand(38, 58), z: 1 });
