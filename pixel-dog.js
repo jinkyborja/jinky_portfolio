@@ -780,6 +780,14 @@ function sync() {
 }
 new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; sync(); }).observe(lane);
 document.addEventListener('visibilitychange', sync);
+// The Contact letter opened: one awake pet comments, once per visit, if the lane is on screen
+let lettered = false;
+addEventListener('pd-letter', () => {
+  const P = pets.filter(free)[Math.random() < 0.5 ? 0 : 1] || pets.find(free);
+  if (lettered || !running || !P) return;
+  lettered = true;
+  say(P, P === milky ? 'that’s from my human!' : 'pretending not to read it');
+});
 reduce.addEventListener?.('change', reset);
 let rz = 0;
 addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(measure); });

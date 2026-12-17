@@ -404,20 +404,33 @@
         </div>
       </div>
       <svg class="deco deco--heart contact__heart" data-float="0.16" aria-hidden="true"><use href="#i-heart"/></svg>
-      <div class="contact__sky" aria-hidden="true">
-        <svg class="chute" data-reveal viewBox="0 0 240 284"><g class="chute__sway"><g class="chute__bob">
-          <path d="M12 112 120 236M48 112 120 236M84 112 120 236M156 112 120 236M192 112 120 236M228 112 120 236" stroke="#FFF0F4" stroke-width="2"/>
-          <g stroke="#6E0F2C" stroke-width="2" stroke-linejoin="round">
-            <path fill="#FFF0F4" d="M12 112A108 100 0 0 1 228 112a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0z"/>
-            <path fill="#F7B9CB" d="M12 112A108 100 0 0 1 120 12A72 100 0 0 0 48 112a9 9 0 0 1-18 0a9 9 0 0 1-18 0zM84 112A36 100 0 0 1 120 12V112a9 9 0 0 1-18 0a9 9 0 0 1-18 0zM156 112A36 100 0 0 0 120 12A72 100 0 0 1 192 112a9 9 0 0 1-18 0a9 9 0 0 1-18 0z"/>
-            <g class="chute__load"><g transform="rotate(-6 120 236)">
+      <div class="contact__sky">
+        <div class="chute" data-reveal><div class="chute__sway"><div class="chute__bob">
+          <svg class="chute__art" viewBox="0 0 240 284" aria-hidden="true">
+            <path d="M12 112 120 236M48 112 120 236M84 112 120 236M156 112 120 236M192 112 120 236M228 112 120 236" stroke="#FFF0F4" stroke-width="2"/>
+            <g stroke="#6E0F2C" stroke-width="2" stroke-linejoin="round">
+              <path fill="#FFF0F4" d="M12 112A108 100 0 0 1 228 112a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0z"/>
+              <path fill="#F7B9CB" d="M12 112A108 100 0 0 1 120 12A72 100 0 0 0 48 112a9 9 0 0 1-18 0a9 9 0 0 1-18 0zM84 112A36 100 0 0 1 120 12V112a9 9 0 0 1-18 0a9 9 0 0 1-18 0zM156 112A36 100 0 0 0 120 12A72 100 0 0 1 192 112a9 9 0 0 1-18 0a9 9 0 0 1-18 0z"/>
+            </g>
+          </svg>
+          <button class="chute__env" type="button" aria-label="Open the letter" aria-expanded="false" aria-controls="letter">
+            <span class="chute__hint" aria-hidden="true">open me <svg viewBox="0 0 40 24"><use href="#i-arrow"/></svg></span>
+            <svg viewBox="88 232 68 56" aria-hidden="true"><g transform="rotate(-6 120 236)" stroke="#6E0F2C" stroke-width="2" stroke-linejoin="round">
               <path d="M120 236v6" stroke="#FFF0F4"/>
               <rect x="92" y="242" width="56" height="38" rx="3" fill="#FFF0F4"/>
-              <path d="m93 244 27 20 27-20" fill="none"/>
-              <path fill="#F7B9CB" d="M120 271c-6-4-9-7-9-10a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c0 3-3 6-9 10z"/>
-            </g></g>
-          </g>
-        </g></g></svg>
+              <path class="env__flap" d="M92 242h56l-28 22z" fill="#FFF0F4"/>
+              <path class="env__seal" fill="#F7B9CB" d="M120 271c-6-4-9-7-9-10a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c0 3-3 6-9 10z"/>
+            </g></svg>
+          </button>
+        </div></div></div>
+      </div>
+      <div class="letter" id="letter" role="dialog" aria-labelledby="letterTitle" hidden>
+        <h3 class="letter__title letter__line" id="letterTitle" tabindex="-1" style="--i:0">Dear future teammate,</h3>
+        <p class="letter__line" style="--i:1">Thanks for scrolling all the way down. I’m Jinky, a UI/UX designer and frontend developer who likes interfaces that feel clear and kind. If you have an internship or junior role in mind, I’d love to hear about it.</p>
+        <p class="letter__sign letter__line" style="--i:2">— Jinky ♡</p>
+        <p class="letter__ps letter__line" style="--i:3">P.S. Milky says hi. Orange is pretending not to care.</p>
+        <div class="letter__actions letter__line" style="--i:4"></div>
+        <button class="letter__close" type="button" aria-label="Close the letter"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></button>
       </div>
     </section>
   </main>
