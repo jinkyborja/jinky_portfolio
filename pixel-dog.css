@@ -1,7 +1,5 @@
-/* Pixel pets, Milky and Orange, walking a lane along the bottom of the footer (pixel-dog.js) */
-/* --px is one sprite pixel. The footer reserves --lane of padding: the pets walk along the bottom
-   and speech bubbles sit above them, all below the footer text. The lane ignores the pointer;
-   only the pets themselves are clickable. */
+/* Pixel pets (pixel-dog.js). --px is one sprite pixel; the footer reserves --lane below its text.
+   The lane ignores the pointer: only the pets are clickable. */
 .site-footer.pd-has-lane {
   --px: 4px; --dog: calc(16 * var(--px)); --lane: calc(var(--dog) + 66px);
   position: relative;
@@ -10,24 +8,17 @@
 }
 .pd-lane {
   position: absolute; left: 50%; bottom: 12px;
-  width: min(1240px, calc(100% - 2 * var(--gutter, 16px)));
-  height: var(--lane);
+  width: min(1240px, calc(100% - 2 * var(--gutter, 16px))); height: var(--lane);
   translate: -50% 0;
   pointer-events: none;
 }
+.pd-lane svg { shape-rendering: crispEdges; }
 .pd-walker { position: absolute; left: 0; bottom: 0; width: calc(18 * var(--px)); height: var(--dog); will-change: transform; }
-
 .pd-pet {
-  position: absolute; inset: 0;
-  padding: 0;
-  border: 0; border-radius: 8px;
-  background: none;
-  cursor: pointer;
-  pointer-events: auto;
-  touch-action: none;
-  -webkit-tap-highlight-color: transparent;
-  -webkit-touch-callout: none;
-  user-select: none;
+  position: absolute; inset: 0; padding: 0;
+  border: 0; border-radius: 8px; background: none;
+  cursor: pointer; pointer-events: auto; touch-action: none; user-select: none;
+  -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
 }
 .pd-pet:focus-visible { outline: 2px solid var(--on-page, #6E0F2C); outline-offset: 4px; }
 .pd-face { display: block; width: 100%; height: 100%; }
@@ -35,74 +26,60 @@
 .pd-sprite { position: relative; display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
 .pd-sprite svg { display: block; width: 100%; height: 100%; image-rendering: pixelated; overflow: visible; }
 
-/* Walk cycle: a 4-frame strip shown through a one-frame window, stepped by CSS */
-.pd-walk { display: none; position: absolute; inset: 0; overflow: hidden; }
-.pd-sprite .pd-walk svg { width: 400%; animation: pd-steps 0.5s steps(4) infinite; }
+/* Walk and run: 4-frame strips in a one-frame window */
+.pd-walk, .pd-run { display: none; position: absolute; inset: 0; overflow: hidden; }
+.pd-sprite .pd-walk svg, .pd-sprite .pd-run svg { width: 400%; animation: pd-steps 0.5s steps(4) infinite; }
 .pd-sprite.is-zoom .pd-walk svg { animation-duration: 0.2s; }
-.pd-sprite.is-walk .pd-still { display: none; }
-.pd-sprite.is-walk .pd-walk { display: block; }
+.pd-sprite .pd-run svg { animation-duration: 0.28s; }
+.pd-run { scale: 1.08 0.94; transform-origin: 50% 100%; }
+.pd-sprite.is-walk .pd-still, .pd-sprite.is-run .pd-still { display: none; }
+.pd-sprite.is-walk .pd-walk, .pd-sprite.is-run .pd-run { display: block; }
 @keyframes pd-steps { to { transform: translateX(-100%); } }
 
-/* Dark mode: a cream sticker halo keeps the wine outlines visible on the wine page */
-html[data-theme="dark"] .pd-still,
-html[data-theme="dark"] .pd-walk,
-html[data-theme="dark"] .pd-fx svg {
+/* Dark mode: a cream halo keeps the outlines visible */
+html[data-theme="dark"] :is(.pd-still, .pd-walk, .pd-run, .pd-fx svg) {
   filter: drop-shadow(2px 0 0 #FFF0F4) drop-shadow(-2px 0 0 #FFF0F4) drop-shadow(0 2px 0 #FFF0F4) drop-shadow(0 -2px 0 #FFF0F4);
 }
 
-.pd-bob     { animation: pd-bob 1.6s steps(1) infinite; }
-.pd-sleep   { animation: pd-bob 3.2s steps(1) infinite; }
-.pd-hop     { animation: pd-hop 0.9s steps(1) 1; }
-.pd-hop1    { animation: pd-hop 0.45s steps(1) 1; }
-.pd-spin    { animation: pd-spin 0.8s steps(1) 1; }
+.pd-bob { animation: pd-bob 1.6s steps(1) infinite; }
+.pd-sleep { animation: pd-bob 3.2s steps(1) infinite; }
+.pd-hop { animation: pd-hop 0.9s steps(1) 1; }
+.pd-hop1 { animation: pd-hop 0.45s steps(1) 1; }
+.pd-spin { animation: pd-spin 0.8s steps(1) 1; }
 .pd-stretch { animation: pd-stretch 2.2s steps(1) 1; }
-.pd-dance   { animation: pd-hop 0.45s steps(1) 3, pd-spin 1.35s steps(1) 1; }
+.pd-dance { animation: pd-hop 0.45s steps(1) 3, pd-spin 1.35s steps(1) 1; }
+.pd-skid { transform: skewX(-12deg); }
 @keyframes pd-bob { 0%, 100% { transform: none; } 50% { transform: translateY(var(--px)) scaleY(0.97); } }
-@keyframes pd-hop {
-  0%, 50%, 100% { transform: none; }
-  12%, 62% { transform: translateY(calc(-3 * var(--px))); }
-  25%, 75% { transform: translateY(calc(-5 * var(--px))); }
-  37%, 87% { transform: translateY(calc(-2 * var(--px))); }
-}
-@keyframes pd-spin {
-  0%, 100% { scale: 1 1; }
-  12% { scale: 0.5 1; } 25% { scale: -1 1; } 37% { scale: -0.5 1; }
-  50% { scale: 1 1; } 62% { scale: 0.5 1; } 75% { scale: -1 1; } 87% { scale: -0.5 1; }
-}
+@keyframes pd-hop { 0%, 50%, 100% { transform: none; } 12%, 62% { transform: translateY(calc(-3 * var(--px))); } 25%, 75% { transform: translateY(calc(-5 * var(--px))); } 37%, 87% { transform: translateY(calc(-2 * var(--px))); } }
+@keyframes pd-spin { 0%, 100% { scale: 1 1; } 12% { scale: 0.5 1; } 25% { scale: -1 1; } 37% { scale: -0.5 1; } 50% { scale: 1 1; } 62% { scale: 0.5 1; } 75% { scale: -1 1; } 87% { scale: -0.5 1; } }
 @keyframes pd-stretch { 0%, 70%, 100% { transform: none; } 35% { transform: scale(1.12, 0.9); } }
 
-/* Speech bubble: one at a time, above the speaker; JS sets left and the tail position */
+/* Speech bubble: JS moves it with the speaker (translate) and sets the tail */
 .pd-bubble {
   --tail: 50%;
+  transform-origin: var(--tail) 100%;
   position: absolute; left: 0; bottom: calc(var(--dog) + 12px); z-index: 3;
-  width: max-content;
-  padding: 4px 10px;
+  width: max-content; padding: 4px 10px;
   background: #FFF0F4; color: #6E0F2C;
-  font: 700 1.05rem/1.15 var(--f-script, cursive);
-  text-align: center;
+  font: 700 1.05rem/1.15 var(--f-script, cursive); text-align: center;
   box-shadow: 0 -3px 0 #6E0F2C, 0 3px 0 #6E0F2C, -3px 0 0 #6E0F2C, 3px 0 0 #6E0F2C;
-  pointer-events: none;
-  visibility: hidden;
+  pointer-events: none; visibility: hidden;
 }
 .pd-bubble b { font: 700 0.68rem/1 var(--f-body, sans-serif); letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 0.15em; }
 .pd-bubble.is-on { visibility: visible; animation: pd-pop 0.2s steps(2) 1; }
 .pd-bubble::after {
   content: ""; position: absolute; top: 100%; left: calc(var(--tail) - 3px);
-  width: 6px; height: 3px; margin-top: 3px;
-  background: #FFF0F4;
+  width: 6px; height: 3px; margin-top: 3px; background: #FFF0F4;
   box-shadow: -3px 0 #6E0F2C, 3px 0 #6E0F2C, 0 3px #6E0F2C, 0 6px 0 -1.5px #6E0F2C;
 }
 @keyframes pd-pop { from { scale: 0.6; } to { scale: 1; } }
 
+/* Effects (.is-r = facing right) */
 .pd-fx { position: absolute; left: 50%; bottom: calc(0.55 * var(--dog)); z-index: 3; pointer-events: none; line-height: 0; }
 .pd-woof { left: 0; bottom: calc(var(--dog) + 2px); translate: -40% 0; animation: pd-pop 0.2s steps(2) 1; }
 .pd-walker:has(.is-r) .pd-woof { left: auto; right: 0; translate: 40% 0; }
 .pd-heart { --hx: 0px; translate: calc(-50% + var(--hx)) 0; opacity: 0; animation: pd-float 1.2s steps(6) 1 both; }
-@keyframes pd-float {
-  0% { transform: translateY(0); opacity: 1; }
-  80% { opacity: 1; }
-  100% { transform: translateY(calc(-1.5 * var(--px) - 22px)); opacity: 0; }
-}
+@keyframes pd-float { 0% { transform: translateY(0); opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(calc(-1.5 * var(--px) - 22px)); opacity: 0; } }
 .pd-burst { bottom: calc(var(--dog) * 0.4); translate: -50% 0; animation: pd-burst 1.6s steps(8) 1 both; }
 @keyframes pd-burst { 0% { scale: 0.3; opacity: 1; } 40% { scale: 1.15; } 75% { opacity: 1; } 100% { scale: 1.3; opacity: 0; } }
 .pd-purr { left: auto; right: -4px; bottom: calc(0.5 * var(--dog)); animation: pd-purr 0.6s steps(2) infinite; }
@@ -111,6 +88,9 @@ html[data-theme="dark"] .pd-fx svg {
 .pd-cup { left: 0; bottom: calc(0.55 * var(--dog)); translate: -60% 0; animation: pd-fall 0.9s steps(6) 1 both; }
 .pd-walker:has(.is-r) .pd-cup { left: auto; right: 0; translate: 60% 0; }
 @keyframes pd-fall { 0%, 30% { transform: none; } 100% { transform: translateY(calc(0.5 * var(--dog))) rotate(90deg); } }
+.pd-dust { left: auto; right: -6px; bottom: 0; animation: pd-dust 0.4s steps(2) 1 both; }
+.pd-walker:has(.is-r) .pd-dust { right: auto; left: -6px; }
+@keyframes pd-dust { from { scale: 0.6; } to { scale: 1.3; opacity: 0.4; } }
 .pd-zzz { left: auto; right: 0; bottom: calc(0.6 * var(--dog)); display: flex; align-items: flex-end; gap: 2px; }
 .pd-walker:has(.is-r) .pd-zzz { right: auto; left: 0; }
 .pd-zzz span { animation: pd-z 2.4s steps(4) infinite both; }
@@ -123,5 +103,5 @@ html[data-theme="dark"] .pd-fx svg {
 @media (max-width: 479px) { .site-footer.pd-has-lane { --px: 3px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .pd-sprite, .pd-sprite .pd-walk svg, .pd-bubble.is-on, .pd-fx, .pd-fx span { animation: none !important; }
+  .pd-sprite, .pd-sprite svg, .pd-bubble.is-on, .pd-fx, .pd-fx span { animation: none !important; }
 }
