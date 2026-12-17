@@ -203,14 +203,19 @@ const savedTheme = storedTheme === 'dark' || storedTheme === 'light'
   : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
 if (themeToggle) {
+  // Old icon + text toggle (privacy page); the swirl toggle has neither
   const iconEl = themeToggle.querySelector('.theme-toggle__icon');
   const textEl = themeToggle.querySelector('.theme-toggle__text');
 
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
     const isDark = theme === 'dark';
-    iconEl.textContent = isDark ? '☀' : '☾';
-    textEl.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    if (iconEl) iconEl.textContent = isDark ? '☀' : '☾';
+    if (textEl) textEl.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+    themeToggle.setAttribute('aria-label', label);
+    themeToggle.setAttribute('title', label);
+    themeToggle.setAttribute('aria-pressed', String(isDark));
     writeStoredPreference('portfolio-theme', theme);
   }
 
