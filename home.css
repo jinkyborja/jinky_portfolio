@@ -835,6 +835,26 @@ section[id] { scroll-margin-top: 96px; }
 .resume-dd__item:hover small, .resume-dd__item:focus-visible small { color: var(--pink); }
 .resume-dd__item:focus-visible { outline: 2px solid var(--wine-2); outline-offset: 2px; box-shadow: none; }
 .contact__heart { right: 7%; top: 18%; width: 64px; height: 64px; color: var(--pink); }
+/* Parachute (desktop only): clipped to the panel, behind the copy, buttons and open dropdown */
+.contact__sky { display: none; }
+@media (min-width: 1100px) {
+  .contact__sky { display: block; position: absolute; inset: 0; z-index: -1; overflow: clip; border-radius: inherit; pointer-events: none; }
+  /* top: just below the heart's full parallax range (18% + its 64px + 70px float + bob + gap) */
+  .chute { position: absolute; right: 5%; top: calc(18% + 166px); width: 192px; height: auto; overflow: visible; }
+}
+@media (min-width: 1280px) { .chute { width: 240px; } }
+.chute g { transform-box: view-box; }
+.chute__sway { transform-origin: 120px 12px; animation: chute-sway 7s ease-in-out infinite alternate; }
+.chute__bob { animation: chute-bob 3.5s ease-in-out infinite alternate; }
+.chute__load { transform-origin: 120px 236px; animation: chute-swing 7s ease-in-out 0.3s infinite alternate; }
+.contact__sky.is-off g { animation-play-state: paused; }
+@keyframes chute-sway { from { transform: translateX(-3px) rotate(-4deg); } to { transform: translateX(3px) rotate(4deg); } }
+@keyframes chute-bob { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+@keyframes chute-swing { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .chute[data-reveal] { transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+  html.js .chute[data-reveal]:not(.is-visible) { transform: translateY(-60px); }
+}
 
 /* ---------- 16. Footer ---------- */
 .site-footer { padding: clamp(24px, 4vw, 40px) var(--gutter) 48px; color: var(--on-page); }
@@ -950,5 +970,6 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
   html.js [data-reveal] { opacity: 1; transform: none; }
   .btn:hover { animation: none; }
   .resume-dd__panel { animation: none; }
+  .chute g { animation: none !important; }
   .theme-toggle, .theme-toggle__swirl, .theme-toggle__c, .theme-toggle__rest, .theme-toggle__ring { transition: none !important; }
 }
