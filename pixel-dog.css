@@ -1,27 +1,49 @@
-/* Pixel dog perched on the footer "Back to top" button (pixel-dog.js) */
-/* --px is one sprite pixel; the top margin reserves room so the dog never covers footer text */
-.pd-perch { --px: 4px; --dog: calc(16 * var(--px)); position: relative; display: inline-flex; margin-top: calc(var(--dog) + 4px); }
-.site-footer__inner:has(.pd-perch),
-.site-footer__links:has(.pd-perch) { align-items: flex-end; }
-.site-footer__inner:has(.pd-perch) > p:not(.site-footer__sign) { margin-block: 0; padding-bottom: 9px; }
+/* Pixel dog walking a lane along the bottom of the footer (pixel-dog.js) */
+/* --px is one sprite pixel. The footer reserves --lane of padding so the dog walks in clear
+   space below the footer text; the lane itself ignores the pointer, only the dog is clickable. */
+.site-footer.pd-has-lane {
+  --px: 4px; --dog: calc(16 * var(--px)); --lane: calc(var(--dog) + 7 * var(--px));
+  position: relative;
+  padding-bottom: calc(var(--lane) + 24px);
+  overflow-x: clip;
+}
+.pd-lane {
+  position: absolute; left: 50%; bottom: 12px;
+  width: min(1240px, calc(100% - 2 * var(--gutter, 16px)));
+  height: var(--lane);
+  translate: -50% 0;
+  pointer-events: none;
+}
+.pd-walker { position: absolute; left: 0; bottom: 0; width: calc(18 * var(--px)); height: var(--dog); will-change: transform; }
 
 .pd-dog {
-  position: absolute; left: 50%; bottom: 100%; z-index: 2;
-  translate: -50% 0;
-  padding: 4px 4px 0;
+  position: absolute; inset: 0;
+  padding: 0;
   border: 0; border-radius: 8px;
   background: none;
   cursor: pointer;
+  pointer-events: auto;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
   user-select: none;
 }
-.pd-sprite { display: block; width: calc(18 * var(--px)); height: var(--dog); transform-origin: 50% 100%; }
+.pd-dog:focus-visible { outline: 2px solid var(--on-page, #6E0F2C); outline-offset: 4px; }
+.pd-face { display: block; width: 100%; height: 100%; }
+.pd-face.is-r { scale: -1 1; }
+.pd-sprite { position: relative; display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
 .pd-sprite svg { display: block; width: 100%; height: 100%; image-rendering: pixelated; overflow: visible; }
 
+/* Walk cycle: a 4-frame strip shown through a one-frame window, stepped by CSS */
+.pd-walk { display: none; position: absolute; inset: 0; overflow: hidden; }
+.pd-sprite .pd-walk svg { width: 400%; animation: pd-steps 0.5s steps(4) infinite; }
+.pd-sprite.is-walk .pd-still { display: none; }
+.pd-sprite.is-walk .pd-walk { display: block; }
+@keyframes pd-steps { to { transform: translateX(-100%); } }
+
 /* Dark mode: a cream sticker halo keeps the wine outline visible on the wine page */
-html[data-theme="dark"] .pd-sprite svg,
+html[data-theme="dark"] .pd-still,
+html[data-theme="dark"] .pd-walk,
 html[data-theme="dark"] .pd-fx svg {
   filter: drop-shadow(2px 0 0 #FFF0F4) drop-shadow(-2px 0 0 #FFF0F4) drop-shadow(0 2px 0 #FFF0F4) drop-shadow(0 -2px 0 #FFF0F4);
 }
@@ -47,45 +69,49 @@ html[data-theme="dark"] .pd-fx svg {
 }
 @keyframes pd-stretch { 0%, 70%, 100% { transform: none; } 35% { transform: scale(1.12, 0.9); } }
 
+/* Speech bubble beside the dog; .is-left puts it on the dog's left when there's more room there */
 .pd-bubble {
-  --shift: 0px;
-  position: absolute; left: 50%; bottom: calc(100% + var(--dog) + 14px); z-index: 3;
-  translate: calc(-50% + var(--shift)) 0;
+  position: absolute; left: calc(100% + 14px); bottom: calc(0.4 * var(--dog)); z-index: 3;
+  width: max-content; max-width: var(--room, 240px);
   padding: 4px 10px;
   background: #FFF0F4; color: #6E0F2C;
   font: 700 1.15rem/1.1 var(--f-script, cursive);
-  white-space: nowrap;
+  text-align: center;
   box-shadow: 0 -3px 0 #6E0F2C, 0 3px 0 #6E0F2C, -3px 0 0 #6E0F2C, 3px 0 0 #6E0F2C;
   pointer-events: none;
   visibility: hidden;
 }
+.pd-bubble.is-left { left: auto; right: calc(100% + 14px); }
 .pd-bubble.is-on { visibility: visible; animation: pd-pop 0.2s steps(2) 1; }
 .pd-bubble::after {
-  content: ""; position: absolute; top: 100%; left: calc(50% - var(--shift) - 3px);
-  width: 6px; height: 3px; margin-top: 3px;
+  content: ""; position: absolute; top: calc(50% - 3px); right: calc(100% + 3px);
+  width: 3px; height: 6px;
   background: #FFF0F4;
-  box-shadow: -3px 0 #6E0F2C, 3px 0 #6E0F2C, 0 3px #6E0F2C, 0 6px 0 -1.5px #6E0F2C;
+  box-shadow: 0 -3px #6E0F2C, 0 3px #6E0F2C, -3px 0 #6E0F2C;
 }
+.pd-bubble.is-left::after { right: auto; left: calc(100% + 3px); box-shadow: 0 -3px #6E0F2C, 0 3px #6E0F2C, 3px 0 #6E0F2C; }
 @keyframes pd-pop { from { scale: 0.6; } to { scale: 1; } }
 
-.pd-fx { position: absolute; left: 50%; bottom: 100%; z-index: 3; pointer-events: none; line-height: 0; }
-.pd-woof { translate: calc(-100% - var(--dog) / 2 + 4px) calc(-1 * var(--dog) + 6px); animation: pd-pop 0.2s steps(2) 1; }
-.pd-heart { --hx: 0px; translate: calc(-50% + var(--hx)) calc(-0.6 * var(--dog)); opacity: 0; animation: pd-float 1.2s steps(6) 1 both; }
+.pd-fx { position: absolute; left: 50%; bottom: calc(0.55 * var(--dog)); z-index: 3; pointer-events: none; line-height: 0; }
+.pd-woof { left: 0; bottom: calc(var(--dog) + 2px); translate: -40% 0; animation: pd-pop 0.2s steps(2) 1; }
+.pd-walker:has(.is-r) .pd-woof { left: auto; right: 0; translate: 40% 0; }
+.pd-heart { --hx: 0px; translate: calc(-50% + var(--hx)) 0; opacity: 0; animation: pd-float 1.2s steps(6) 1 both; }
 @keyframes pd-float {
   0% { transform: translateY(0); opacity: 1; }
   80% { opacity: 1; }
-  100% { transform: translateY(-48px); opacity: 0; }
+  100% { transform: translateY(calc(-1.5 * var(--px) - 14px)); opacity: 0; }
 }
-.pd-zzz { translate: calc(var(--dog) / 2 - 10px) calc(-0.55 * var(--dog)); display: flex; align-items: flex-end; gap: 2px; }
+.pd-zzz { left: auto; right: 0; bottom: calc(0.6 * var(--dog)); display: flex; align-items: flex-end; gap: 2px; }
+.pd-walker:has(.is-r) .pd-zzz { right: auto; left: 0; }
 .pd-zzz span { animation: pd-z 2.4s steps(4) infinite both; }
 .pd-zzz span:nth-child(2) { animation-delay: 0.8s; scale: 0.8; }
 .pd-zzz span:nth-child(3) { animation-delay: 1.6s; scale: 0.6; }
-@keyframes pd-z { 0% { opacity: 0; transform: none; } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -18px); } }
+@keyframes pd-z { 0% { opacity: 0; transform: none; } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(4px, -12px); } }
 
 .pd-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-@media (max-width: 479px) { .pd-perch { --px: 3px; } }
+@media (max-width: 479px) { .site-footer.pd-has-lane { --px: 3px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .pd-sprite, .pd-bubble.is-on, .pd-fx, .pd-fx span { animation: none !important; }
+  .pd-sprite, .pd-sprite .pd-walk svg, .pd-bubble.is-on, .pd-fx, .pd-fx span { animation: none !important; }
 }

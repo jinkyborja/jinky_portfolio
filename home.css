@@ -778,7 +778,6 @@ section[id] { scroll-margin-top: 96px; }
 }
 .contact__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
 .contact__heart { right: 7%; top: 18%; width: 64px; height: 64px; color: var(--pink); }
-.contact__spark { right: 16%; top: 40%; width: 34px; height: 34px; color: var(--cream); }
 
 /* ---------- 16. Footer ---------- */
 .site-footer { padding: clamp(24px, 4vw, 40px) var(--gutter) 48px; color: var(--on-page); }
