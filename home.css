@@ -777,6 +777,55 @@ section[id] { scroll-margin-top: 96px; }
   font: 400 clamp(1.15rem, 2vw, 1.5rem)/1.45 var(--f-serif);
 }
 .contact__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+/* The resume dropdown may hang below the section, so on Contact the wine background and the
+   wavy top edge live on ::before instead of masking and clipping the whole section.
+   z-index keeps the open panel above the footer and the pixel dog's lane. */
+.contact.edge-wave-top { z-index: 2; overflow: visible; background: none; -webkit-mask: none; mask: none; }
+.contact::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  border-radius: inherit;
+  background: var(--bg);
+  transition: background-color 0.4s ease;
+  -webkit-mask:
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--s)) no-repeat,
+    radial-gradient(closest-side, #000 97%, #0000) top / calc(2 * var(--s)) calc(2 * var(--s)) round no-repeat;
+          mask:
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--s)) no-repeat,
+    radial-gradient(closest-side, #000 97%, #0000) top / calc(2 * var(--s)) calc(2 * var(--s)) round no-repeat;
+}
+
+/* Resume dropdown: one button, a panel of two download links (home.js) */
+.resume-dd { position: relative; }
+.resume-dd__chevron { width: 16px; height: 16px; margin-left: 0.1em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex: none; transition: rotate 0.2s ease; }
+.resume-dd__btn[aria-expanded="true"] .resume-dd__chevron { rotate: 180deg; }
+.resume-dd__btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; box-shadow: none; }
+.resume-dd__panel {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 20;
+  display: grid; gap: 4px;
+  min-width: 100%; width: max-content; max-width: calc(100vw - 2 * var(--gutter));
+  margin: 0; padding: 8px;
+  list-style: none;
+  border: 2px solid var(--wine-2); border-radius: 20px;
+  background: var(--cream); color: var(--wine-2);
+  box-shadow: 0 18px 36px -12px rgba(46, 4, 19, 0.55);
+  animation: resume-dd-in 0.15s ease-out;
+}
+.resume-dd__panel[hidden] { display: none; }
+.resume-dd__panel.is-up { top: auto; bottom: calc(100% + 8px); --dd-from: 6px; }
+@keyframes resume-dd-in { from { opacity: 0; translate: 0 var(--dd-from, -6px); } }
+.resume-dd__item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: var(--wine-2);
+  font: 700 0.95rem/1.2 var(--f-body);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.resume-dd__item small { display: block; margin-top: 2px; color: var(--wine); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; }
+.resume-dd__item:hover, .resume-dd__item:focus-visible { background: var(--wine); color: var(--cream); }
+.resume-dd__item:hover small, .resume-dd__item:focus-visible small { color: var(--pink); }
+.resume-dd__item:focus-visible { outline: 2px solid var(--wine-2); outline-offset: 2px; box-shadow: none; }
 .contact__heart { right: 7%; top: 18%; width: 64px; height: 64px; color: var(--pink); }
 
 /* ---------- 16. Footer ---------- */
@@ -894,7 +943,7 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
   .process-list li:nth-child(odd) { margin-right: 8%; }
   .process-list li:nth-child(even) { margin-left: 8%; }
   .gallery-viewport { height: 380px; }
-  .contact__actions .btn { width: 100%; }
+  .contact__actions .btn, .contact__actions .resume-dd { width: 100%; }
   .site-footer__inner { justify-content: center; text-align: center; }
 }
 
@@ -925,5 +974,6 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
   }
   html.js [data-reveal] { opacity: 1; transform: none; }
   .btn:hover { animation: none; }
+  .resume-dd__panel { animation: none; }
   .theme-toggle, .theme-toggle__swirl, .theme-toggle__c, .theme-toggle__rest, .theme-toggle__ring { transition: none !important; }
 }

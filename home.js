@@ -86,3 +86,56 @@
   reduceMotion.addEventListener?.('change', enableParallax);
   enableParallax();
 })();
+
+/* Contact "Download Resume" dropdown: a button that shows a plain list of two download links.
+   Closes on outside click/tap, Escape (focus back to the button), Tab out, or picking a file. */
+(() => {
+  const wrap = document.querySelector('[data-resume-dropdown]');
+  if (!wrap) return;
+  const btn = wrap.querySelector('.resume-dd__btn');
+  const panel = wrap.querySelector('.resume-dd__panel');
+  const items = [...panel.querySelectorAll('a')];
+  const isOpen = () => !panel.hidden;
+
+  // Open downward unless the viewport has no room below; never past the screen edges
+  function place() {
+    panel.classList.remove('is-up');
+    panel.style.left = '';
+    const b = btn.getBoundingClientRect();
+    const h = panel.offsetHeight + 8;
+    const top = document.querySelector('.topbar')?.getBoundingClientRect().bottom || 0;
+    const below = window.innerHeight - b.bottom, above = b.top - top;
+    if (below < h && above > below) panel.classList.add('is-up');
+    const r = panel.getBoundingClientRect(), edge = document.documentElement.clientWidth - 8;
+    if (r.right > edge) panel.style.left = `${Math.round(Math.max(8 - b.left, edge - r.right))}px`;
+  }
+  function open(focusItem) {
+    panel.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    place();
+    if (focusItem) focusItem.focus();
+  }
+  function close(returnFocus) {
+    if (!isOpen()) return;
+    panel.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    if (returnFocus) btn.focus();
+  }
+
+  btn.addEventListener('click', () => (isOpen() ? close() : open()));
+  items.forEach((a) => a.addEventListener('click', () => setTimeout(() => close(true), 0)));
+  wrap.addEventListener('keydown', (e) => {
+    const i = items.indexOf(document.activeElement);
+    let to = null;
+    if (e.key === 'Escape' && isOpen()) { e.preventDefault(); close(true); return; }
+    if (e.key === 'ArrowDown') to = i < 0 ? 0 : (i + 1) % items.length;
+    else if (e.key === 'ArrowUp') to = i < 0 ? items.length - 1 : (i - 1 + items.length) % items.length;
+    else if ((e.key === 'Home' || e.key === 'End') && i >= 0) to = e.key === 'Home' ? 0 : items.length - 1;
+    if (to === null) return;
+    e.preventDefault();
+    if (isOpen()) items[to].focus(); else open(items[to]);
+  });
+  wrap.addEventListener('focusout', (e) => { if (!wrap.contains(e.relatedTarget)) close(); });
+  document.addEventListener('pointerdown', (e) => { if (isOpen() && !wrap.contains(e.target)) close(); });
+  ['resize', 'scroll'].forEach((t) => window.addEventListener(t, () => { if (isOpen()) place(); }, { passive: true }));
+})();
