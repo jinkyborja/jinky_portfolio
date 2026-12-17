@@ -2,7 +2,7 @@
    Jinky Suson — Portfolio homepage
    Editorial "magazine collage" theme: wine + blush, condensed headlines,
    serif quotes, script notes, scalloped frames, polaroids, stamps, checks.
-   (Case studies / privacy / analytics keep using style.css.)
+   (The privacy page keeps using style.css.)
    ========================================================================== */
 
 /* ---------- 1. Tokens ---------- */
@@ -838,41 +838,8 @@ section[id] { scroll-margin-top: 96px; }
 }
 .site-footer__sign { flex-basis: 100%; color: var(--page-accent); font: 700 1.9rem/1 var(--f-script); rotate: -2deg; }
 .site-footer__links { display: flex; align-items: center; gap: 12px; }
-.site-footer__preferences {
-  display: inline-grid; place-items: center;
-  width: 42px; height: 42px;
-  border: 2px solid var(--on-page); border-radius: 50%;
-  background: transparent; color: var(--on-page);
-  cursor: pointer;
-}
-.site-footer__preferences svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-.site-footer__preferences:hover { background: var(--on-page); color: var(--page); }
 
-/* ---------- 17. Analytics consent (injected by script.js) & lightbox ---------- */
-.analytics-consent {
-  position: fixed; right: 16px; bottom: 16px; z-index: 1100;
-  display: grid; gap: 12px;
-  width: min(430px, calc(100vw - 32px));
-  padding: 18px;
-  border: 2px solid var(--wine);
-  border-radius: 20px;
-  background: var(--cream);
-  color: var(--wine-2);
-  box-shadow: var(--shadow-photo);
-}
-.analytics-consent[hidden] { display: none; }
-.analytics-consent__copy strong { font: 400 1.35rem/1.1 var(--f-serif); }
-.analytics-consent__copy p { margin-top: 6px; font-size: 0.8rem; line-height: 1.55; }
-.analytics-consent__copy a { display: inline-flex; min-height: 34px; align-items: center; color: var(--wine); font-size: 0.8rem; font-weight: 700; }
-.analytics-consent__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-.analytics-consent__actions button {
-  min-height: 40px; padding: 0 16px;
-  border: 2px solid var(--wine); border-radius: 999px;
-  background: transparent; color: var(--wine-2);
-  font: 700 0.82rem/1 var(--f-body);
-  cursor: pointer;
-}
-.analytics-consent__actions .analytics-consent__accept { background: var(--wine); color: var(--cream); }
+/* ---------- 17. Lightbox ---------- */
 
 .lightbox { position: fixed; inset: 0; z-index: 1500; display: none; align-items: center; justify-content: center; padding: 20px; }
 .lightbox--open { display: flex; }

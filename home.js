@@ -1,5 +1,5 @@
 /* Homepage-only motion: scroll reveals, handwriting parallax, floating decorations.
-   Theme, nav, analytics consent and the UI Lab canvas stay in script.js. */
+   Theme, nav and the UI Lab canvas stay in script.js. */
 (() => {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
