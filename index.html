@@ -66,9 +66,15 @@
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light and dark mode">
-        <span class="theme-toggle__icon" aria-hidden="true">☾</span>
-        <span class="theme-toggle__text">Dark Mode</span>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="theme-toggle__svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <g class="theme-toggle__swirl" transform="rotate(25 50 50)">
+            <path d="M50 2 A48 48 0 0 0 50 98 Z" fill="#F7B9CB"/>
+            <path d="M50 2 A48 48 0 0 1 50 98 Z" fill="#8B1538"/>
+            <circle cx="50" cy="50" r="22" fill="#8B1538"/>
+          </g>
+          <circle class="theme-toggle__ring" cx="50" cy="50" r="48"/>
+        </svg>
       </button>
       <button class="nav-toggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation">
         <span class="nav-toggle__icon" aria-hidden="true"></span>

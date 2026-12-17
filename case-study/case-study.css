@@ -12,11 +12,6 @@
   font-weight: 700;
 }
 .main-nav .cs-back:hover { background: var(--wine); color: var(--cream); }
-/* Seven links incl. the longer "Back to work": go icon-only on the theme button in the tight range */
-@media (min-width: 961px) and (max-width: 1180px) {
-  .cs .theme-toggle { width: 44px; padding: 0; justify-content: center; }
-  .cs .theme-toggle__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
 
 /* ---------- Shared bits ---------- */
 .cs-zoom {
