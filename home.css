@@ -398,8 +398,9 @@ a:focus-visible > .polaroid {
 }
 .main-nav a.active { background: var(--wine); color: var(--cream); }
 
-/* Theme toggle: two-tone swirl circle. The page theme (html[data-theme], set before
-   first paint) drives the rotation, so the saved theme shows with no spin on load. */
+/* Theme toggle: two-tone swirl circle that shows the OTHER theme. Colours come from
+   html[data-theme] (set before first paint), so the saved theme shows with no flash or spin.
+   A change spins the swirl a full turn (25deg <-> 385deg) while the fills crossfade. */
 .theme-toggle {
   display: inline-grid; place-items: center; flex: none;
   width: 40px; height: 40px;
@@ -410,14 +411,18 @@ a:focus-visible > .polaroid {
   transition: scale 0.2s ease, box-shadow 0.2s ease;
 }
 .theme-toggle__svg { display: block; width: 40px; height: 40px; }
-/* The navbar is cream in both themes, so the ring stays wine-2 (10.8:1) in dark mode too */
-.theme-toggle__ring { fill: none; stroke: var(--wine-2); stroke-width: 3; }
-.theme-toggle__swirl {
-  transform-box: view-box; transform-origin: 50% 50%;
-  transform: rotate(25deg);
-  transition: transform 0.45s ease-in-out;
-}
-html[data-theme="dark"] .theme-toggle__swirl { transform: rotate(205deg); }
+.theme-toggle__svg { --toggle-c: var(--wine); --toggle-rest: var(--pink); --toggle-ring: var(--wine-2); --toggle-edge: var(--wine-2); }
+html[data-theme="dark"] .theme-toggle__svg { --toggle-c: var(--pink); --toggle-rest: var(--wine); --toggle-ring: var(--pink); }
+.theme-toggle__c { fill: var(--toggle-c); }
+.theme-toggle__rest { fill: var(--toggle-rest); }
+.theme-toggle__c, .theme-toggle__rest { transition: fill 0.3s ease-in-out; }
+/* Ring is 4 wide so the pink half stays outlined on the cream navbar. The navbar is cream in
+   both themes and pink on cream is 1.49:1, so a thin wine-2 edge (10.8:1) wraps the pink
+   dark-mode ring. In light mode the edge matches the ring and reads as part of it. */
+.theme-toggle__ring { fill: none; stroke: var(--toggle-ring); stroke-width: 4; transition: stroke 0.3s ease-in-out; }
+.theme-toggle__edge { fill: none; stroke: var(--toggle-edge); stroke-width: 2; }
+.theme-toggle__swirl { transform-box: view-box; transform-origin: 50% 50%; transform: rotate(25deg); transition: transform 0.45s ease-in-out; }
+html[data-theme="dark"] .theme-toggle__swirl { transform: rotate(385deg); }
 .theme-toggle:hover { scale: 1.08; box-shadow: 0 6px 14px -4px rgba(110, 15, 44, 0.45); }
 .theme-toggle:active { scale: 0.95; }
 .theme-toggle:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; box-shadow: none; border-radius: 50%; }
@@ -921,5 +926,5 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
   }
   html.js [data-reveal] { opacity: 1; transform: none; }
   .btn:hover { animation: none; }
-  .theme-toggle, .theme-toggle__swirl { transition: none !important; }
+  .theme-toggle, .theme-toggle__swirl, .theme-toggle__c, .theme-toggle__rest, .theme-toggle__ring { transition: none !important; }
 }
