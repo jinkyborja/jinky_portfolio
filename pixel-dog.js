@@ -199,7 +199,7 @@ const orange = makePet({ name: 'Orange', label: 'Pet Orange the cat', F: CAT_F, 
   front: 'sit', found: 'I was already here',
   goL: ['I’m not following you. Just walking.', 'you’re slow', 'I’ll go when I feel like it', '...fine, I’ll come', 'this better have snacks', 'my human would be proud'],
   runL: ['running is cardio', 'you’re slow'], sitL: ['I’m not waiting for you', 'don’t move', 'okay, I like it here'] });
-const pets = [milky, orange]; window.__pd = { milky, orange, st: () => ({ follow, px, ptT, pressing, raf, running, now: pnow() }) }; // Milky always stays on the left, so they never cross or overlap
+const pets = [milky, orange]; // Milky always stays on the left, so they never cross or overlap
 footer.classList.add('pd-has-lane');
 footer.append(lane);
 
@@ -647,7 +647,7 @@ function chase(P, T, dt, t) {
       turn(P, dist > 0 ? -1 : 1); later(P, loop, P.ign - t + 20);
       return;
     }
-    const run = t < P.dash || d > (cat ? 6 : 3.5) || (t - ptT < 120 && pv > (cat ? 900 : 450));
+    const run = t < P.dash || d > (P.run ? 1.2 : cat ? 6 : 3.5) || (t - ptT < 120 && pv > (cat ? 900 : 450));
     want = Math.sign(dist) * Math.min(k * (run ? (cat ? 140 : 170) : (cat ? 52 : 62)), Math.sqrt(1600 * k * Math.abs(dist)));
   }
   const a = 800 * k * dt;
