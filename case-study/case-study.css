@@ -54,6 +54,7 @@ mark.cs-ph {
 .cs-hero__intro { max-width: 40ch; margin-bottom: 22px; font: 400 clamp(1.15rem, 1.8vw, 1.45rem)/1.45 var(--f-serif); }
 .cs-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
 .cs-hero__note { flex-basis: 100%; margin: 0 0 22px 6px; }
+.cs-hero__btns { display: flex; align-items: center; gap: 12px; }
 .cs-hero__media { position: relative; padding: 18px 8px; }
 .cs-hero__shot img { aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 0; }
 .cs-hero__shot .polaroid__caption { font-size: 1.15rem; }
