@@ -109,6 +109,12 @@
   window.addEventListener('load', () => { if (!reduceMotion.matches) { measure(); update(); } });
   reduceMotion.addEventListener?.('change', enableParallax);
   enableParallax();
+
+  // Contact parachute: pause its float while the panel is off-screen (it's display:none below 1100px)
+  const sky = document.querySelector('.contact__sky');
+  if (sky && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => sky.classList.toggle('is-off', !e.isIntersecting)).observe(sky);
+  }
 })();
 
 /* Contact "Download Resume" dropdown: a button that shows a plain list of two download links.
