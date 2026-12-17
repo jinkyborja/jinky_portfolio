@@ -835,26 +835,79 @@ section[id] { scroll-margin-top: 96px; }
 .resume-dd__item:hover small, .resume-dd__item:focus-visible small { color: var(--pink); }
 .resume-dd__item:focus-visible { outline: 2px solid var(--wine-2); outline-offset: 2px; box-shadow: none; }
 .contact__heart { right: 7%; top: 18%; width: 64px; height: 64px; color: var(--pink); }
-/* Parachute (desktop only): clipped to the panel, behind the copy, buttons and open dropdown */
-.contact__sky { display: none; }
+/* Parachute (desktop only), clipped to the panel. Its envelope is a button that opens the letter. */
+.contact__sky, .letter { display: none; }
 @media (min-width: 1100px) {
-  .contact__sky { display: block; position: absolute; inset: 0; z-index: -1; overflow: clip; border-radius: inherit; pointer-events: none; }
+  .contact__sky { display: block; position: absolute; inset: 0; z-index: 1; overflow: clip; border-radius: inherit; pointer-events: none; }
   /* top: just below the heart's full parallax range (18% + its 64px + 70px float + bob + gap) */
-  .chute { position: absolute; right: 5%; top: calc(18% + 166px); width: 192px; height: auto; overflow: visible; }
+  .chute { position: absolute; right: 5%; top: calc(18% + 166px); width: 192px; aspect-ratio: 240 / 284; }
+  .letter:not([hidden]) { display: block; }
 }
 @media (min-width: 1280px) { .chute { width: 240px; } }
-.chute g { transform-box: view-box; }
-.chute__sway { transform-origin: 120px 12px; animation: chute-sway 7s ease-in-out infinite alternate; }
+.chute__sway, .chute__bob, .chute__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.chute__sway { transform-origin: 50% 4.2%; animation: chute-sway 7s ease-in-out infinite alternate; }
+.chute:has(.chute__env:hover) { --sw: 6deg; }
 .chute__bob { animation: chute-bob 3.5s ease-in-out infinite alternate; }
-.chute__load { transform-origin: 120px 236px; animation: chute-swing 7s ease-in-out 0.3s infinite alternate; }
-.contact__sky.is-off g { animation-play-state: paused; }
-@keyframes chute-sway { from { transform: translateX(-3px) rotate(-4deg); } to { transform: translateX(3px) rotate(4deg); } }
+.chute__env {
+  position: absolute; left: 36.667%; top: 81.69%; width: 28.333%; height: 19.718%;
+  padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto;
+  transform-origin: 47% 7%; animation: chute-swing 7s ease-in-out 0.3s infinite alternate;
+}
+.chute__env:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; box-shadow: none; border-radius: 6px; }
+.chute__env > svg { display: block; width: 100%; height: 100%; overflow: visible; transform-origin: 47% 7%; transition: rotate 0.3s ease; animation: env-wiggle 8s ease-in-out 3s infinite; }
+.chute__env:is(:hover, :focus-visible) > svg { rotate: 6deg; }
+.chute__env.was-opened > svg { animation: none; }
+.env__flap { transform-box: fill-box; transform-origin: 50% 0; transition: transform 0.35s ease; }
+.env__seal { transition: opacity 0.2s ease; }
+.chute__env[aria-expanded="true"] .env__flap { transform: scaleY(-1); }
+.chute__env[aria-expanded="true"] .env__seal { opacity: 0; }
+.chute__hint {
+  position: absolute; right: 100%; top: 0; margin-right: 4px;
+  display: flex; align-items: flex-end; gap: 2px;
+  color: var(--cream); font: 700 1.4rem/1 var(--f-script); white-space: nowrap;
+  rotate: -10deg; opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
+}
+.chute__hint svg { width: 30px; height: 18px; fill: none; stroke: currentColor; }
+.chute__env:is(:hover, :focus-visible):not([aria-expanded="true"]) .chute__hint { opacity: 1; }
+.contact__sky.is-open .chute { translate: 0 var(--drop, 0px); }
+.contact__sky:is(.is-off, .is-open) :is(.chute__sway, .chute__bob, .chute__env, .chute__env > svg) { animation-play-state: paused; }
+@keyframes chute-sway { from { transform: translateX(-3px) rotate(calc(-1 * var(--sw, 4deg))); } to { transform: translateX(3px) rotate(var(--sw, 4deg)); } }
 @keyframes chute-bob { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
 @keyframes chute-swing { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes env-wiggle { 0%, 95%, 100% { transform: none; } 96.25% { transform: rotate(-8deg); } 97.5% { transform: rotate(7deg); } 98.75% { transform: rotate(-4deg); } }
 @media (prefers-reduced-motion: no-preference) {
-  html.js .chute[data-reveal] { transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+  html.js .chute[data-reveal] { transition: opacity 0.8s ease-out, transform 0.8s ease-out, translate 0.45s ease-in-out; }
   html.js .chute[data-reveal]:not(.is-visible) { transform: translateY(-60px); }
 }
+/* The letter: cream paper, scalloped top, washi tape; flies out of the envelope (--fx/--fy, set in home.js) */
+.letter {
+  position: absolute; z-index: 5; width: 340px; padding: 24px 24px 18px;
+  border: 2px solid var(--wine-2); border-top: 0; border-radius: 0 0 6px 6px;
+  background: var(--cream); color: var(--wine-2);
+  box-shadow: 0 22px 44px -16px rgba(46, 4, 19, 0.6);
+  rotate: -2deg; opacity: 0; transform: translate(var(--fx, 0), var(--fy, 0)) scale(0.15);
+  transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+}
+.letter.is-open { opacity: 1; transform: none; }
+.letter::before {
+  content: ""; position: absolute; left: -2px; right: -2px; top: -8px; height: 8px;
+  background: radial-gradient(circle at 50% 100%, var(--cream) 6px, var(--wine-2) 6.5px 8px, #0000 8.5px) 0 0 / 16px 8px round no-repeat;
+}
+.letter::after {
+  content: ""; position: absolute; top: -20px; left: 50%; width: 110px; height: 26px; translate: -50% 0; rotate: 3deg;
+  background: repeating-linear-gradient(45deg, rgba(255, 240, 244, 0.45) 0 6px, transparent 6px 12px), rgba(247, 185, 203, 0.85);
+}
+.letter__title { margin: 0 0 8px; padding-right: 22px; font: 400 1.55rem/1.15 var(--f-serif); outline: none; box-shadow: none; }
+.letter p { margin: 0 0 8px; font: 400 0.95rem/1.5 var(--f-body); }
+.letter .letter__sign { margin-bottom: 6px; font: 700 1.7rem/1 var(--f-script); }
+.letter .letter__ps { font: 700 1.2rem/1.15 var(--f-script); }
+.letter__actions { display: flex; gap: 10px; margin-top: 12px; }
+.letter__line { opacity: 0; transition: opacity 0.3s ease; }
+.letter.is-open .letter__line { opacity: 1; transition-delay: calc(0.25s + var(--i) * 0.12s); }
+.letter__close { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; padding: 6px; border: 0; background: none; color: var(--pink); cursor: pointer; }
+.letter__close svg { display: block; width: 100%; height: 100%; fill: currentColor; stroke: var(--wine-2); stroke-width: 1.6; transition: scale 0.2s ease; }
+.letter__close:hover svg { scale: 1.15; }
+.letter__close:focus-visible { outline: 2px solid var(--wine-2); box-shadow: none; border-radius: 50%; }
 
 /* ---------- 16. Footer ---------- */
 .site-footer { padding: clamp(24px, 4vw, 40px) var(--gutter) 48px; color: var(--on-page); }
@@ -970,6 +1023,7 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
   html.js [data-reveal] { opacity: 1; transform: none; }
   .btn:hover { animation: none; }
   .resume-dd__panel { animation: none; }
-  .chute g { animation: none !important; }
+  .chute * { animation: none !important; }
+  .letter__line { transition-delay: 0s !important; }
   .theme-toggle, .theme-toggle__swirl, .theme-toggle__c, .theme-toggle__rest, .theme-toggle__ring { transition: none !important; }
 }

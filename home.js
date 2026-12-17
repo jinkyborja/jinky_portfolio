@@ -169,3 +169,66 @@
   document.addEventListener('pointerdown', (e) => { if (isOpen() && !wrap.contains(e.target)) close(); });
   ['resize', 'scroll'].forEach((t) => window.addEventListener(t, () => { if (isOpen()) place(); }, { passive: true }));
 })();
+
+/* Contact letter (desktop): the parachute's envelope opens a non-modal letter card */
+(() => {
+  const env = document.querySelector('.chute__env'), card = document.getElementById('letter');
+  if (!env || !card) return;
+  const panel = card.parentElement, sky = env.closest('.contact__sky'), chute = env.closest('.chute');
+  const wide = matchMedia('(min-width: 1100px)'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const isOpen = () => env.getAttribute('aria-expanded') === 'true';
+  let hideT;
+  // Reuse the Contact section's Email and WhatsApp links
+  panel.querySelectorAll('.contact__actions > a').forEach((a, i) => {
+    const b = a.cloneNode(true);
+    b.classList.remove('btn--lg', 'btn--cream', 'btn--outline-light');
+    b.classList.add('btn--sm', i ? 'btn--outline' : 'btn--wine');
+    card.querySelector('.letter__actions').append(b);
+  });
+  // The parachute lands in the free space below it; the card takes the spot nearest the open envelope
+  // that keeps it (tilt included) clear of the copy, buttons, envelope and panel edges
+  function place() {
+    const p = panel.getBoundingClientRect(), c = chute.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight;
+    const drop = Math.round(Math.max(0, Math.min(c.height * 0.75, p.bottom - 24 - c.bottom)));
+    sky.style.setProperty('--drop', `${drop}px`);
+    const e = env.getBoundingClientRect(), et = e.top + drop - e.height * 0.45 - p.top; // open flap's tip
+    const ox = h * 0.018 + 1, oy = w * 0.018 + 1;
+    const R = (l, t, r, b) => [l - p.left - 12, t - p.top - 12, r - p.left + 12, b - p.top + 12];
+    const rs = [...panel.querySelectorAll('.contact__availability, .contact__actions > *')].map((el) => { const b = el.getBoundingClientRect(); return R(b.left, b.top, b.right, b.bottom); });
+    rs.push(R(e.left, et + p.top + 4, e.right, e.bottom + drop));
+    panel.querySelectorAll('.contact__title, .contact__serif').forEach((el) => { // line boxes, not the taller text boxes
+      const lh = parseFloat(getComputedStyle(el).lineHeight) / 2, tw = document.createTreeWalker(el, 4), g = document.createRange();
+      for (let n; (n = tw.nextNode());) { g.selectNodeContents(n); for (const b of g.getClientRects()) { const m = (b.top + b.bottom) / 2; rs.push(R(b.left, m - lh, b.right, m + lh)); } }
+    });
+    const ex = e.left + e.width / 2 - p.left;
+    let best = [p.width - 24 - ox - w, 40], cost = Infinity;
+    for (let y = 40 + oy; y + h + oy <= p.height - 24; y += 8) {
+      for (let x = 24 + ox; x + w + ox <= p.width - 24; x += 8) {
+        const d = Math.hypot(x + w / 2 - ex, y + h - et);
+        if (d < cost && !rs.some((r) => x - ox < r[2] && x + w + ox > r[0] && y - oy < r[3] && y + h + oy > r[1])) { cost = d; best = [x, y]; }
+      }
+    }
+    Object.assign(card.style, { left: `${best[0]}px`, top: `${best[1]}px` });
+    card.style.setProperty('--fx', `${Math.round(ex - best[0] - w / 2)}px`);
+    card.style.setProperty('--fy', `${Math.round(et + e.height - best[1] - h / 2)}px`);
+  }
+  function toggle(open, focus = true) {
+    if (open === isOpen()) return;
+    clearTimeout(hideT);
+    if (open) { card.hidden = false; place(); void card.offsetWidth; } // the card starts at the envelope
+    else hideT = setTimeout(() => { card.hidden = true; }, reduce.matches ? 0 : 460);
+    card.classList.toggle('is-open', open);
+    sky.classList.toggle('is-open', open);
+    env.setAttribute('aria-expanded', open);
+    if (open) { env.classList.add('was-opened'); card.querySelector('h3').focus({ preventScroll: true }); dispatchEvent(new Event('pd-letter')); }
+    else if (focus) env.focus({ preventScroll: true });
+  }
+  env.addEventListener('click', () => toggle(!isOpen()));
+  card.querySelector('.letter__close').addEventListener('click', () => toggle(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+  document.addEventListener('pointerdown', (e) => {
+    if (!card.contains(e.target) && !env.contains(e.target)) toggle(false, !e.target.closest('a, button, input, [tabindex]'));
+  });
+  addEventListener('resize', () => { if (isOpen()) place(); }, { passive: true });
+  wide.addEventListener?.('change', () => { if (!wide.matches) toggle(false, false); });
+})();
