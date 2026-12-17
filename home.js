@@ -31,12 +31,35 @@
   let floaterBases = [];
   let ticking = false;
 
-  function measure() {
-    if (scriptLayer) {
-      const lines = scriptLayer.querySelectorAll('p');
-      // Lines 1–6 repeat as 7–12, so one block's height is a seamless loop period.
-      period = lines.length > 6 ? lines[6].offsetTop - lines[0].offsetTop : 0;
+  // The page lists each phrase; rebuild them as lines of three phrases (the middle one centred
+  // on the page axis), so every line is wider than the viewport and both edges cut evenly.
+  const phrases = scriptLayer
+    ? [...new Set([...scriptLayer.querySelectorAll('p')].map((p) => p.textContent.trim()))]
+    : [];
+  const lineText = (i) => [-1, 0, 1].map((d) => phrases[(i + d + phrases.length) % phrases.length]).join('  ');
+
+  function fillScript() {
+    const n = phrases.length;
+    if (!n) return;
+    if (!scriptLayer.dataset.built) {
+      scriptLayer.textContent = '';
+      scriptLayer.dataset.built = '1';
     }
+    const add = () => {
+      const p = document.createElement('p');
+      p.textContent = lineText(scriptLayer.children.length);
+      scriptLayer.append(p);
+    };
+    while (scriptLayer.children.length < 2 * n) add();
+    // Lines repeat every n, so one block is a seamless loop; cover the viewport plus one loop.
+    const lines = scriptLayer.children;
+    period = lines[n].getBoundingClientRect().top - lines[0].getBoundingClientRect().top; // sub-pixel
+    const step = period / n;
+    while (step > 0 && lines.length * step < window.innerHeight + period + 2 * step) add();
+  }
+
+  function measure() {
+    if (scriptLayer) fillScript();
     floaterBases = floaters.map((el) => {
       el.style.translate = '';
       const rect = el.getBoundingClientRect();
@@ -68,6 +91,7 @@
   }
 
   function enableParallax() {
+    if (scriptLayer) fillScript(); // lines are built with or without motion
     if (reduceMotion.matches) {
       window.removeEventListener('scroll', requestUpdate);
       if (scriptLayer) scriptLayer.style.translate = '';
@@ -80,7 +104,7 @@
   }
 
   window.addEventListener('resize', () => {
-    if (!reduceMotion.matches) { measure(); requestUpdate(); }
+    if (!reduceMotion.matches) { measure(); requestUpdate(); } else if (scriptLayer) fillScript();
   }, { passive: true });
   window.addEventListener('load', () => { if (!reduceMotion.matches) { measure(); update(); } });
   reduceMotion.addEventListener?.('change', enableParallax);
