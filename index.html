@@ -5,19 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jinky Suson — UI/UX Designer &amp; Frontend Developer</title>
   <meta name="description" content="Jinky Suson is a UI/UX Designer and Frontend Developer creating clean, accessible, responsive digital experiences.">
+  <meta name="theme-color" content="#8B1538">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    /* Set theme + JS flag before first paint (avoids a flash of the wrong theme). */
+    (function () {
+      var d = document.documentElement, t = null;
+      d.classList.add('js');
+      try { t = localStorage.getItem('portfolio-theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/jin.webp" fetchpriority="high">
+  <link rel="stylesheet" href="home.css">
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Reusable decorative icons -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5 4.2 12.9A4.9 4.9 0 0 1 11.1 6l.9.9.9-.9a4.9 4.9 0 0 1 6.9 6.9z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 1c.8 6.4 2.6 8.2 9 9-6.4.8-8.2 2.6-9 9-.8-6.4-2.6-8.2-9-9 6.4-.8 8.2-2.6 9-9z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 40 24"><path d="M2 5c10-2 24 0 31 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M26 15.5l7.4 3.2 1.4-7.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <!-- Faint handwriting texture (parallax) -->
+  <div class="script-bg" aria-hidden="true">
+    <div class="script-bg__layer" id="scriptBg">
+      <p>dear future self, keep designing with kindness and curiosity</p>
+      <p>every interface is a small conversation with someone you may never meet</p>
+      <p>make it clear, make it gentle, make it feel effortless</p>
+      <p>sketch, test, listen, refine, and then refine once more</p>
+      <p>white space is not empty, it is room to breathe</p>
+      <p>good things are built slowly, one honest pixel at a time</p>
+      <p>dear future self, keep designing with kindness and curiosity</p>
+      <p>every interface is a small conversation with someone you may never meet</p>
+      <p>make it clear, make it gentle, make it feel effortless</p>
+      <p>sketch, test, listen, refine, and then refine once more</p>
+      <p>white space is not empty, it is room to breathe</p>
+      <p>good things are built slowly, one honest pixel at a time</p>
+      <p>dear future self, keep designing with kindness and curiosity</p>
+      <p>every interface is a small conversation with someone you may never meet</p>
+    </div>
+  </div>
+
   <header class="topbar">
     <div class="topbar__inner">
-      <a class="topbar__brand" href="#intro"><span class="topbar__dot" aria-hidden="true"></span>Jinky Suson</a>
-      <button class="nav-toggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation">
-        <span class="nav-toggle__icon" aria-hidden="true"></span>
-      </button>
+      <a class="topbar__brand" href="#intro">Jinky Suson</a>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#intro">Home</a>
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Work</a>
@@ -25,198 +65,268 @@
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button id="themeToggle" class="theme-toggle" aria-label="Toggle light and dark mode">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light and dark mode">
         <span class="theme-toggle__icon" aria-hidden="true">☾</span>
         <span class="theme-toggle__text">Dark Mode</span>
+      </button>
+      <button class="nav-toggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation">
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
       </button>
     </div>
   </header>
 
   <main class="page" id="main-content">
-    <section class="hero card" id="intro" aria-labelledby="heroTitle">
+
+    <!-- ═════════ HERO ═════════ -->
+    <section class="slide slide--pink hero edge-wave-bottom" id="intro" aria-labelledby="heroTitle">
       <div class="hero__copy">
-        <p class="eyebrow">JINKY SUSON <span aria-hidden="true">/</span> UI/UX DESIGN &amp; FRONTEND</p>
-        <h1 class="hero__title" id="heroTitle">Designing thoughtful digital experiences.</h1>
-        <p class="hero__description">I’m Jinky Suson, a UI/UX designer and frontend developer focused on clean interfaces, intuitive flows, and responsive websites that feel effortless to use.</p>
-        <div class="hero__actions">
-          <a href="#projects" class="btn btn--primary">View my work <span aria-hidden="true">&darr;</span></a>
-          <a href="#contact" class="btn btn--ghost">Contact me</a>
+        <p class="tiny-label" data-reveal>UI/UX Design &amp; Frontend<sup aria-hidden="true">™</sup> <span aria-hidden="true">—</span> BSIT, Eastern Samar State University <span aria-hidden="true">/</span> Philippines</p>
+        <h1 class="hero__title display" id="heroTitle" data-reveal>
+          <span class="line">Designing</span>
+          <span class="line"><mark class="hl">thoughtful</mark></span>
+          <span class="line">digital</span>
+          <span class="line">experiences.</span>
+        </h1>
+        <p class="hero__description" data-reveal>I’m Jinky Suson, a UI/UX designer and frontend developer focused on clean interfaces, intuitive flows, and responsive websites that feel effortless to use.</p>
+        <div class="hero__actions" data-reveal>
+          <span class="script-note script-note--cta" aria-hidden="true">read here <svg class="script-note__arrow"><use href="#i-arrow"/></svg></span>
+          <a href="#projects" class="btn btn--wine">View my work <span aria-hidden="true">&darr;</span></a>
+          <a href="#contact" class="btn btn--outline">Contact me</a>
         </div>
-        <p class="hero__education">BSIT, Eastern Samar State University <span aria-hidden="true">/</span> Philippines</p>
       </div>
-      <figure class="hero__portrait">
-        <img src="images/jin.webp" alt="Portrait of Jinky Suson" width="1254" height="1254" fetchpriority="high">
-        <figcaption>Jinky Suson</figcaption>
-      </figure>
+
+      <div class="hero__collage" data-reveal>
+        <figure class="hero__portrait wavy-frame">
+          <img class="arch" src="images/jin.webp" alt="Portrait of Jinky Suson" width="1254" height="1254" fetchpriority="high">
+        </figure>
+        <!-- Supporting polaroids: replace with extra photos of yourself when available -->
+        <div class="polaroid polaroid--sm hero__pol hero__pol--a" style="--rot:-8deg" aria-hidden="true">
+          <img src="images/jin.webp" alt="" width="1254" height="1254" loading="lazy" class="crop-face">
+          <span class="polaroid__caption">hello!</span>
+        </div>
+        <div class="polaroid polaroid--sm hero__pol hero__pol--b" style="--rot:7deg" aria-hidden="true">
+          <picture>
+            <source type="image/webp" srcset="images/essudocuflow-preview-800.webp 800w, images/essudocuflow-preview.webp 1547w" sizes="200px">
+            <img src="images/essudocuflow-preview.png" alt="" width="1547" height="768" loading="lazy" class="crop-cover">
+          </picture>
+          <span class="polaroid__caption">work in progress</span>
+        </div>
+        <div class="stamp hero__stamp" aria-hidden="true"><span>About<br>me</span></div>
+        <svg class="deco deco--heart hero__heart" data-float="0.18" aria-hidden="true"><use href="#i-heart"/></svg>
+        <svg class="deco deco--sparkle hero__spark" data-float="-0.12" aria-hidden="true"><use href="#i-sparkle"/></svg>
+        <svg class="deco deco--sparkle hero__spark2" data-float="0.08" aria-hidden="true"><use href="#i-sparkle"/></svg>
+      </div>
     </section>
 
-    <section class="card section-card" id="about" aria-labelledby="aboutTitle">
-      <div class="section-heading">
-        <p class="eyebrow">A LITTLE ABOUT ME</p>
-        <h2 class="card__title" id="aboutTitle">About</h2>
+    <aside class="interlude" aria-label="A note on design" data-reveal>
+      <p class="interlude__quote">Good design isn’t loud. <em>It simply</em> makes sense.</p>
+      <p class="interlude__sign">— a note to myself</p>
+    </aside>
+
+    <!-- ═════════ ABOUT ═════════ -->
+    <section class="slide slide--pink about" id="about" aria-labelledby="aboutTitle">
+      <div class="about__left">
+        <p class="script-note script-note--light" aria-hidden="true">a little about me</p>
+        <h2 class="display display--lg about__title" id="aboutTitle" data-reveal>About</h2>
+        <figure class="wavy-frame wavy-frame--pink about__quote" data-reveal>
+          <blockquote>
+            <p>“I design for the person on the <em>other side</em> of the screen.”</p>
+          </blockquote>
+        </figure>
+        <svg class="deco deco--heart about__heart" data-float="0.14" aria-hidden="true"><use href="#i-heart"/></svg>
       </div>
-      <div class="about__content">
-        <p class="about__text">I’m an aspiring UI/UX designer and frontend developer who enjoys turning ideas into clear, usable, and visually polished experiences. My focus is on creating interfaces that are easy to understand, comfortable to use, and aligned with the needs of real people. I also build backends and databases for the systems I design.</p>
-        <p class="about__text">Through academic and personal projects, I’ve worked on interface design, prototyping, responsive frontend development, and refining digital experiences. I’m always learning, testing new ideas, and looking for opportunities to grow as both a designer and a developer.</p>
+      <div class="about__right">
+        <div class="about__content" data-reveal>
+          <p class="about__text about__text--lead">I’m an aspiring UI/UX designer and frontend developer who enjoys turning ideas into clear, usable, and visually polished experiences. My focus is on creating interfaces that are easy to understand, comfortable to use, and aligned with the needs of real people. I also build backends and databases for the systems I design.</p>
+          <p class="about__text">Through academic and personal projects, I’ve worked on interface design, prototyping, responsive frontend development, and refining digital experiences. I’m always learning, testing new ideas, and looking for opportunities to grow as both a designer and a developer.</p>
+        </div>
+        <div class="stamp stamp--wine about__badge" data-reveal>
+          <span class="about__badge-dot" aria-hidden="true"></span>
+          <span>Open to<br>opportunities</span>
+        </div>
       </div>
     </section>
 
-    <section class="card section-card" id="skills" aria-labelledby="skillsTitle">
-      <div class="section-heading">
-        <p class="eyebrow">WHAT I WORK WITH</p>
-        <h2 class="card__title" id="skillsTitle">Skills &amp; Tools</h2>
+    <!-- ═════════ SKILLS ═════════ -->
+    <section class="slide slide--wine skills-slide" id="skills" aria-labelledby="skillsTitle">
+      <div class="section-head">
+        <p class="tiny-label tiny-label--light">What I work with</p>
+        <h2 class="display display--lg" id="skillsTitle" data-reveal>Skills <span class="amp">&amp;</span> Tools</h2>
+        <p class="section-head__serif" data-reveal>The toolkit behind <em>every</em> screen I make.</p>
       </div>
-      <div class="skills-grid">
-        <div class="skills__panel">
-          <h3 class="skills__group-title">UI/UX Design</h3>
-          <ul class="skills">
+      <div class="bento">
+        <article class="bento__card bento__card--uiux wavy-frame wavy-frame--pink" data-reveal>
+          <h3 class="bento__title">UI/UX Design</h3>
+          <ul class="chips chips--wine">
             <li>Figma</li><li>Wireframing</li><li>Prototyping</li><li>Visual hierarchy</li>
             <li>Responsive UI design</li><li>Accessibility basics</li><li>WordPress</li><li>Framer</li>
           </ul>
-        </div>
-        <div class="skills__panel">
-          <h3 class="skills__group-title">Frontend Development</h3>
-          <ul class="skills">
+          <span class="script-note bento__note" aria-hidden="true">my happy place ♡</span>
+        </article>
+        <article class="bento__card bento__card--front stamp stamp--cream" data-reveal>
+          <h3 class="bento__title">Frontend Development</h3>
+          <ul class="chips chips--wine">
             <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Svelte</li><li>SvelteKit</li><li>Responsive layouts</li>
           </ul>
-        </div>
-        <div class="skills__panel">
-          <h3 class="skills__group-title">Backend &amp; Database</h3>
-          <ul class="skills">
-            <li>Node.js</li><li>MySQL</li><li>PostgreSQL</li>
-          </ul>
-        </div>
-        <div class="skills__panel">
-          <h3 class="skills__group-title">Development Tools</h3>
-          <ul class="skills">
+        </article>
+        <article class="bento__card bento__card--back checker" data-reveal>
+          <div class="bento__inner">
+            <h3 class="bento__title">Backend &amp; Database</h3>
+            <ul class="chips chips--wine">
+              <li>Node.js</li><li>MySQL</li><li>PostgreSQL</li>
+            </ul>
+          </div>
+        </article>
+        <article class="bento__card bento__card--tools" data-reveal>
+          <h3 class="bento__title">Development Tools</h3>
+          <ul class="chips chips--pink">
             <li>VS Code</li><li>Git</li><li>GitHub</li><li>Chrome DevTools</li><li>Aiven</li><li>HeidiSQL</li><li>Vercel</li><li>Render</li><li>Netlify</li>
           </ul>
-        </div>
+          <svg class="deco deco--sparkle bento__spark" aria-hidden="true"><use href="#i-sparkle"/></svg>
+        </article>
       </div>
     </section>
 
-    <section class="card section-card" id="projects" aria-labelledby="projectsTitle">
-      <div class="section-heading">
-        <p class="eyebrow">SELECTED WORK</p>
-        <h2 class="card__title" id="projectsTitle">Featured Projects</h2>
-        <p class="section-heading__description">A closer look at the interfaces and systems I’ve designed and built.</p>
+    <aside class="interlude" aria-label="A note on design" data-reveal>
+      <p class="interlude__quote">Every pixel is a <em>small promise</em> to the person using it.</p>
+    </aside>
+
+    <!-- ═════════ PROJECTS ═════════ -->
+    <section class="projects" id="projects" aria-labelledby="projectsTitle">
+      <div class="section-head section-head--page">
+        <p class="tiny-label">Selected work <sup aria-hidden="true">™</sup></p>
+        <h2 class="display display--xl" id="projectsTitle" data-reveal>Featured Projects</h2>
+        <p class="section-head__serif" data-reveal>A closer look at the interfaces and systems I’ve designed and built.</p>
+        <span class="script-note script-note--page" aria-hidden="true">scroll <svg class="script-note__arrow script-note__arrow--down"><use href="#i-arrow"/></svg></span>
       </div>
-      <div class="projects-list project-grid">
-        <article class="project" aria-labelledby="docuflowTitle">
-          <a class="project__image-link" href="case-study/essu-docuflow/index.html" aria-label="View ESSU DocuFlow case study">
-            <img class="project__image" src="images/essudocuflow-preview.png" alt="ESSU DocuFlow student document request portal sign-in screen" width="1547" height="768" fetchpriority="high">
+
+      <div class="project-list">
+        <article class="project slide slide--wine" aria-labelledby="docuflowTitle">
+          <a class="project__media" style="--rot:-3deg" href="case-study/essu-docuflow/index.html" aria-label="View ESSU DocuFlow case study" data-reveal><span class="polaroid">
+            <picture>
+              <source type="image/webp" srcset="images/essudocuflow-preview-800.webp 800w, images/essudocuflow-preview.webp 1547w" sizes="(max-width: 860px) 90vw, 560px">
+              <img src="images/essudocuflow-preview.png" alt="ESSU DocuFlow student document request portal sign-in screen" width="1547" height="768" loading="lazy">
+            </picture>
+            <span class="polaroid__caption">case study no. 01</span>
+            </span>
           </a>
-          <div class="project__content">
-            <p class="project__category">University portal <span aria-hidden="true">/</span> UI/UX case study</p>
-            <h3 class="project__title" id="docuflowTitle">ESSU DocuFlow</h3>
+          <div class="project__content" data-reveal>
+            <p class="tiny-label tiny-label--light">University portal <span aria-hidden="true">/</span> UI/UX case study</p>
+            <h3 class="project__title display" id="docuflowTitle">ESSU DocuFlow</h3>
             <p class="project__description">A portal for graduate students to request documents, track progress, and message university teams.</p>
-            <ul class="project__technologies" aria-label="Project tags">
-              <li>SvelteKit</li><li>JavaScript</li><li>MySQL</li>
-            </ul>
+            <ul class="chips chips--pink" aria-label="Project tags"><li>SvelteKit</li><li>JavaScript</li><li>MySQL</li></ul>
             <div class="project__actions">
-              <a class="project__link project__link--primary" href="case-study/essu-docuflow/index.html">View Case Study <span aria-hidden="true">↗</span></a>
-              <a class="project__link" href="https://essu-docuflow-five.vercel.app/login" target="_blank" rel="noopener noreferrer" aria-label="View ESSU DocuFlow live">View Live <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--cream" href="case-study/essu-docuflow/index.html">View Case Study <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--outline-light" href="https://essu-docuflow-five.vercel.app/login" target="_blank" rel="noopener noreferrer" aria-label="View ESSU DocuFlow live (opens in a new tab)">View Live <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
-        <article class="project" aria-labelledby="eindexTitle">
-          <a class="project__image-link project__image-link--eindex" href="case-study/e-index-system/index.html" aria-label="View E-Index System case study">
-            <img class="project__image" src="images/eindex-login.png" alt="E-Index academic portal login screen" width="1599" height="768" loading="lazy">
+
+        <article class="project slide slide--pink project--flip" aria-labelledby="eindexTitle">
+          <a class="project__media" href="case-study/e-index-system/index.html" aria-label="View E-Index System case study" data-reveal><span class="wavy-frame wavy-frame--wine">
+            <img src="images/eindex-login.png" alt="E-Index academic portal login screen" width="1599" height="768" loading="lazy">
+            </span>
           </a>
-          <div class="project__content">
-            <p class="project__category">Academic information system</p>
-            <h3 class="project__title" id="eindexTitle">E-Index System</h3>
+          <div class="project__content" data-reveal>
+            <p class="tiny-label">Academic information system</p>
+            <h3 class="project__title display" id="eindexTitle">E-Index System</h3>
             <p class="project__description">Teacher and administration portals for class management, student records, attendance with an RFID scan simulation, and academic reports.</p>
-            <ul class="project__technologies" aria-label="Project tags">
-              <li>Node.js</li><li>JavaScript</li><li>MySQL</li>
-            </ul>
+            <ul class="chips chips--wine" aria-label="Project tags"><li>Node.js</li><li>JavaScript</li><li>MySQL</li></ul>
             <div class="project__actions">
-              <a class="project__link project__link--primary" href="case-study/e-index-system/index.html">View Case Study <span aria-hidden="true">↗</span></a>
-              <a class="project__link" href="https://e-index-fr8e.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="View E-Index System live">View Live <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--wine" href="case-study/e-index-system/index.html">View Case Study <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--outline" href="https://e-index-fr8e.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="View E-Index System live (opens in a new tab)">View Live <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
-        <article class="project" aria-labelledby="sapaoTitle">
-          <a class="project__image-link project__image-link--contain" href="case-study/sapao-coast-extensions/index.html" aria-label="View Sapao Coast case study">
-            <img class="project__image" src="images/sapao-coast-homepage.jpg" alt="Sapao Coast homepage featuring the beach, coconut palms, and destination navigation" width="1592" height="768" loading="lazy">
+
+        <article class="project slide slide--wine" aria-labelledby="sapaoTitle">
+          <a class="project__media" style="--rot:2.5deg" href="case-study/sapao-coast-extensions/index.html" aria-label="View Sapao Coast case study" data-reveal><span class="polaroid">
+            <img src="images/sapao-coast-homepage.jpg" alt="Sapao Coast homepage featuring the beach, coconut palms, and destination navigation" width="1592" height="768" loading="lazy">
+            <span class="polaroid__caption">sun, sand &amp; code</span>
+            </span>
           </a>
-          <div class="project__content">
-            <p class="project__category">Community extension website</p>
-            <h3 class="project__title" id="sapaoTitle">Sapao Coast</h3>
+          <div class="project__content" data-reveal>
+            <p class="tiny-label tiny-label--light">Community extension website</p>
+            <h3 class="project__title display" id="sapaoTitle">Sapao Coast</h3>
             <p class="project__description">A community website created by our section introducing Sapao’s coastline, local places, culture, and visit-planning information.</p>
-            <ul class="project__technologies" aria-label="Project tags">
-              <li>HTML</li><li>CSS</li><li>JavaScript</li>
-            </ul>
+            <ul class="chips chips--pink" aria-label="Project tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
             <div class="project__actions">
-              <a class="project__link project__link--primary" href="case-study/sapao-coast-extensions/index.html">View Case Study <span aria-hidden="true">↗</span></a>
-              <a class="project__link" href="https://sapao-coast-three.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="View Sapao Coast live">View Live <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--cream" href="case-study/sapao-coast-extensions/index.html">View Case Study <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--outline-light" href="https://sapao-coast-three.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="View Sapao Coast live (opens in a new tab)">View Live <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
-        <article class="project" aria-labelledby="rfidTitle">
-          <a class="project__image-link" href="case-study/rfid-library-system/index.html" aria-label="View RFID Library System case study">
-            <img class="project__image" src="images/rfid-library-admin-login-dark.png" alt="RFID Library System administrator sign-in screen" width="1599" height="768" loading="lazy">
+
+        <article class="project slide slide--pink project--flip" aria-labelledby="rfidTitle">
+          <a class="project__media" href="case-study/rfid-library-system/index.html" aria-label="View RFID Library System case study" data-reveal><span class="stamp stamp--wine">
+            <img src="images/rfid-library-admin-login-dark.png" alt="RFID Library System administrator sign-in screen" width="1599" height="768" loading="lazy">
+            </span>
           </a>
-          <div class="project__content">
-            <p class="project__category">Library management system</p>
-            <h3 class="project__title" id="rfidTitle">RFID Library System</h3>
+          <div class="project__content" data-reveal>
+            <p class="tiny-label">Library management system</p>
+            <h3 class="project__title display" id="rfidTitle">RFID Library System</h3>
             <p class="project__description">A library system with RFID student check-ins, an admin dashboard, and a Visit Log for library attendance.</p>
-            <ul class="project__technologies" aria-label="Project tags">
-              <li>Node.js</li><li>JavaScript</li><li>PostgreSQL</li>
-            </ul>
+            <ul class="chips chips--wine" aria-label="Project tags"><li>Node.js</li><li>JavaScript</li><li>PostgreSQL</li></ul>
             <div class="project__actions">
-              <a class="project__link project__link--primary" href="case-study/rfid-library-system/index.html">View Case Study <span aria-hidden="true">↗</span></a>
-              <a class="project__link" href="https://rfid-library-r38h.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="View RFID Library System live">View Live <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--wine" href="case-study/rfid-library-system/index.html">View Case Study <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--outline" href="https://rfid-library-r38h.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="View RFID Library System live (opens in a new tab)">View Live <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
-        <article class="project" aria-labelledby="fornoTitle">
-          <a class="project__image-link" href="https://www.figma.com/proto/YxTqlGAeZwGz8qzvYYt8fF/FORNO-%E2%80%94-Landing-Page-Recreation?node-id=13-24&amp;page-id=0%3A1&amp;starting-point-node-id=13%3A24&amp;show-proto-sidebar=1&amp;t=bsoVjqPBMMhDTRbO-1" target="_blank" rel="noopener noreferrer" aria-label="View FORNO prototype in Figma">
-            <img class="project__image" src="images/forno-preview.png" alt="FORNO pizza restaurant landing page featuring a wood-fired pizza, menu navigation, and ordering links" loading="lazy">
+
+        <article class="project slide slide--wine" aria-labelledby="fornoTitle">
+          <a class="project__media" href="https://www.figma.com/proto/YxTqlGAeZwGz8qzvYYt8fF/FORNO-%E2%80%94-Landing-Page-Recreation?node-id=13-24&amp;page-id=0%3A1&amp;starting-point-node-id=13%3A24&amp;show-proto-sidebar=1&amp;t=bsoVjqPBMMhDTRbO-1" target="_blank" rel="noopener noreferrer" aria-label="View FORNO prototype in Figma (opens in a new tab)" data-reveal><span class="wavy-frame wavy-frame--pink">
+            <img src="images/forno-preview.png" alt="FORNO pizza restaurant landing page featuring a wood-fired pizza, menu navigation, and ordering links" loading="lazy">
+            </span>
           </a>
-          <div class="project__content">
-            <p class="project__category">Restaurant landing page <span aria-hidden="true">/</span> UI/UX prototype</p>
-            <h3 class="project__title" id="fornoTitle">FORNO</h3>
+          <div class="project__content" data-reveal>
+            <p class="tiny-label tiny-label--light">Restaurant landing page <span aria-hidden="true">/</span> UI/UX prototype</p>
+            <h3 class="project__title display" id="fornoTitle">FORNO</h3>
             <p class="project__description">A landing page design for a pizza restaurant with a clear menu showcase, appetizing visuals, and an easy path to ordering.</p>
-            <ul class="project__technologies" aria-label="Project tags">
-              <li>Figma</li><li>Prototyping</li><li>Responsive UI</li>
-            </ul>
+            <ul class="chips chips--pink" aria-label="Project tags"><li>Figma</li><li>Prototyping</li><li>Responsive UI</li></ul>
             <div class="project__actions">
-              <a class="project__link project__link--primary" href="https://www.figma.com/proto/YxTqlGAeZwGz8qzvYYt8fF/FORNO-%E2%80%94-Landing-Page-Recreation?node-id=13-24&amp;page-id=0%3A1&amp;starting-point-node-id=13%3A24&amp;show-proto-sidebar=1&amp;t=bsoVjqPBMMhDTRbO-1" target="_blank" rel="noopener noreferrer">View Prototype <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--cream" href="https://www.figma.com/proto/YxTqlGAeZwGz8qzvYYt8fF/FORNO-%E2%80%94-Landing-Page-Recreation?node-id=13-24&amp;page-id=0%3A1&amp;starting-point-node-id=13%3A24&amp;show-proto-sidebar=1&amp;t=bsoVjqPBMMhDTRbO-1" target="_blank" rel="noopener noreferrer">View Prototype <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
-        <article class="project" aria-labelledby="lumiereTitle">
-          <a class="project__image-link" href="https://www.figma.com/proto/4oLGrxGaqoQOsZFDlot6K4/Lumi%C3%A8re---Oak-%E2%80%93-Furniture-Landing-Page--Copy---Copy-?node-id=3004-2751&amp;starting-point-node-id=3006%3A5966&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer" aria-label="View Lumière Oak prototype in Figma">
-            <img class="project__image" src="images/lumiere-oak-preview.jpg" alt="Lumière and Oak furniture landing page with a warm living room scene, featured collection, and browsing navigation" loading="lazy">
+
+        <article class="project slide slide--pink project--flip" aria-labelledby="lumiereTitle">
+          <a class="project__media" style="--rot:-2deg" href="https://www.figma.com/proto/4oLGrxGaqoQOsZFDlot6K4/Lumi%C3%A8re---Oak-%E2%80%93-Furniture-Landing-Page--Copy---Copy-?node-id=3004-2751&amp;starting-point-node-id=3006%3A5966&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer" aria-label="View Lumière Oak prototype in Figma (opens in a new tab)" data-reveal><span class="polaroid">
+            <img src="images/lumiere-oak-preview.jpg" alt="Lumière and Oak furniture landing page with a warm living room scene, featured collection, and browsing navigation" loading="lazy">
+            <span class="polaroid__caption">calm &amp; cozy</span>
+            </span>
           </a>
-          <div class="project__content">
-            <p class="project__category">E-commerce landing page <span aria-hidden="true">/</span> UI/UX prototype</p>
-            <h3 class="project__title" id="lumiereTitle">Lumière Oak</h3>
+          <div class="project__content" data-reveal>
+            <p class="tiny-label">E-commerce landing page <span aria-hidden="true">/</span> UI/UX prototype</p>
+            <h3 class="project__title display" id="lumiereTitle">Lumière Oak</h3>
             <p class="project__description">A furniture landing page with a warm, minimal look that highlights featured pieces and makes browsing feel calm and easy.</p>
-            <ul class="project__technologies" aria-label="Project tags">
-              <li>Figma</li><li>Prototyping</li><li>Visual Hierarchy</li>
-            </ul>
+            <ul class="chips chips--wine" aria-label="Project tags"><li>Figma</li><li>Prototyping</li><li>Visual Hierarchy</li></ul>
             <div class="project__actions">
-              <a class="project__link project__link--primary" href="https://www.figma.com/proto/4oLGrxGaqoQOsZFDlot6K4/Lumi%C3%A8re---Oak-%E2%80%93-Furniture-Landing-Page--Copy---Copy-?node-id=3004-2751&amp;starting-point-node-id=3006%3A5966&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">View Prototype <span aria-hidden="true">↗</span></a>
+              <a class="btn btn--wine" href="https://www.figma.com/proto/4oLGrxGaqoQOsZFDlot6K4/Lumi%C3%A8re---Oak-%E2%80%93-Furniture-Landing-Page--Copy---Copy-?node-id=3004-2751&amp;starting-point-node-id=3006%3A5966&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">View Prototype <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <section class="card section-card ui-designs" id="designs" aria-labelledby="designsTitle">
-      <div class="section-heading">
-        <p class="eyebrow">THE CREATIVE PLAYGROUND</p>
-        <h2 class="card__title" id="designsTitle">UI Lab</h2>
-        <p class="section-heading__description">A hands-on collection of interface explorations. Move through the canvas to explore the screens.</p>
+    <aside class="interlude" aria-label="A note on design" data-reveal>
+      <p class="interlude__quote">Design slowly, <em>build</em> carefully, keep learning.</p>
+    </aside>
+
+    <!-- ═════════ UI LAB ═════════ -->
+    <section class="slide slide--pink ui-lab" id="designs" aria-labelledby="designsTitle">
+      <div class="checker-strip" aria-hidden="true"></div>
+      <div class="section-head">
+        <p class="tiny-label">The creative playground</p>
+        <h2 class="display display--lg" id="designsTitle" data-reveal>UI Lab</h2>
+        <p class="section-head__serif" data-reveal>A hands-on collection of interface explorations. Move through the canvas to explore the screens.</p>
       </div>
       <div class="gallery-toolbar">
         <p class="gallery-hint" id="galleryHint">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5a1.5 1.5 0 0 1 3 0V11h.5V5.5a1.5 1.5 0 0 1 3 0V11h.5V7.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1.1a5 5 0 0 1-3.54-1.46l-3.3-3.3a1.5 1.5 0 0 1 2.12-2.12L8 14.5V3.5Z"/></svg>
           Drag to explore
         </p>
-        <button class="gallery-reset" id="galleryReset" type="button" aria-label="Reset gallery view">Reset view</button>
+        <button class="btn btn--wine btn--sm gallery-reset" id="galleryReset" type="button" aria-label="Reset gallery view">Reset view</button>
       </div>
       <div class="gallery-viewport" id="designsViewport" role="region" aria-label="Interactive gallery of UI designs. Drag to explore or use the arrow keys to pan." tabindex="0">
         <div class="gallery-canvas" id="designsCanvas">
@@ -234,71 +344,66 @@
       <p class="gallery-keyboard-help">Focus the gallery and use arrow keys to pan. Press Home to reset.</p>
     </section>
 
-    <section class="card section-card" id="process" aria-labelledby="processTitle">
-      <div class="section-heading">
-        <p class="eyebrow">HOW I APPROACH A PROJECT</p>
-        <h2 class="card__title" id="processTitle">Design &amp; Development Process</h2>
-        <p class="section-heading__description">A flexible framework I adapt to the scope and needs of each project.</p>
+    <!-- ═════════ PROCESS ═════════ -->
+    <section class="process" id="process" aria-labelledby="processTitle">
+      <div class="section-head section-head--page">
+        <p class="tiny-label">How I approach a project</p>
+        <h2 class="display display--xl" id="processTitle" data-reveal>Design &amp; Development Process</h2>
+        <p class="section-head__serif" data-reveal>A flexible framework I adapt to the scope and needs of each project.</p>
       </div>
       <ol class="process-list">
-        <li><span class="process__number">01</span><h3>Understand</h3><p>Clarify who the experience is for and what needs to work better.</p></li>
-        <li><span class="process__number">02</span><h3>Plan</h3><p>Organize content, user flows, and interface requirements.</p></li>
-        <li><span class="process__number">03</span><h3>Design</h3><p>Explore layouts through wireframes, visual design, and prototypes.</p></li>
-        <li><span class="process__number">04</span><h3>Develop</h3><p>Build responsive interfaces from the selected design direction.</p></li>
-        <li><span class="process__number">05</span><h3>Improve</h3><p>Review the experience, check functionality, and refine where needed.</p></li>
+        <li class="stamp stamp--wine" data-reveal><span class="process__number" aria-hidden="true">01</span><h3>Understand</h3><p>Clarify who the experience is for and what needs to work better.</p></li>
+        <li class="stamp stamp--pink" data-reveal><span class="process__number" aria-hidden="true">02</span><h3>Plan</h3><p>Organize content, user flows, and interface requirements.</p></li>
+        <li class="stamp stamp--wine" data-reveal><span class="process__number" aria-hidden="true">03</span><h3>Design</h3><p>Explore layouts through wireframes, visual design, and prototypes.</p></li>
+        <li class="stamp stamp--pink" data-reveal><span class="process__number" aria-hidden="true">04</span><h3>Develop</h3><p>Build responsive interfaces from the selected design direction.</p></li>
+        <li class="stamp stamp--wine" data-reveal><span class="process__number" aria-hidden="true">05</span><h3>Improve</h3><p>Review the experience, check functionality, and refine where needed.</p></li>
       </ol>
     </section>
 
-    <section class="card section-card contact-section" id="contact" aria-labelledby="contactTitle">
-      <div class="contact-section__copy">
-        <p class="contact-section__availability"><span aria-hidden="true"></span>Open to opportunities</p>
-        <h2 class="card__title" id="contactTitle">Have a project in mind?<br>Let's make it happen.</h2>
-        <p>I'm interested in UI/UX design, frontend development, and meaningful collaborations. Let's connect and create something great.</p>
+    <!-- ═════════ CONTACT ═════════ -->
+    <section class="slide slide--wine contact edge-wave-top" id="contact" aria-labelledby="contactTitle">
+      <div class="contact__copy">
+        <p class="contact__availability"><span aria-hidden="true"></span>Open to opportunities</p>
+        <h2 class="display display--xxl contact__title" id="contactTitle" data-reveal>Have a project in mind? <span class="contact__title-accent">Let’s make it happen.</span></h2>
+        <p class="contact__serif" data-reveal>I’m interested in UI/UX design, frontend development, and meaningful collaborations. Let’s connect and create something great.</p>
       </div>
-      <div class="contact-links">
-        <a class="contact-action contact-action--primary" href="mailto:jinkysuson09@gmail.com">
-          <svg class="contact-action__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h16.5v12.5H3.75zM4.5 6.5l7.5 6 7.5-6"/></svg>
-          <span>Email Me</span>
-          <span class="contact-action__arrow" aria-hidden="true">↗</span>
+      <div class="contact__actions" data-reveal>
+        <a class="btn btn--cream btn--lg" href="mailto:jinkysuson09@gmail.com">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h16.5v12.5H3.75zM4.5 6.5l7.5 6 7.5-6"/></svg>
+          Email me
         </a>
-        <a class="contact-action" href="https://wa.me/639855162530" target="_blank" rel="noopener noreferrer">
-          <svg class="contact-action__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.6.7-.5 1-.2l1 1.4c.2.3.1.6-.2.9l-.6.6c.5 1 1.3 1.8 2.4 2.3l.6-.6c.3-.3.6-.4.9-.2l1.4 1c.3.2.4.7.1 1-.5.7-1.2 1-2 .8-2.8-.7-5-2.9-5.7-5.7-.2-.6.2-1 .9-1.3Z"/></svg>
-          <span>WhatsApp</span>
-          <span class="contact-action__arrow" aria-hidden="true">↗</span>
+        <a class="btn btn--outline-light btn--lg" href="https://wa.me/639855162530" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in a new tab)">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/></svg>
+          WhatsApp
         </a>
-        <div class="contact-cv">
-          <button class="contact-action contact-action--cv" id="cvMenuToggle" type="button" aria-expanded="false" aria-controls="cvMenu">
-            <svg class="contact-action__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.75v11.5m-4.25-4.25L12 15.75l4.25-4.75M4.75 17v3.25h14.5V17"/></svg>
-            <span>Download Resume</span>
-            <span class="contact-action__arrow" aria-hidden="true">↓</span>
-          </button>
-          <div class="cv-menu" id="cvMenu" aria-label="Choose a resume to download" aria-hidden="true">
-            <a class="cv-menu__option" href="assets/UI-UX-Designer-CV.pdf" download="Jinky-Suson-UI-UX-Designer-Resume.pdf">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 5.3 4 4M4.5 19.5l4.1-.9L19 8.2a2.1 2.1 0 0 0-3-3L5.6 15.6l-1.1 3.9Z"/><path d="m13.3 6.7 4 4"/></svg>
-              <span>UI/UX Designer Resume</span>
-            </a>
-            <a class="cv-menu__option" href="assets/Frontend-Developer-CV.pdf" download="Jinky-Suson-Frontend-Developer-Resume.pdf">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
-              <span>Frontend Developer Resume</span>
-            </a>
-          </div>
-        </div>
+        <a class="btn btn--pink btn--lg" href="assets/UI-UX-Designer-CV.pdf" download="Jinky-Suson-UI-UX-Designer-Resume.pdf">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.75v11.5m-4.25-4.25L12 15.75l4.25-4.75M4.75 17v3.25h14.5V17"/></svg>
+          UI/UX Designer Resume
+        </a>
+        <a class="btn btn--pink btn--lg" href="assets/Frontend-Developer-CV.pdf" download="Jinky-Suson-Frontend-Developer-Resume.pdf">
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.75v11.5m-4.25-4.25L12 15.75l4.25-4.75M4.75 17v3.25h14.5V17"/></svg>
+          Frontend Developer Resume
+        </a>
       </div>
+      <svg class="deco deco--heart contact__heart" data-float="0.16" aria-hidden="true"><use href="#i-heart"/></svg>
+      <svg class="deco deco--sparkle contact__spark" data-float="-0.1" aria-hidden="true"><use href="#i-sparkle"/></svg>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__inner">
+      <p class="site-footer__sign" aria-hidden="true">thanks for stopping by, Jinky ♡</p>
       <p>© 2026 Jinky Suson</p>
       <div class="site-footer__links">
         <button class="site-footer__preferences" type="button" data-privacy-settings aria-label="Open privacy preferences" title="Open privacy preferences">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8.1 8.1 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8.1 8.1 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7.8 7.8 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8.1 8.1 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8.1 8.1 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7.8 7.8 0 0 1 0 1.8Z"/></svg>
         </button>
-        <a href="#intro">Back to top</a>
+        <a href="#intro" class="btn btn--sm btn--outline-page">Back to top ↑</a>
       </div>
     </div>
   </footer>
 
+  <!-- Required by script.js (the UI Lab gallery logic lives inside its lightbox block) -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <div class="lightbox__backdrop"></div>
     <div class="lightbox__dialog" role="dialog" aria-modal="true" aria-label="Image preview">
@@ -306,6 +411,8 @@
       <img class="lightbox__image" alt="">
     </div>
   </div>
+
   <script src="script.js"></script>
+  <script src="home.js" defer></script>
 </body>
 </html>
