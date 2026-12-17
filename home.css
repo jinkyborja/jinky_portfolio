@@ -888,6 +888,20 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
   .site-footer__inner { justify-content: center; text-align: center; }
 }
 
+/* Mobile + tablet: button pairs stay side by side on one row at their natural width.
+   They shrink (font, side padding, gap) instead of wrapping; desktop is unchanged. */
+@media (max-width: 1024px) {
+  .project__actions,
+  .cs-hero .cs-hero__btns { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: clamp(8px, 2.6vw, 12px); }
+  .project__actions .btn,
+  .cs-hero .cs-hero__btns .btn {
+    flex: none;
+    white-space: nowrap;
+    font-size: clamp(0.85rem, 0.62rem + 1.1vw, 0.95rem);
+    padding-inline: clamp(0.75em, 0.2em + 2.6vw, 1.5em);
+  }
+}
+
 /* ---------- 20. Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
