@@ -6,12 +6,19 @@
    This file only adds the case-study layout + per-page motifs.
    ========================================================================== */
 
-/* ---------- Nav: "Back to work" pill ---------- */
-.main-nav .cs-back {
-  border: 2px solid var(--wine);
-  font-weight: 700;
+/* ---------- Hero breadcrumb: "← All projects" text link ---------- */
+.cs-crumb { margin-bottom: 14px; }
+.cs-crumb a {
+  display: inline-block;
+  padding: 4px 0;
+  border-radius: 4px;
+  color: var(--wine-2); /* the hero is pink-2 (light) or pink (dark), so wine-2 reads in both themes */
+  font: 500 0.9rem/1.4 var(--f-body);
+  text-decoration: none;
+  text-underline-offset: 3px;
 }
-.main-nav .cs-back:hover { background: var(--wine); color: var(--cream); }
+.cs-crumb a:hover, .cs-crumb a:focus-visible { text-decoration: underline; text-decoration-thickness: 1.5px; }
+.cs-crumb a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 /* ---------- Shared bits ---------- */
 .cs-zoom {
