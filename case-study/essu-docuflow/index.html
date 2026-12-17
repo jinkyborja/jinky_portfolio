@@ -9,12 +9,109 @@
 <meta property="og:description" content="Designing a clear request and tracking experience for graduate students.">
 <meta property="og:image" content="https://jinkysuson.vercel.app/images/essudocuflow-preview.png">
 <meta property="og:type" content="article">
+<script>
+  // Apply the saved theme before first paint (same key and logic as script.js) to avoid a light flash.
+  try { var t = localStorage.getItem('portfolio-theme'); if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  document.documentElement.classList.add('js');
+</script>
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="../../fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../case-study.css">
 </head>
-<body>
+<body class="cs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+<svg class="garden-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="pt-daisy-a" d="M50 47C44 37 43 20 50 9C57 20 56 37 50 47Z"/>
+      <path id="pt-daisy-b" d="M50 47C45 36 45 22 51 12C56 22 56 37 50 47Z"/>
+      <path id="pt-sun" d="M50 46C44 36 45 21 50 7C55 21 56 36 50 46Z"/>
+      <path id="pt-cherry" d="M50 50C40 44 35 31 40 22C43 18 47 19 50 24C53 19 57 18 60 22C65 31 60 44 50 50Z"/>
+      <path id="pt-peony" d="M50 50C34 46 27 31 36 20C42 13 49 15 50 21C52 14 60 12 66 19C74 30 66 46 50 50Z"/>
+      <path id="pt-cosmos" d="M50 50C43 41 39 26 41 14L45 17L48 11L52 16L55 11L59 15C61 27 57 41 50 50Z"/>
+      <path id="pt-samp" d="M50 50C42 44 40 25 50 16C60 25 58 44 50 50Z"/>
+    </defs>
+    <symbol id="fl-daisy" viewBox="0 0 100 100">
+      <g class="fl-ln f-c1">
+        <use href="#pt-daisy-a"/><use href="#pt-daisy-b" transform="rotate(31 50 50)"/><use href="#pt-daisy-a" transform="rotate(59 50 50)"/>
+        <use href="#pt-daisy-b" transform="rotate(92 50 50)"/><use href="#pt-daisy-a" transform="rotate(119 50 50)"/><use href="#pt-daisy-b" transform="rotate(151 50 50)"/>
+        <use href="#pt-daisy-a" transform="rotate(182 50 50)"/><use href="#pt-daisy-b" transform="rotate(209 50 50)"/><use href="#pt-daisy-a" transform="rotate(240 50 50)"/>
+        <use href="#pt-daisy-b" transform="rotate(271 50 50)"/><use href="#pt-daisy-a" transform="rotate(299 50 50)"/><use href="#pt-daisy-b" transform="rotate(331 50 50)"/>
+      </g>
+      <circle class="fl-ln f-c3" cx="50" cy="50" r="10"/>
+      <path class="fl-ln fl-open" d="M45 48q2-3 5-1M51 54q3 0 4-3"/>
+    </symbol>
+    <symbol id="fl-sunflower" viewBox="0 0 100 100">
+      <g class="fl-ln f-c2">
+        <use href="#pt-sun" transform="rotate(14 50 50)"/><use href="#pt-sun" transform="rotate(50 50 50)"/><use href="#pt-sun" transform="rotate(86 50 50)"/>
+        <use href="#pt-sun" transform="rotate(122 50 50)"/><use href="#pt-sun" transform="rotate(158 50 50)"/><use href="#pt-sun" transform="rotate(194 50 50)"/>
+        <use href="#pt-sun" transform="rotate(230 50 50)"/><use href="#pt-sun" transform="rotate(266 50 50)"/><use href="#pt-sun" transform="rotate(302 50 50)"/><use href="#pt-sun" transform="rotate(338 50 50)"/>
+      </g>
+      <g class="fl-ln f-c1">
+        <use href="#pt-sun"/><use href="#pt-sun" transform="rotate(37 50 50)"/><use href="#pt-sun" transform="rotate(71 50 50)"/>
+        <use href="#pt-sun" transform="rotate(107 50 50)"/><use href="#pt-sun" transform="rotate(144 50 50)"/><use href="#pt-sun" transform="rotate(180 50 50)"/>
+        <use href="#pt-sun" transform="rotate(215 50 50)"/><use href="#pt-sun" transform="rotate(252 50 50)"/><use href="#pt-sun" transform="rotate(288 50 50)"/><use href="#pt-sun" transform="rotate(323 50 50)"/>
+      </g>
+      <path class="fl-ln f-c3" d="M50 33C61 33 67 41 67 50C67 60 60 67 50 67C40 67 33 60 34 50C34 40 40 33 50 33Z"/>
+      <g class="f-c4"><circle cx="44" cy="44" r="2"/><circle cx="53" cy="42" r="2"/><circle cx="58" cy="50" r="2"/><circle cx="51" cy="57" r="2"/><circle cx="43" cy="54" r="2"/><circle cx="50" cy="50" r="2.2"/></g>
+    </symbol>
+    <symbol id="fl-tulip" viewBox="0 0 100 100">
+      <path class="fl-ln f-c2" d="M27 32C25 57 35 79 50 81C65 79 75 57 73 31C65 39 58 45 50 50C42 45 35 39 27 32Z"/>
+      <path class="fl-ln f-c1" d="M50 17C37 29 33 52 37 69C41 78 47 81 50 81C53 81 59 78 63 69C67 52 63 29 50 17Z"/>
+      <path class="fl-ln fl-open" d="M50 30C47 42 47 58 50 72"/>
+    </symbol>
+    <symbol id="fl-cherry" viewBox="0 0 100 100">
+      <g class="fl-ln f-c1">
+        <use href="#pt-cherry"/><use href="#pt-cherry" transform="rotate(73 50 50)"/><use href="#pt-cherry" transform="rotate(143 50 50)"/>
+        <use href="#pt-cherry" transform="rotate(217 50 50)"/><use href="#pt-cherry" transform="rotate(289 50 50)"/>
+      </g>
+      <path class="fl-ln fl-open" d="M50 50L50 37M50 50L61 45M50 50L58 60M50 50L42 60M50 50L39 45"/>
+      <g class="f-c4"><circle cx="50" cy="36" r="2.4"/><circle cx="62" cy="44.5" r="2.4"/><circle cx="58.6" cy="61" r="2.4"/><circle cx="41.4" cy="61" r="2.4"/><circle cx="38" cy="44.5" r="2.4"/></g>
+      <circle class="fl-ln f-c3" cx="50" cy="50" r="4.5"/>
+    </symbol>
+    <symbol id="fl-lavender" viewBox="0 0 100 100">
+      <path class="fl-ln fl-open" d="M50 98C49 70 51 40 50 8"/>
+      <g class="fl-ln f-c1">
+        <ellipse cx="44" cy="86" rx="6" ry="8.5" transform="rotate(-26 44 86)"/><ellipse cx="56" cy="80" rx="6" ry="8.5" transform="rotate(24 56 80)"/>
+        <ellipse cx="44" cy="70" rx="6" ry="8.5" transform="rotate(-24 44 70)"/><ellipse cx="56.5" cy="63" rx="6" ry="8.5" transform="rotate(27 56.5 63)"/>
+        <ellipse cx="44.5" cy="54" rx="5.6" ry="8" transform="rotate(-25 44.5 54)"/><ellipse cx="56" cy="47" rx="5.6" ry="8" transform="rotate(23 56 47)"/>
+        <ellipse cx="45" cy="38" rx="5.2" ry="7.4" transform="rotate(-22 45 38)"/><ellipse cx="55.5" cy="31" rx="5" ry="7" transform="rotate(25 55.5 31)"/>
+      </g>
+      <g class="fl-ln f-c2"><ellipse cx="46" cy="22" rx="4.6" ry="6.4" transform="rotate(-20 46 22)"/><ellipse cx="53" cy="14" rx="4" ry="6" transform="rotate(14 53 14)"/></g>
+    </symbol>
+    <symbol id="fl-peony" viewBox="0 0 100 100">
+      <g class="fl-ln f-c2">
+        <use href="#pt-peony"/><use href="#pt-peony" transform="rotate(52 50 50)"/><use href="#pt-peony" transform="rotate(101 50 50)"/>
+        <use href="#pt-peony" transform="rotate(156 50 50)"/><use href="#pt-peony" transform="rotate(206 50 50)"/><use href="#pt-peony" transform="rotate(257 50 50)"/><use href="#pt-peony" transform="rotate(309 50 50)"/>
+      </g>
+      <g class="fl-ln f-c1" transform="translate(14 14) scale(.72)">
+        <use href="#pt-peony" transform="rotate(26 50 50)"/><use href="#pt-peony" transform="rotate(98 50 50)"/><use href="#pt-peony" transform="rotate(170 50 50)"/>
+        <use href="#pt-peony" transform="rotate(242 50 50)"/><use href="#pt-peony" transform="rotate(314 50 50)"/>
+      </g>
+      <path class="fl-ln f-c3" d="M37 52C36 41 46 36 50 42C55 35 65 41 63 52C60 61 41 62 37 52Z"/>
+      <path class="fl-ln fl-open" d="M44 50q6-5 12 0M46 55q4 3 8 0"/>
+    </symbol>
+    <symbol id="fl-cosmos" viewBox="0 0 100 100">
+      <g class="fl-ln f-c1">
+        <use href="#pt-cosmos"/><use href="#pt-cosmos" transform="rotate(46 50 50)"/><use href="#pt-cosmos" transform="rotate(89 50 50)"/><use href="#pt-cosmos" transform="rotate(136 50 50)"/>
+        <use href="#pt-cosmos" transform="rotate(181 50 50)"/><use href="#pt-cosmos" transform="rotate(226 50 50)"/><use href="#pt-cosmos" transform="rotate(269 50 50)"/><use href="#pt-cosmos" transform="rotate(316 50 50)"/>
+      </g>
+      <circle class="fl-ln f-c3" cx="50" cy="50" r="8"/>
+      <g class="f-c4"><circle cx="47" cy="48" r="1.6"/><circle cx="53" cy="49" r="1.6"/><circle cx="50" cy="54" r="1.6"/></g>
+    </symbol>
+    <symbol id="fl-sampaguita" viewBox="0 0 100 100">
+      <g class="fl-ln f-c1">
+        <use href="#pt-samp"/><use href="#pt-samp" transform="rotate(44 50 50)"/><use href="#pt-samp" transform="rotate(91 50 50)"/><use href="#pt-samp" transform="rotate(134 50 50)"/>
+        <use href="#pt-samp" transform="rotate(181 50 50)"/><use href="#pt-samp" transform="rotate(226 50 50)"/><use href="#pt-samp" transform="rotate(269 50 50)"/><use href="#pt-samp" transform="rotate(316 50 50)"/>
+      </g>
+      <g class="fl-ln f-c2" transform="translate(20 20) scale(.6)">
+        <use href="#pt-samp" transform="rotate(22 50 50)"/><use href="#pt-samp" transform="rotate(112 50 50)"/><use href="#pt-samp" transform="rotate(202 50 50)"/><use href="#pt-samp" transform="rotate(292 50 50)"/>
+      </g>
+      <circle class="fl-ln f-c3" cx="50" cy="50" r="3.5"/>
+    </symbol>
+  </svg>
+<div class="cs-progress" aria-hidden="true"><span class="cs-progress__bar"></span></div>
 <header class="topbar">
   <a class="topbar__label" href="../../index.html">Jinky Suson / Case Study</a>
   <button id="themeToggle" class="theme-toggle" aria-label="Toggle light and dark mode">
@@ -22,89 +119,315 @@
     <span class="theme-toggle__text">Dark Mode</span>
   </button>
 </header>
-<main class="page case-study">
+<div class="cs-shell">
+  <aside class="cs-rail">
+    <nav class="cs-toc" aria-label="On this page">
+      <button class="cs-toc__toggle" type="button" aria-expanded="false" aria-controls="csToc"><span class="cs-toc__toggle-label">Jump to</span><span class="cs-toc__current">Problem</span><span class="cs-toc__chev" aria-hidden="true">▾</span></button>
+      <span class="cs-stem cs-deco" aria-hidden="true"><span class="cs-stem__grow"></span><svg class="cs-stem__bloom sp-cherry" viewBox="0 0 100 100"><use href="#fl-cherry"/></svg></span>
+      <ol class="cs-toc__list" id="csToc">
+        <li><a class="cs-toc__link" href="#problem">Problem</a></li>
+        <li><a class="cs-toc__link" href="#users">Objectives &amp; users</a></li>
+        <li><a class="cs-toc__link" href="#my-role">My role</a></li>
+        <li><a class="cs-toc__link" href="#research">Design process</a></li>
+        <li><a class="cs-toc__link" href="#design-decisions">Interface patterns</a></li>
+        <li><a class="cs-toc__link" href="#final-ui">Final UI</a></li>
+        <li><a class="cs-toc__link" href="#system-design-overview">System overview</a></li>
+        <li><a class="cs-toc__link" href="#frontend-implementation">Tech stack</a></li>
+        <li><a class="cs-toc__link" href="#reflection">Reflection</a></li>
+      </ol>
+    </nav>
+  </aside>
+<main class="page case-study" id="main">
   <a class="project__link nav-link nav-link--back" href="../../index.html#projects">&larr; Back to Projects</a>
-  <section class="card">
-    <p class="skills__group-title">CASE STUDY / UI-UX DESIGN</p>
+  <section class="card cs-hero">
+    <p class="skills__group-title cs-kicker">CASE STUDY / UI-UX DESIGN</p>
     <h1 class="profile__name">ESSU DocuFlow</h1>
     <p class="case-study__intro">A graduate student document request portal designed to make requesting and tracking university documents clearer.</p>
-    <img class="case-study__image" src="../../images/essudocuflow-preview.png" alt="ESSU DocuFlow student document request portal sign-in screen" width="1547" height="768" fetchpriority="high">
+    <ul class="cs-facts" aria-label="Quick facts">
+      <li class="cs-fact"><svg class="cs-fact__icon cs-deco sp-cherry" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cherry"/></svg><span class="cs-fact__k">Role</span><span class="cs-fact__v">UI/UX Designer &amp; Frontend Developer</span></li>
+      <li class="cs-fact"><svg class="cs-fact__icon cs-deco sp-cherry" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cherry"/></svg><span class="cs-fact__k">Team</span><mark class="cs-ph">[PLACEHOLDER: team size and roles]</mark></li>
+      <li class="cs-fact"><svg class="cs-fact__icon cs-deco sp-cherry" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cherry"/></svg><span class="cs-fact__k">Timeline</span><mark class="cs-ph">[PLACEHOLDER: project dates or duration]</mark></li>
+      <li class="cs-fact"><svg class="cs-fact__icon cs-deco sp-cherry" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cherry"/></svg><span class="cs-fact__k">Platform</span><span class="cs-fact__v">Responsive web · Student, Admin &amp; Staff portals</span></li>
+      <li class="cs-fact"><svg class="cs-fact__icon cs-deco sp-cherry" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cherry"/></svg><span class="cs-fact__k">Tools</span><span class="cs-fact__v">Figma, SvelteKit, Node.js, MySQL, Vercel</span></li>
+    </ul>
+    <div class="cs-browser-wrap">
+      <div class="cs-browser">
+        <div class="cs-browser__bar" aria-hidden="true"><i></i><i></i><i></i><em class="cs-browser__url">essu-docuflow-five.vercel.app</em></div>
+        <picture>
+          <source type="image/webp" srcset="../../images/essudocuflow-preview-800.webp 800w, ../../images/essudocuflow-preview.webp 1547w" sizes="(max-width: 900px) 100vw, 830px">
+          <img class="case-study__image" src="../../images/essudocuflow-preview.png" alt="ESSU DocuFlow student document request portal sign-in screen" width="1547" height="768" fetchpriority="high">
+        </picture>
+      </div>
+    </div>
   </section>
-  <section class="card case-study__section" id="problem">
-    <h2>Problem &amp; Project Context</h2>
-    <p>I designed DocuFlow around graduate students’ requests for official documents from the Graduate School. I brought request requirements, progress, and next steps into the student request experience.</p>
+
+  <section class="card case-study__section cs-sec" id="problem">
+    <div class="cs-sec__head" data-reveal>
+      <h2>Problem &amp; Project Context</h2>
+      <svg class="cs-accent cs-deco sp-sunflower" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sunflower"/></svg>
+    </div>
+    <div class="cs-pullquote" data-reveal style="--i:1">
+      <p>I designed DocuFlow around graduate students’ requests for official documents from the Graduate School. I brought request requirements, progress, and next steps into the student request experience.</p>
+    </div>
   </section>
-  <section class="card case-study__section" id="users">
-    <h2>Project Objectives &amp; Target Users</h2>
-    <p>I designed DocuFlow for Eastern Samar State University Graduate School students who request documents and the staff who receive and process them. I organized the experience across the Student, Admin, and Staff portals.</p>
+
+  <section class="card case-study__section cs-sec" id="users">
+    <div class="cs-sec__head" data-reveal>
+      <h2>Project Objectives &amp; Target Users</h2>
+      <svg class="cs-accent cs-deco sp-tulip" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-tulip"/></svg>
+    </div>
+    <p data-reveal style="--i:1">I designed DocuFlow for Eastern Samar State University Graduate School students who request documents and the staff who receive and process them. I organized the experience across the Student, Admin, and Staff portals.</p>
+    <ul class="cs-trio">
+      <li data-reveal style="--i:2"><strong>Student Portal</strong><span>Students request documents.</span></li>
+      <li data-reveal style="--i:3"><strong>Admin Portal</strong><span><mark class="cs-ph">[PLACEHOLDER: what admins do]</mark></span></li>
+      <li data-reveal style="--i:4"><strong>Staff Portal</strong><span>Staff receive and process requests.</span></li>
+    </ul>
   </section>
-  <section class="card case-study__section" id="my-role">
-    <h2>My Role</h2>
-    <p>I worked as the UI/UX Designer and Frontend Developer, designing and developing responsive interfaces for the Student, Admin, and Staff portals. I designed dashboards, document request forms, request tracking, messaging, and document management pages, using consistent components and frontend functionality.</p>
+
+  <section class="card case-study__section cs-sec" id="my-role">
+    <div class="cs-sec__head" data-reveal>
+      <h2>My Role</h2>
+      <svg class="cs-accent cs-deco sp-daisy" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-daisy"/></svg>
+    </div>
+    <div class="cs-role">
+      <div class="cs-role__card" data-reveal style="--i:1">
+        <span class="cs-kicker">Role</span>
+        <p class="cs-role__title">UI/UX Designer &amp; Frontend Developer</p>
+        <ul class="cs-role__list" aria-label="What I designed">
+          <li>Dashboards</li><li>Document request forms</li><li>Request tracking</li><li>Messaging</li><li>Document management</li>
+        </ul>
+      </div>
+      <p data-reveal style="--i:2">I worked as the UI/UX Designer and Frontend Developer, designing and developing responsive interfaces for the Student, Admin, and Staff portals. I designed dashboards, document request forms, request tracking, messaging, and document management pages, using consistent components and frontend functionality.</p>
+    </div>
   </section>
-  <section class="card case-study__section" id="research">
-    <h2>Design Process &amp; Information Architecture</h2>
-    <p>I mapped the student request flow from account access and document selection through request details, review, submission, and tracking to guide the final interfaces.</p>
+
+  <section class="card case-study__section cs-sec" id="research">
+    <div class="cs-sec__head" data-reveal>
+      <h2>Design Process &amp; Information Architecture</h2>
+      <svg class="cs-accent cs-deco sp-lavender" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-lavender"/></svg>
+    </div>
+    <p data-reveal style="--i:1">I mapped the student request flow from account access and document selection through request details, review, submission, and tracking to guide the final interfaces.</p>
+    <div class="cs-flow" data-flow data-reveal style="--i:2">
+      <div class="cs-flow__track">
+        <ol class="cs-flow__steps" aria-label="Student request flow. Use the arrow keys to move between steps.">
+          <li><button class="cs-flow__step" type="button"><span class="cs-flow__num">1</span><span>Account access</span></button></li>
+          <li><button class="cs-flow__step" type="button"><span class="cs-flow__num">2</span><span>Document selection</span></button></li>
+          <li><button class="cs-flow__step" type="button"><span class="cs-flow__num">3</span><span>Request details</span></button></li>
+          <li><button class="cs-flow__step" type="button"><span class="cs-flow__num">4</span><span>Review</span></button></li>
+          <li><button class="cs-flow__step" type="button"><span class="cs-flow__num">5</span><span>Submission</span></button></li>
+          <li><button class="cs-flow__step" type="button"><span class="cs-flow__num">6</span><span>Tracking</span></button></li>
+        </ol>
+        <span class="cs-flow__marker" aria-hidden="true"><span class="cs-flow__marker-num">1</span></span>
+      </div>
+      <div class="cs-flow__panel" aria-live="polite">
+        <div class="cs-flow__detail">
+          <div><h3 class="cs-flow__title">1. Account access</h3><p class="cs-flow__desc"><mark class="cs-ph">[PLACEHOLDER: one line about account access]</mark></p></div>
+          <figure class="cs-flow__shot"><picture><source type="image/webp" srcset="../../images/essudocuflow-preview-800.webp 800w, ../../images/essudocuflow-preview.webp 1547w" sizes="(max-width: 760px) 100vw, 440px"><img class="case-study__image" src="../../images/essudocuflow-preview.png" alt="ESSU DocuFlow student document request portal sign-in screen" width="1547" height="768" loading="lazy"></picture></figure>
+        </div>
+        <div class="cs-flow__detail">
+          <div><h3 class="cs-flow__title">2. Document selection</h3><p class="cs-flow__desc">A visible step indicator clarifies progress.</p></div>
+          <figure class="cs-flow__shot"><picture><source type="image/webp" srcset="../../images/5_student_request_document-800.webp 800w, ../../images/5_student_request_document.webp 1599w" sizes="(max-width: 760px) 100vw, 440px"><img class="case-study__image" src="../../images/5_student_request_document.png" alt="Student request document screen with a step indicator and selectable document types" width="1599" height="768" loading="lazy"></picture></figure>
+        </div>
+        <div class="cs-flow__detail">
+          <div><h3 class="cs-flow__title">3. Request details</h3><p class="cs-flow__desc"><mark class="cs-ph">[PLACEHOLDER: one line about request details]</mark></p></div>
+          <p class="cs-flow__noshot">No screen for this step yet.</p>
+        </div>
+        <div class="cs-flow__detail">
+          <div><h3 class="cs-flow__title">4. Review</h3><p class="cs-flow__desc">Request details come together in a scannable review table.</p></div>
+          <p class="cs-flow__noshot">No screen for this step yet.</p>
+        </div>
+        <div class="cs-flow__detail">
+          <div><h3 class="cs-flow__title">5. Submission</h3><p class="cs-flow__desc"><mark class="cs-ph">[PLACEHOLDER: one line about submission]</mark></p></div>
+          <p class="cs-flow__noshot">No screen for this step yet.</p>
+        </div>
+        <div class="cs-flow__detail">
+          <div><h3 class="cs-flow__title">6. Tracking</h3><p class="cs-flow__desc">The tracking timeline sits with the request details, so students see status and context together.</p></div>
+          <figure class="cs-flow__shot"><picture><source type="image/webp" srcset="../../images/6_student_my_documents-800.webp 800w, ../../images/6_student_my_documents.webp 1599w" sizes="(max-width: 760px) 100vw, 440px"><img class="case-study__image" src="../../images/6_student_my_documents.png" alt="Student My Documents screen showing request status and document tracking details" width="1599" height="768" loading="lazy"></picture></figure>
+        </div>
+      </div>
+    </div>
   </section>
-  <section class="card case-study__section" id="design-decisions">
-    <h2>Interface Patterns</h2>
-    <p>I brought request details together in a scannable review table and used a visible step indicator to clarify progress. I paired the tracking timeline with request details so students can see status and context together.</p>
+
+  <section class="card case-study__section cs-sec" id="design-decisions">
+    <div class="cs-sec__head" data-reveal>
+      <h2>Interface Patterns</h2>
+    </div>
+    <p data-reveal style="--i:1">I brought request details together in a scannable review table and used a visible step indicator to clarify progress. I paired the tracking timeline with request details so students can see status and context together.</p>
+    <ul class="cs-trio">
+      <li data-reveal style="--i:2"><strong>Scannable review table</strong><span>Request details in one place.</span></li>
+      <li data-reveal style="--i:3"><strong>Visible step indicator</strong><span>Progress stays clear.</span></li>
+      <li data-reveal style="--i:4"><strong>Timeline + details</strong><span>Status and context together.</span></li>
+    </ul>
   </section>
-  <section class="card case-study__section" id="final-ui">
-    <h2>Final UI</h2>
-    <p>I designed student-facing request and tracking screens alongside administrative interfaces for the Graduate School Office. I show the Student, Admin, and Staff portal screens below.</p>
-    <h3 class="final-ui__group">Student Portal</h3>
-    <figure class="final-ui__figure">
-      <img class="case-study__image" src="../../images/4_student_dashboard.png" alt="ESSU DocuFlow student portal dashboard with the next request step and recent notifications" width="1599" height="768" fetchpriority="high">
-      <figcaption class="final-ui__caption">Student dashboard</figcaption>
-    </figure>
-    <figure class="final-ui__figure">
-      <img class="case-study__image" src="../../images/5_student_request_document.png" alt="Student request document screen with a step indicator and selectable document types" width="1599" height="768" loading="lazy">
-      <figcaption class="final-ui__caption">Request document (select documents)</figcaption>
-    </figure>
-    <figure class="final-ui__figure">
-      <img class="case-study__image" src="../../images/6_student_my_documents.png" alt="Student My Documents screen showing request status and document tracking details" width="1599" height="768" loading="lazy">
-      <figcaption class="final-ui__caption">My documents (request tracking)</figcaption>
-    </figure>
-    <h3 class="final-ui__group">Admin Portal</h3>
-    <figure class="final-ui__figure">
-      <img class="case-study__image" src="../../images/1_admin_dashboard.png" alt="ESSU DocuFlow admin dashboard with request totals, pending work, and recent activity" width="1599" height="768" loading="lazy">
-      <figcaption class="final-ui__caption">Admin dashboard</figcaption>
-    </figure>
-    <figure class="final-ui__figure">
-      <img class="case-study__image" src="../../images/2_admin_all_requests.png" alt="Admin All Requests work queue with request status filters and a requests table" width="1599" height="768" loading="lazy">
-      <figcaption class="final-ui__caption">All requests (work queue)</figcaption>
-    </figure>
-    <figure class="final-ui__figure">
-      <img class="case-study__image" src="../../images/3_admin_reports.png?v=2" alt="Admin reports page with request totals, a monthly request volume chart, a status distribution donut and a recent requests table" width="1599" height="768" loading="lazy">
-      <figcaption class="final-ui__caption">Reports &amp; analytics: request totals, monthly volume, status breakdown and recent requests.</figcaption>
-    </figure>
+
+  <section class="card case-study__section cs-sec" id="final-ui">
+    <div class="cs-sec__head" data-reveal>
+      <h2>Final UI</h2>
+      <svg class="cs-accent cs-deco sp-peony" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-peony"/></svg>
+    </div>
+    <p data-reveal style="--i:1">I designed student-facing request and tracking screens alongside administrative interfaces for the Graduate School Office. I show the Student, Admin, and Staff portal screens below.</p>
+    <div class="cs-portals" data-portals data-reveal style="--i:2">
+      <div class="cs-tabs" role="tablist" aria-label="Portal screens">
+        <button class="cs-tab" type="button" role="tab" id="tab-student" aria-controls="panel-student" aria-selected="true">Student</button>
+        <button class="cs-tab" type="button" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" tabindex="-1">Admin</button>
+      </div>
+
+      <div class="cs-panel" role="tabpanel" id="panel-student" aria-labelledby="tab-student">
+        <h3 class="final-ui__group">Student Portal</h3>
+        <div class="cs-device">
+          <figure class="final-ui__figure cs-screen">
+            <div class="cs-shot">
+              <button class="cs-shot__open" type="button" data-lightbox data-lightbox-mode="overview" data-src="../../images/4_student_dashboard.png" data-alt="ESSU DocuFlow student portal dashboard with the next request step and recent notifications" aria-label="Enlarge: Student dashboard">
+                <picture><source type="image/webp" srcset="../../images/4_student_dashboard-800.webp 800w, ../../images/4_student_dashboard.webp 1599w" sizes="(max-width: 900px) 100vw, 800px"><img class="case-study__image" src="../../images/4_student_dashboard.png" alt="ESSU DocuFlow student portal dashboard with the next request step and recent notifications" width="1599" height="768" loading="lazy"></picture>
+              </button>
+              <button class="cs-pin" type="button" style="--x:40.6%;--y:45.6%" aria-label="Note 1" aria-expanded="false" aria-describedby="pin-s1">1</button>
+              <span class="cs-pin__note" id="pin-s1" role="tooltip" style="--x:40.6%;--y:45.6%"><mark class="cs-ph">[PLACEHOLDER: note about the “Your next step” card]</mark></span>
+            </div>
+            <figcaption class="final-ui__caption">Student dashboard</figcaption>
+          </figure>
+          <figure class="final-ui__figure cs-screen">
+            <div class="cs-shot">
+              <button class="cs-shot__open" type="button" data-lightbox data-lightbox-mode="overview" data-src="../../images/5_student_request_document.png" data-alt="Student request document screen with a step indicator and selectable document types" aria-label="Enlarge: Request document (select documents)">
+                <picture><source type="image/webp" srcset="../../images/5_student_request_document-800.webp 800w, ../../images/5_student_request_document.webp 1599w" sizes="(max-width: 900px) 100vw, 800px"><img class="case-study__image" src="../../images/5_student_request_document.png" alt="Student request document screen with a step indicator and selectable document types" width="1599" height="768" loading="lazy"></picture>
+              </button>
+              <button class="cs-pin" type="button" style="--x:36.3%;--y:32.8%" aria-label="Note 1" aria-expanded="false" aria-describedby="pin-s2">1</button>
+              <span class="cs-pin__note" id="pin-s2" role="tooltip" style="--x:36.3%;--y:32.8%">Step indicator: a visible step indicator clarifies progress.</span>
+            </div>
+            <figcaption class="final-ui__caption">Request document (select documents)</figcaption>
+          </figure>
+          <figure class="final-ui__figure cs-screen">
+            <div class="cs-shot">
+              <button class="cs-shot__open" type="button" data-lightbox data-lightbox-mode="overview" data-src="../../images/6_student_my_documents.png" data-alt="Student My Documents screen showing request status and document tracking details" aria-label="Enlarge: My documents (request tracking)">
+                <picture><source type="image/webp" srcset="../../images/6_student_my_documents-800.webp 800w, ../../images/6_student_my_documents.webp 1599w" sizes="(max-width: 900px) 100vw, 800px"><img class="case-study__image" src="../../images/6_student_my_documents.png" alt="Student My Documents screen showing request status and document tracking details" width="1599" height="768" loading="lazy"></picture>
+              </button>
+              <button class="cs-pin" type="button" style="--x:83.2%;--y:35.8%" aria-label="Note 1" aria-expanded="false" aria-describedby="pin-s3">1</button>
+              <span class="cs-pin__note" id="pin-s3" role="tooltip" style="--x:83.2%;--y:35.8%">Tracking with details: status sits with the request details, so students see status and context together.</span>
+            </div>
+            <figcaption class="final-ui__caption">My documents (request tracking)</figcaption>
+          </figure>
+        </div>
+        <div class="cs-carousel__bar">
+          <button class="cs-arrow cs-arrow--prev" type="button" aria-label="Previous screen">←</button>
+          <span class="cs-count" aria-live="polite">1 / 3</span>
+          <button class="cs-arrow cs-arrow--next" type="button" aria-label="Next screen">→</button>
+        </div>
+        <div class="cs-thumbs" role="group" aria-label="Student Portal screens">
+          <button class="cs-thumb" type="button" aria-label="Show Student dashboard"><img src="../../images/4_student_dashboard-800.webp" alt="" width="800" height="384" loading="lazy"></button>
+          <button class="cs-thumb" type="button" aria-label="Show Request document (select documents)"><img src="../../images/5_student_request_document-800.webp" alt="" width="800" height="384" loading="lazy"></button>
+          <button class="cs-thumb" type="button" aria-label="Show My documents (request tracking)"><img src="../../images/6_student_my_documents-800.webp" alt="" width="800" height="384" loading="lazy"></button>
+        </div>
+      </div>
+
+      <div class="cs-panel" role="tabpanel" id="panel-admin" aria-labelledby="tab-admin" hidden>
+        <h3 class="final-ui__group">Admin Portal</h3>
+        <div class="cs-device">
+          <figure class="final-ui__figure cs-screen">
+            <div class="cs-shot">
+              <button class="cs-shot__open" type="button" data-lightbox data-lightbox-mode="overview" data-src="../../images/1_admin_dashboard.png" data-alt="ESSU DocuFlow admin dashboard with request totals, pending work, and recent activity" aria-label="Enlarge: Admin dashboard">
+                <picture><source type="image/webp" srcset="../../images/1_admin_dashboard-800.webp 800w, ../../images/1_admin_dashboard.webp 1599w" sizes="(max-width: 900px) 100vw, 800px"><img class="case-study__image" src="../../images/1_admin_dashboard.png" alt="ESSU DocuFlow admin dashboard with request totals, pending work, and recent activity" width="1599" height="768" loading="lazy"></picture>
+              </button>
+            </div>
+            <figcaption class="final-ui__caption">Admin dashboard</figcaption>
+          </figure>
+          <figure class="final-ui__figure cs-screen">
+            <div class="cs-shot">
+              <button class="cs-shot__open" type="button" data-lightbox data-lightbox-mode="overview" data-src="../../images/2_admin_all_requests.png" data-alt="Admin All Requests work queue with request status filters and a requests table" aria-label="Enlarge: All requests (work queue)">
+                <picture><source type="image/webp" srcset="../../images/2_admin_all_requests-800.webp 800w, ../../images/2_admin_all_requests.webp 1599w" sizes="(max-width: 900px) 100vw, 800px"><img class="case-study__image" src="../../images/2_admin_all_requests.png" alt="Admin All Requests work queue with request status filters and a requests table" width="1599" height="768" loading="lazy"></picture>
+              </button>
+              <button class="cs-pin" type="button" style="--x:57.4%;--y:55.3%" aria-label="Note 1" aria-expanded="false" aria-describedby="pin-a1">1</button>
+              <span class="cs-pin__note" id="pin-a1" role="tooltip" style="--x:57.4%;--y:55.3%"><mark class="cs-ph">[PLACEHOLDER: note about the status filters]</mark></span>
+            </div>
+            <figcaption class="final-ui__caption">All requests (work queue)</figcaption>
+          </figure>
+          <figure class="final-ui__figure cs-screen">
+            <div class="cs-shot">
+              <button class="cs-shot__open" type="button" data-lightbox data-lightbox-mode="overview" data-src="../../images/3_admin_reports.png?v=2" data-alt="Admin reports page with request totals, a monthly request volume chart, a status distribution donut and a recent requests table" aria-label="Enlarge: Reports and analytics">
+                <picture><source type="image/webp" srcset="../../images/3_admin_reports-800.webp 800w, ../../images/3_admin_reports.webp 1599w" sizes="(max-width: 900px) 100vw, 800px"><img class="case-study__image" src="../../images/3_admin_reports.png?v=2" alt="Admin reports page with request totals, a monthly request volume chart, a status distribution donut and a recent requests table" width="1599" height="768" loading="lazy"></picture>
+              </button>
+            </div>
+            <figcaption class="final-ui__caption">Reports &amp; analytics: request totals, monthly volume, status breakdown and recent requests.</figcaption>
+          </figure>
+        </div>
+        <div class="cs-carousel__bar">
+          <button class="cs-arrow cs-arrow--prev" type="button" aria-label="Previous screen">←</button>
+          <span class="cs-count" aria-live="polite">1 / 3</span>
+          <button class="cs-arrow cs-arrow--next" type="button" aria-label="Next screen">→</button>
+        </div>
+        <div class="cs-thumbs" role="group" aria-label="Admin Portal screens">
+          <button class="cs-thumb" type="button" aria-label="Show Admin dashboard"><img src="../../images/1_admin_dashboard-800.webp" alt="" width="800" height="384" loading="lazy"></button>
+          <button class="cs-thumb" type="button" aria-label="Show All requests (work queue)"><img src="../../images/2_admin_all_requests-800.webp" alt="" width="800" height="384" loading="lazy"></button>
+          <button class="cs-thumb" type="button" aria-label="Show Reports and analytics"><img src="../../images/3_admin_reports-800.webp" alt="" width="800" height="384" loading="lazy"></button>
+        </div>
+      </div>
+    </div>
     <p class="final-ui__note">Screens shown with sample data.</p>
   </section>
-  <section class="card case-study__section" id="system-design-overview">
-    <h3 class="final-ui__group">System Design Overview</h3>
-    <p>I designed three portals for students, administrators, and staff around a shared system of navigation, cards, and status patterns.</p>
-    <figure class="system-overview__figure">
-      <img src="../../images/full_system_mockup.png" alt="Full Figma mockup of the ESSU DocuFlow system showing the student, admin and staff portal screens" width="1683" height="768" loading="lazy">
+
+  <section class="card case-study__section cs-sec" id="system-design-overview">
+    <div class="cs-sec__head" data-reveal>
+      <h3 class="final-ui__group">System Design Overview</h3>
+    </div>
+    <p data-reveal style="--i:1">I designed three portals for students, administrators, and staff around a shared system of navigation, cards, and status patterns.</p>
+    <figure class="system-overview__figure" data-reveal style="--i:2">
+      <button class="cs-overview-open" type="button" data-lightbox data-lightbox-mode="overview" data-src="../../images/full_system_mockup.png" data-alt="Full Figma mockup of the ESSU DocuFlow system showing the student, admin and staff portal screens" aria-label="Enlarge: full system mockup">
+        <picture><source type="image/webp" srcset="../../images/full_system_mockup-800.webp 800w, ../../images/full_system_mockup.webp 1683w" sizes="(max-width: 900px) 100vw, 830px"><img src="../../images/full_system_mockup.png" alt="Full Figma mockup of the ESSU DocuFlow system showing the student, admin and staff portal screens" width="1683" height="768" loading="lazy"></picture>
+      </button>
       <figcaption>
         <p class="system-overview__legend">Student Portal · Admin Portal · Staff Portal</p>
         <p class="system-overview__note">I used this Figma overview to bring the portal screens together.</p>
       </figcaption>
     </figure>
   </section>
-  <section class="card case-study__section" id="frontend-implementation">
-    <h2>Tech Stack &amp; Deployment</h2>
-    <p><strong>Frontend:</strong> SvelteKit, Svelte, HTML, CSS, JavaScript<br>
-      <strong>Backend:</strong> Node.js<br>
-      <strong>Database:</strong> MySQL<br>
-      <strong>Hosting:</strong> Vercel</p>
-    <p>View the <a class="project__link nav-link" href="https://essu-docuflow-five.vercel.app/login" target="_blank" rel="noopener noreferrer">ESSU DocuFlow live site <span aria-hidden="true">↗</span></a>.</p>
+
+  <section class="card case-study__section cs-sec" id="frontend-implementation">
+    <div class="cs-sec__head" data-reveal>
+      <h2>Tech Stack &amp; Deployment</h2>
+      <svg class="cs-accent cs-deco sp-sampaguita" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-sampaguita"/></svg>
+    </div>
+    <div class="cs-stack">
+      <div class="cs-stack__group" data-reveal style="--i:1"><h3 class="cs-stack__label">Frontend</h3><ul class="cs-chips">
+        <li class="cs-chip">SvelteKit<svg class="cs-chip__pop cs-deco sp-cosmos" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cosmos"/></svg></li>
+        <li class="cs-chip">Svelte<svg class="cs-chip__pop cs-deco sp-cosmos" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cosmos"/></svg></li>
+        <li class="cs-chip">HTML<svg class="cs-chip__pop cs-deco sp-cosmos" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cosmos"/></svg></li>
+        <li class="cs-chip">CSS<svg class="cs-chip__pop cs-deco sp-cosmos" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cosmos"/></svg></li>
+        <li class="cs-chip">JavaScript<svg class="cs-chip__pop cs-deco sp-cosmos" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cosmos"/></svg></li>
+      </ul></div>
+      <div class="cs-stack__group" data-reveal style="--i:2"><h3 class="cs-stack__label">Backend</h3><ul class="cs-chips">
+        <li class="cs-chip">Node.js<svg class="cs-chip__pop cs-deco sp-cosmos" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cosmos"/></svg></li>
+      </ul></div>
+      <div class="cs-stack__group" data-reveal style="--i:3"><h3 class="cs-stack__label">Database</h3><ul class="cs-chips">
+        <li class="cs-chip">MySQL<svg class="cs-chip__pop cs-deco sp-cosmos" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cosmos"/></svg></li>
+      </ul></div>
+      <div class="cs-stack__group" data-reveal style="--i:4"><h3 class="cs-stack__label">Hosting</h3><ul class="cs-chips">
+        <li class="cs-chip">Vercel<svg class="cs-chip__pop cs-deco sp-cosmos" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cosmos"/></svg></li>
+      </ul></div>
+    </div>
+    <p class="cs-live" data-reveal style="--i:5"><a class="project__link project__link--primary" href="https://essu-docuflow-five.vercel.app/login" target="_blank" rel="noopener noreferrer">View the ESSU DocuFlow live site <span aria-hidden="true">↗</span></a></p>
   </section>
-  <nav class="case-study__navigation" aria-label="Case study navigation">
-    <a class="project__link nav-link" href="../../index.html#projects">&larr; Back to Projects</a>
-    <a class="project__link nav-link" href="../e-index-system/index.html">Next: E-Index System &rarr;</a>
+
+  <section class="card case-study__section cs-sec" id="reflection">
+    <div class="cs-sec__head" data-reveal>
+      <h2>Reflection</h2>
+    </div>
+    <div class="cs-reflect">
+      <article class="cs-reflect__card" data-reveal style="--i:1"><h3>What I learned</h3><p><mark class="cs-ph">[PLACEHOLDER: what you learned from this project]</mark></p></article>
+      <article class="cs-reflect__card" data-reveal style="--i:2"><h3>What I’d improve</h3><p><mark class="cs-ph">[PLACEHOLDER: what you would improve next]</mark></p></article>
+      <article class="cs-reflect__card cs-reflect__card--wide" data-reveal style="--i:3"><h3>Challenge and how I solved it</h3><p><mark class="cs-ph">[PLACEHOLDER: the main challenge]</mark></p><p><mark class="cs-ph">[PLACEHOLDER: how you solved it]</mark></p></article>
+    </div>
+  </section>
+
+  <nav class="case-study__navigation cs-next" aria-label="Case study navigation">
+    <a class="cs-navcard" href="../../index.html#projects">
+      <span class="cs-navcard__media"><span class="cs-navcard__garden cs-deco" aria-hidden="true"><svg class="sp-cosmos" viewBox="0 0 100 100"><use href="#fl-cosmos"/></svg></span></span>
+      <span class="cs-navcard__text"><span><span class="cs-navcard__kicker">Previous</span><span class="cs-navcard__title">&larr; Back to Projects</span></span><svg class="cs-navcard__bloom cs-deco sp-cherry" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cherry"/></svg></span>
+    </a>
+    <a class="cs-navcard" href="../e-index-system/index.html">
+      <span class="cs-navcard__media"><picture><source type="image/webp" srcset="../../images/eindex-preview-800.webp"><img src="../../images/eindex-preview.png" alt="" width="1547" height="768" loading="lazy"></picture></span>
+      <span class="cs-navcard__text"><span><span class="cs-navcard__kicker">Next project</span><span class="cs-navcard__title">Next: E-Index System &rarr;</span></span><svg class="cs-navcard__bloom cs-deco sp-cherry" viewBox="0 0 100 100" aria-hidden="true"><use href="#fl-cherry"/></svg></span>
+    </a>
   </nav>
 </main>
+</div>
 <div class="lightbox" id="lightbox" aria-hidden="true">
   <div class="lightbox__backdrop" data-close="true"></div>
   <div class="lightbox__dialog" role="dialog" aria-modal="true" aria-label="Image preview">
@@ -113,5 +436,6 @@
   </div>
 </div>
 <script src="../../script.js"></script>
+<script src="../case-study.js" defer></script>
 </body>
 </html>
