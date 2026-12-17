@@ -1,0 +1,91 @@
+/* Pixel dog perched on the footer "Back to top" button (pixel-dog.js) */
+/* --px is one sprite pixel; the top margin reserves room so the dog never covers footer text */
+.pd-perch { --px: 4px; --dog: calc(16 * var(--px)); position: relative; display: inline-flex; margin-top: calc(var(--dog) + 4px); }
+.site-footer__inner:has(.pd-perch),
+.site-footer__links:has(.pd-perch) { align-items: flex-end; }
+.site-footer__inner:has(.pd-perch) > p:not(.site-footer__sign) { margin-block: 0; padding-bottom: 9px; }
+
+.pd-dog {
+  position: absolute; left: 50%; bottom: 100%; z-index: 2;
+  translate: -50% 0;
+  padding: 4px 4px 0;
+  border: 0; border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+.pd-sprite { display: block; width: calc(18 * var(--px)); height: var(--dog); transform-origin: 50% 100%; }
+.pd-sprite svg { display: block; width: 100%; height: 100%; image-rendering: pixelated; overflow: visible; }
+
+/* Dark mode: a cream sticker halo keeps the wine outline visible on the wine page */
+html[data-theme="dark"] .pd-sprite svg,
+html[data-theme="dark"] .pd-fx svg {
+  filter: drop-shadow(2px 0 0 #FFF0F4) drop-shadow(-2px 0 0 #FFF0F4) drop-shadow(0 2px 0 #FFF0F4) drop-shadow(0 -2px 0 #FFF0F4);
+}
+
+.pd-bob     { animation: pd-bob 1.6s steps(1) infinite; }
+.pd-sleep   { animation: pd-bob 3.2s steps(1) infinite; }
+.pd-hop     { animation: pd-hop 0.9s steps(1) 1; }
+.pd-hop1    { animation: pd-hop 0.45s steps(1) 1; }
+.pd-spin    { animation: pd-spin 0.8s steps(1) 1; }
+.pd-stretch { animation: pd-stretch 2.2s steps(1) 1; }
+.pd-flip    { scale: -1 1; }
+@keyframes pd-bob { 0%, 100% { transform: none; } 50% { transform: translateY(var(--px)) scaleY(0.97); } }
+@keyframes pd-hop {
+  0%, 50%, 100% { transform: none; }
+  12%, 62% { transform: translateY(calc(-3 * var(--px))); }
+  25%, 75% { transform: translateY(calc(-5 * var(--px))); }
+  37%, 87% { transform: translateY(calc(-2 * var(--px))); }
+}
+@keyframes pd-spin {
+  0%, 100% { transform: none; }
+  12% { transform: scaleX(0.5); } 25% { transform: scaleX(-1); } 37% { transform: scaleX(-0.5); }
+  50% { transform: none; } 62% { transform: scaleX(0.5); } 75% { transform: scaleX(-1); } 87% { transform: scaleX(-0.5); }
+}
+@keyframes pd-stretch { 0%, 70%, 100% { transform: none; } 35% { transform: scale(1.12, 0.9); } }
+
+.pd-bubble {
+  --shift: 0px;
+  position: absolute; left: 50%; bottom: calc(100% + var(--dog) + 14px); z-index: 3;
+  translate: calc(-50% + var(--shift)) 0;
+  padding: 4px 10px;
+  background: #FFF0F4; color: #6E0F2C;
+  font: 700 1.15rem/1.1 var(--f-script, cursive);
+  white-space: nowrap;
+  box-shadow: 0 -3px 0 #6E0F2C, 0 3px 0 #6E0F2C, -3px 0 0 #6E0F2C, 3px 0 0 #6E0F2C;
+  pointer-events: none;
+  visibility: hidden;
+}
+.pd-bubble.is-on { visibility: visible; animation: pd-pop 0.2s steps(2) 1; }
+.pd-bubble::after {
+  content: ""; position: absolute; top: 100%; left: calc(50% - var(--shift) - 3px);
+  width: 6px; height: 3px; margin-top: 3px;
+  background: #FFF0F4;
+  box-shadow: -3px 0 #6E0F2C, 3px 0 #6E0F2C, 0 3px #6E0F2C, 0 6px 0 -1.5px #6E0F2C;
+}
+@keyframes pd-pop { from { scale: 0.6; } to { scale: 1; } }
+
+.pd-fx { position: absolute; left: 50%; bottom: 100%; z-index: 3; pointer-events: none; line-height: 0; }
+.pd-woof { translate: calc(-100% - var(--dog) / 2 + 4px) calc(-1 * var(--dog) + 6px); animation: pd-pop 0.2s steps(2) 1; }
+.pd-heart { --hx: 0px; translate: calc(-50% + var(--hx)) calc(-0.6 * var(--dog)); opacity: 0; animation: pd-float 1.2s steps(6) 1 both; }
+@keyframes pd-float {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(-48px); opacity: 0; }
+}
+.pd-zzz { translate: calc(var(--dog) / 2 - 10px) calc(-0.55 * var(--dog)); display: flex; align-items: flex-end; gap: 2px; }
+.pd-zzz span { animation: pd-z 2.4s steps(4) infinite both; }
+.pd-zzz span:nth-child(2) { animation-delay: 0.8s; scale: 0.8; }
+.pd-zzz span:nth-child(3) { animation-delay: 1.6s; scale: 0.6; }
+@keyframes pd-z { 0% { opacity: 0; transform: none; } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -18px); } }
+
+.pd-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 479px) { .pd-perch { --px: 3px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-sprite, .pd-bubble.is-on, .pd-fx, .pd-fx span { animation: none !important; }
+}
