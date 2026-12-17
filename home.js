@@ -178,13 +178,6 @@
   const wide = matchMedia('(min-width: 1100px)'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const isOpen = () => env.getAttribute('aria-expanded') === 'true';
   let hideT;
-  // Reuse the Contact section's Email and WhatsApp links
-  panel.querySelectorAll('.contact__actions > a').forEach((a, i) => {
-    const b = a.cloneNode(true);
-    b.classList.remove('btn--lg', 'btn--cream', 'btn--outline-light');
-    b.classList.add('btn--sm', i ? 'btn--outline' : 'btn--wine');
-    card.querySelector('.letter__actions').append(b);
-  });
   // The parachute lands in the free space below it; the card takes the spot nearest the open envelope
   // that keeps it (tilt included) clear of the copy, buttons, envelope and panel edges
   function place() {
@@ -220,7 +213,7 @@
     card.classList.toggle('is-open', open);
     sky.classList.toggle('is-open', open);
     env.setAttribute('aria-expanded', open);
-    if (open) { env.classList.add('was-opened'); card.querySelector('h3').focus({ preventScroll: true }); dispatchEvent(new Event('pd-letter')); }
+    if (open) { env.classList.add('was-opened'); card.querySelector('.letter__close').focus({ preventScroll: true }); dispatchEvent(new Event('pd-letter')); }
     else if (focus) env.focus({ preventScroll: true });
   }
   env.addEventListener('click', () => toggle(!isOpen()));
