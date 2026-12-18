@@ -247,6 +247,9 @@
 
     const open = () => {
       if (leaving || box.classList.contains('is-open')) return;
+      const pets = box.querySelector('.welcome__pets');
+      // Milky and Orange: sit, tail and blink frames from pixel-dog.js, swapped by CSS
+      pets.innerHTML = (window.petFrames || []).map((f) => `<svg viewBox="0 0 18 16"><g>${f.join('</g><g>')}</g></svg>`).join('');
       box.classList.add('is-open');
       title.focus({ preventScroll: true });
     };
@@ -269,7 +272,7 @@
       if (e.key === 'Escape') { e.preventDefault(); leave(); return; }
       if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === box) { e.preventDefault(); open(); return; }
       if (e.key !== 'Tab') return;
-      // Keep Tab inside: the envelope, or the letter's two buttons once it is open
+      // Keep Tab inside: the envelope, or the letter's button once it is open
       const stops = [...box.querySelectorAll(box.classList.contains('is-open') ? '[data-enter]' : '.welcome__env')];
       const i = stops.indexOf(document.activeElement);
       const next = e.shiftKey ? (i < 1 ? stops.length - 1 : i - 1) : (i + 1) % stops.length;

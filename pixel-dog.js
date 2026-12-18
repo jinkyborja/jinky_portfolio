@@ -136,6 +136,9 @@ const CAT_F = frames({
   stand: walkFrame(C_STAND, [], 'g', 'd', 0), sleep: C_CURL
 }, cTag, { loaf: lTag, loafBlink: lTag, knead1: lTag, knead2: lTag, stand: [3.5, 7, 'O'] });
 
+// The intro letter (home.js) reuses three sitting frames of each pet
+window.petFrames = [[DOG_F.sit, DOG_F.wag, DOG_F.blink], [CAT_F.sit, CAT_F.flick, CAT_F.blink]];
+
 // --- Words
 const MILKY_LINES = ['I’m Milky, professional footer guard', '100% cream, 0% chaos', 'I sit, I wag, I protect the footer',
   'good girl status: confirmed', 'I also accept belly rubs', 'my human Jinky designs the UI', 'she picks every color, even mine',

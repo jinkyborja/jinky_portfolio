@@ -896,7 +896,7 @@ section[id] { scroll-margin-top: 96px; }
   transition: opacity 0.45s ease-out, transform 0.45s ease-out;
 }
 .letter.is-open { opacity: 1; transform: none; }
-:is(.letter, .welcome__letter)::before {
+.letter::before {
   content: ""; position: absolute; left: -2px; right: -2px; top: -8px; height: 8px;
   background: radial-gradient(circle at 50% 100%, var(--cream) 6px, var(--wine-2) 6.5px 8px, #0000 8.5px) 0 0 / 16px 8px round no-repeat;
 }
@@ -1022,24 +1022,31 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
 /* Shown only with html.intro-on (set in <head>), so without JS the page is never covered.
    Always wine + cream, whatever the theme. */
 html:is(.intro-on, .intro-out) { overflow: hidden; scrollbar-gutter: stable; }
-html.intro-on { background: var(--wine); }
+html.intro-on { background: var(--wine-2); }
 .welcome {
-  --texture: var(--pink); --texture-opacity: 0.07;
+  --texture: var(--pink); --texture-opacity: 0.035;
   display: none; position: fixed; inset: 0; z-index: 3000; overflow: hidden;
-  background: var(--wine); color: var(--wine-2); outline: 0;
+  background: radial-gradient(farthest-corner, var(--wine) 30%, var(--wine-2)); color: var(--wine-2); outline: 0;
 }
 .welcome:focus-visible, .welcome h2:focus, .hero__title:focus { outline: 0; box-shadow: none; }
 html:is(.intro-on, .intro-out) .welcome { display: block; }
+/* Envelope: airmail border, stamp, postmark, drifting hearts and sparkles */
 .welcome__env {
-  position: absolute; inset: 0; margin: auto; width: clamp(180px, 46vw, 280px); height: fit-content;
+  position: absolute; inset: 0; margin: auto; width: min(480px, 74vw, 75vh); height: fit-content;
   padding: 0; border: 0; background: none; cursor: pointer;
   transition: opacity 0.2s ease 0.6s, visibility 0s 0.8s;
   animation: welcome-float 4s ease-in-out infinite;
 }
-.welcome__env > svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 16px 18px rgba(46, 4, 19, 0.45)); transition: rotate 0.3s ease; }
-.welcome__env:hover > svg { rotate: -3deg; }
 .welcome__env:focus-visible { outline-offset: 5px; box-shadow: none; border-radius: 8px; }
-.welcome__env path, .welcome__env rect { vector-effect: non-scaling-stroke; }
+.welcome__art { display: block; filter: drop-shadow(0 18px 20px rgba(46, 4, 19, 0.5)); transition: rotate 0.3s ease; }
+.welcome__env:hover .welcome__art { rotate: -2deg; }
+.welcome__body { display: block; width: 100%; overflow: visible; }
+.welcome__body :is(path, rect) { vector-effect: non-scaling-stroke; }
+.welcome__stamp { position: absolute; top: 6.5%; right: 5%; width: 16%; rotate: 4deg; filter: drop-shadow(0 0 1px var(--wine-2)); }
+.welcome__stamp .stamp { --h: clamp(2.5px, 0.8vw, 4px); display: grid; place-items: center; aspect-ratio: 4 / 5; padding: 0; background: var(--pink-2); }
+.welcome__stamp svg { width: 46%; fill: var(--pink); stroke: var(--wine-2); stroke-width: 1.5; }
+.welcome__mark { position: absolute; top: 13%; right: 16%; width: 35%; rotate: -8deg; font: 700 8px var(--f-body); }
+.welcome__bits svg { position: absolute; aspect-ratio: 1; fill: var(--pink); animation: welcome-drift 7s ease-in-out var(--d) infinite; }
 .welcome__hint {
   position: absolute; left: 0; bottom: calc(100% + 18px); display: flex; align-items: flex-end; gap: 6px;
   color: var(--cream); font: 700 clamp(28px, 6vw, 34px)/1 var(--f-script); white-space: nowrap;
@@ -1047,32 +1054,55 @@ html:is(.intro-on, .intro-out) .welcome { display: block; }
 }
 .welcome__hint svg { width: 1.5em; height: 0.9em; margin-bottom: -0.35em; overflow: visible; }
 :is(.welcome__hint, .welcome__chip) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.welcome__scroll { position: absolute; inset: 0; display: grid; overflow: hidden auto; overscroll-behavior: contain; padding: 44px 20px 28px; visibility: hidden; }
+/* Letter: perforated paper (the .stamp style), tape (shared with .letter), pixel pets by the P.S. */
+.welcome__scroll { position: absolute; inset: 0; display: grid; overflow: hidden auto; overscroll-behavior: contain; padding: 36px 16px 24px; visibility: hidden; }
 .welcome__letter {
-  position: relative; box-sizing: border-box; margin: auto; width: min(520px, 100%); padding: 36px clamp(22px, 6vw, 44px) 22px;
-  border: 2px solid var(--wine-2); border-top: 0; border-radius: 0 0 6px 6px;
-  background: var(--cream); box-shadow: 0 30px 60px -18px rgba(46, 4, 19, 0.7); rotate: -1.5deg;
+  position: relative; box-sizing: border-box; margin: auto; width: min(640px, 100%); padding: clamp(32px, 7vw, 48px) clamp(28px, 7.5vw, 48px);
+  box-shadow: 0 30px 60px -18px rgba(46, 4, 19, 0.7); rotate: -1.5deg; font-size: clamp(1rem, 2.4vw, 1.1rem); line-height: 1.7;
 }
-.welcome h2 { margin: 0 0 12px; font: 400 clamp(1.8rem, 7vw, 2.4rem)/1.1 var(--f-serif); }
+.welcome__paper { position: absolute; inset: 0; z-index: -1; }
+.welcome__letter::after { top: -14px; }
+.welcome h2 { margin: 0 0 14px; font: 400 clamp(2.2rem, 8vw, 3.2rem)/1.1 var(--f-serif); }
+.welcome h2 span { position: relative; isolation: isolate; }
+.welcome h2 span::before {
+  content: ""; position: absolute; z-index: -1; inset: 48% -0.14em 2%; background: var(--pink); rotate: -1.5deg;
+  clip-path: polygon(1% 22%, 30% 8%, 62% 14%, 99% 0, 97% 38%, 100% 80%, 70% 90%, 38% 86%, 2% 100%, 3% 62%, 0 48%);
+}
 .welcome__letter p { margin: 0 0 12px; }
-.welcome__letter .welcome__sign { margin-bottom: 8px; font: 700 2rem/1 var(--f-script); }
-.welcome__letter .welcome__ps { font: 700 1.35rem/1.15 var(--f-script); }
-.welcome__letter .welcome__chip { display: flex; align-items: center; gap: 8px; width: fit-content; margin: 0 auto 14px; padding: 5px 14px; border-radius: 999px; background: var(--pink); font-size: 0.9rem; font-weight: 500; }
+.welcome__letter .welcome__sign { margin-bottom: 4px; font: 700 2rem/1 var(--f-script); }
+.welcome__ps { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.welcome__letter .welcome__ps p { margin: 0; font: 700 1.4rem/1.15 var(--f-script); }
+.welcome__pets { display: flex; flex: none; gap: 4px; margin-top: -20px; }
+.welcome__pets svg { width: 54px; height: 48px; shape-rendering: crispEdges; }
+.welcome__pets svg:first-child { scale: -1 1; }
+.welcome__pets g { animation: pet-sit 4s step-end infinite; }
+.welcome__pets g + g { opacity: 0; animation-name: pet-tail; }
+.welcome__pets g + g + g { animation-name: pet-blink; }
+.welcome__pets svg + svg g { animation-delay: -1.7s; }
+.welcome__letter .welcome__chip { display: flex; align-items: center; gap: 8px; width: fit-content; margin: 14px auto 0; padding: 5px 14px; border-radius: 999px; background: var(--pink); font-size: 0.9rem; font-weight: 500; }
 .welcome__chip svg { width: 18px; height: 18px; }
+.welcome__actions { margin-top: 18px; text-align: center; }
+.welcome .btn { min-height: 52px; padding: 0.8em 2.2em; font-size: 1.05rem; }
 @media (min-width: 1024px) { .welcome__letter .welcome__chip { display: none; } }
-.welcome__letter::before { translate: 0 1px; } /* closes the hairline the tilt opens */
-.welcome__actions { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; }
+@media (max-width: 480px) { .welcome__pets { display: none; } }
 .text-btn { min-height: 44px; padding: 0 8px; border: 0; background: none; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* Open: flap, letter, then its lines one by one. Leave: shrink, curtain up. */
 .welcome.is-open .env__flap { transform: scaleY(-1); }
 .welcome.is-open :is(.env__seal, .welcome__hint, .welcome__env) { opacity: 0; }
 .welcome.is-open .welcome__env { visibility: hidden; animation-play-state: paused; }
 .welcome.is-open .welcome__scroll { visibility: visible; }
 .welcome.is-open .welcome__letter { animation: welcome-rise 0.5s ease-out 0.35s backwards; }
+.welcome.is-open .welcome__paper ~ * { animation: welcome-line 0.4s ease-out calc(0.8s + var(--i, 0) * 0.12s) backwards; }
 .welcome.is-leaving { transform: translateY(-100%); transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s; }
 .welcome.is-leaving :is(.welcome__env, .welcome__letter) { animation: welcome-out 0.3s ease-in forwards; }
 @keyframes welcome-float { 50% { transform: translateY(-10px); } }
+@keyframes welcome-drift { 33% { transform: translate(8px, -14px) rotate(14deg); } 66% { transform: translate(-7px, -5px) rotate(-10deg); } }
 @keyframes welcome-rise { 0% { opacity: 0; transform: translateY(20px) scale(0.35); } 40% { opacity: 1; transform: translateY(-90px) scale(0.5); } }
+@keyframes welcome-line { from { opacity: 0; transform: translateY(12px); } }
 @keyframes welcome-out { to { opacity: 0; transform: scale(0.8); } }
+@keyframes pet-sit { 60%, 72% { opacity: 0; } 66%, 78% { opacity: 1; } }
+@keyframes pet-tail { 60%, 72% { opacity: 1; } 66%, 78% { opacity: 0; } }
+@keyframes pet-blink { 20% { opacity: 1; } 24% { opacity: 0; } }
 
 /* ---------- 20. Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
