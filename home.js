@@ -233,12 +233,10 @@
   const original = document.querySelector('.welcome');
   if (!original) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const replay = document.getElementById('replayIntro');
   const parsed = new Promise((r) => { document.addEventListener('DOMContentLoaded', r); }); // pixel-dog.js has run
   const texture = document.querySelector('.script-bg').cloneNode(true);
   texture.firstElementChild.removeAttribute('id');
   original.prepend(texture);
-  const spare = original.cloneNode(true);
 
   const START = 700; // ms before the mailbox pops in
   const at = (o, x = 0, y = 0, s = 1, r = 0) => ({ opacity: o, transform: `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s})` });
@@ -416,12 +414,4 @@
 
   if (root.classList.contains('intro-on')) start(original);
   else original.remove();
-
-  replay.hidden = false;
-  replay.addEventListener('click', () => {
-    try { sessionStorage.removeItem('introSeen'); } catch (e) { /* nothing stored */ }
-    const box = spare.cloneNode(true);
-    document.body.prepend(box);
-    start(box);
-  });
 })();
