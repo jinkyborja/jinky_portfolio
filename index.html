@@ -30,42 +30,53 @@
   <link rel="stylesheet" href="pixel-dog.css">
 </head>
 <body>
-  <!-- Intro letter: display:none unless the head script adds html.intro-on (home.js runs it) -->
-  <div class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" tabindex="-1">
-    <button type="button" class="welcome__env" aria-label="Open the letter">
-      <span class="welcome__hint" aria-hidden="true">open me <svg viewBox="0 0 40 24"><path d="M3 6c11-3 22 0 29 12"/><path d="m25.5 15.6 6.9 3.2 1.4-7.4"/></svg></span>
-      <span class="welcome__art" aria-hidden="true">
-        <svg class="welcome__body" viewBox="91 241 58 40" fill="#FFF0F4" stroke="#6E0F2C" stroke-width="2" stroke-linejoin="round">
-          <pattern id="airmail" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)" stroke="none"><path d="M0 0h3v3H0z"/><path fill="#F7B9CB" d="M0 0h1.5v3H0z"/></pattern>
-          <rect x="92" y="242" width="56" height="38" rx="1.5" fill="url(#airmail)"/><rect x="93.2" y="243.2" width="53.6" height="35.6" rx=".6" stroke="none"/>
-          <path d="m93.4 278.6 19.6-17M146.6 278.6l-19.6-17"/>
-          <path class="env__flap" d="M93.2 243.2h53.6L120 264z"/>
-          <path class="env__seal" fill="#F7B9CB" transform="translate(36 79)scale(.7)" d="M120 271c-6-4-9-7-9-10a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c0 3-3 6-9 10z"/>
+  <!-- Intro: a mailbox drops a letter that writes itself (home.js). Shown only with html.intro-on -->
+  <div class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeText" tabindex="-1">
+    <div class="welcome__scene" aria-hidden="true">
+      <svg class="mb" viewBox="0 0 260 320" fill="none" stroke="#6E0F2C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="116" cy="300" rx="92" ry="11" fill="#6E0F2C" stroke="none"/>
+        <path fill="#FBD5E0" d="M98 158h34v141H98z"/><path stroke="#F7B9CB" stroke-width="8" d="m103 194 24-18M103 224l24-18M103 254l24-18M103 284l24-18"/>
+        <path stroke="#F7B9CB" d="M48 301q-1-13-8-18M49 301q0-14 3-22M50 301q3-11 10-14M178 303q-1-11-7-15M179 303q0-13 3-19M180 303q3-9 9-12"/>
+        <g class="mb-flag"><path fill="#FBD5E0" d="M58 62V6h6v56z"/><path fill="#F7B9CB" d="M64 8h44l-9 14 9 14H64z"/><path fill="#FFF0F4" stroke-width="2" d="M80 31c-5-3-8-6-8-9a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 3-3 6-8 9z"/></g>
+        <path fill="#F7B9CB" stroke="none" d="M26 160V96q0-50 50-50h126v114z"/>
+        <path stroke="#8B1538" stroke-opacity=".22" stroke-width="11" d="M48 158V96q0-28 18-44M174 158V48"/>
+        <path d="M202 46H76q-50 0-50 50v64h176"/>
+        <path fill="#6E0F2C" d="M178 160V96q0-50 24-50t24 50v64z"/>
+        <g class="mb-door"><path fill="#FBD5E0" d="M178 160V96q0-50 24-50t24 50v64z"/><circle cx="202" cy="76" r="4" fill="#8B1538"/></g>
+        <g class="mb-face"><g class="mb-cheeks" fill="#8B1538" fill-opacity=".32" stroke="none"><ellipse cx="78" cy="118" rx="10" ry="6"/><ellipse cx="148" cy="118" rx="10" ry="6"/></g>
+          <path class="mb-eyes" stroke-width="4" d="M82 104q8-10 16 0M128 104q8-10 16 0"/><path class="mb-mouth" stroke-width="4" d="M105 114q8 9 16 0"/></g>
+      </svg>
+      <div class="env">
+        <svg viewBox="0 0 120 82" stroke="#6E0F2C" stroke-width="2" stroke-linejoin="round">
+          <rect x="2" y="3" width="116" height="77" rx="5" fill="#FBD5E0"/>
+          <path class="env-open" fill="#FBD5E0" d="M4 4 54-45q6-5 12 0l50 49z"/>
+          <rect class="env-paper" x="12" y="8" width="96" height="66" rx="2" fill="#FFF0F4"/>
+          <path fill="#F7B9CB" d="M2 6 55 49q5 4 10 0l53-43v69q0 5-5 5H7q-5 0-5-5z"/><path fill="none" d="m4 78 42-34M116 78 74 44"/>
+          <path class="env-shut" fill="#F7B9CB" d="M2 6 53 52q7 6 14 0l51-46q-1-3-5-3H7Q3 3 2 6z"/>
+          <g class="env-cream" fill="#FFF0F4"><rect x="2" y="3" width="116" height="77" rx="5"/><path d="m4 78 42-34M116 78 74 44M2 6l51 46q7 6 14 0l51-46"/></g>
+          <path class="env-shut" fill="#F7B9CB" d="M60 66C49 59 43 54 43 47a8.5 8.5 0 0 1 17-4 8.5 8.5 0 0 1 17 4c0 7-6 12-17 19z"/>
         </svg>
-        <span class="welcome__stamp"><span class="stamp"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span></span>
-        <svg class="welcome__mark" viewBox="0 0 120 56" fill="none" stroke="#6E0F2C" stroke-width="1.5">
-          <path d="M2 16q7-6 14 0t14 0 14 0 14 0M2 24q7-6 14 0t14 0 14 0 14 0M2 32q7-6 14 0t14 0 14 0 14 0M2 40q7-6 14 0t14 0 14 0 14 0"/>
-          <circle cx="90" cy="28" r="26"/><circle cx="90" cy="28" r="14"/>
-          <path id="postmark" stroke="none" d="M73 28a17 17 0 0 1 34 0 17 17 0 0 1-34 0"/>
-          <text fill="#6E0F2C" stroke="none"><textPath href="#postmark" textLength="103">PORTFOLIO · 2026 ·</textPath></text>
-        </svg>
-      </span>
-      <span class="welcome__bits" aria-hidden="true"><svg style="left:-13%;top:18%;width:22px;--d:0s"><use href="#i-heart"/></svg><svg style="left:-10%;top:80%;width:18px;--d:-1.3s"><use href="#i-sparkle"/></svg><svg style="left:107%;top:8%;width:20px;--d:-2.6s"><use href="#i-sparkle"/></svg><svg style="left:106%;top:64%;width:18px;--d:-3.9000000000000004s"><use href="#i-heart"/></svg><svg style="left:20%;top:112%;width:16px;--d:-5.2s"><use href="#i-heart"/></svg><svg style="left:80%;top:113%;width:16px;--d:-6.5s"><use href="#i-sparkle"/></svg><svg style="left:90%;top:-24%;width:16px;--d:-7.800000000000001s"><use href="#i-heart"/></svg><svg style="left:66%;top:-17%;width:13px;--d:-9.1s"><use href="#i-sparkle"/></svg></span>
-    </button>
+      </div>
+      <svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg>
+    </div>
     <div class="welcome__scroll">
       <div class="welcome__letter">
         <span class="stamp welcome__paper" aria-hidden="true"></span>
-        <h2 id="welcomeTitle" tabindex="-1">Dear <span>visitor</span>,</h2>
-        <p style="--i:1">Welcome to my portfolio! I'm Jinky, a beginner UI/UX designer and frontend developer who is still learning and growing with every project. Thank you for taking the time to look at my work.</p>
-        <p style="--i:2">For the best view, please open this on a desktop or laptop. It works on phones and tablets too, but this portfolio was designed for a bigger screen.</p>
-        <p style="--i:3" class="welcome__sign">— Jinky ♡</p>
-        <div style="--i:4" class="welcome__ps"><p>P.S. Milky and Orange live in the footer. Say hi!</p><span class="welcome__pets" aria-hidden="true"></span></div>
-        <p style="--i:5" class="welcome__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>Best viewed on a desktop</p>
-        <div style="--i:5" class="welcome__actions">
+        <h2 id="welcomeTitle" data-write>Dear <span>visitor</span>,</h2>
+        <div id="welcomeText">
+          <p data-write>Welcome to my portfolio! I'm Jinky, a beginner UI/UX designer and frontend developer who is still learning and growing with every project. Thank you for taking the time to look at my work.</p>
+          <p data-write>For the best view, please open this on a desktop or laptop. It works on phones and tablets too, but this portfolio was designed for a bigger screen.</p>
+          <p class="welcome__sign" data-write>— Jinky ♡</p>
+          <div class="welcome__ps"><p data-write>P.S. Milky and Orange live in the footer. Say hi!</p><span class="welcome__pets" aria-hidden="true"></span></div>
+        </div>
+        <div class="welcome__end">
+          <p class="welcome__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>Best viewed on a desktop</p>
           <button type="button" class="btn btn--wine" data-enter>Okay, let's go <span aria-hidden="true">→</span></button>
         </div>
+        <div class="pen" aria-hidden="true"><svg viewBox="0 -12 160 24" stroke="#FFF0F4" stroke-linejoin="round"><path fill="#6E0F2C" d="M0 0 24-7v14zM52-9h96q10 0 10 9t-10 9H52z"/><path fill="#F7B9CB" d="m24-7 30-2V9L24 7z"/><path fill="none" stroke-width="2" d="m7 0 12-2M66-4h66"/></svg></div>
       </div>
     </div>
+    <p class="welcome__skip" aria-hidden="true">click to skip the animation</p>
   </div>
 
   <a class="skip-link" href="#main-content">Skip to content</a>
