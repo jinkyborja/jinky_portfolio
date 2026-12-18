@@ -896,11 +896,11 @@ section[id] { scroll-margin-top: 96px; }
   transition: opacity 0.45s ease-out, transform 0.45s ease-out;
 }
 .letter.is-open { opacity: 1; transform: none; }
-.letter::before {
+:is(.letter, .welcome__letter)::before {
   content: ""; position: absolute; left: -2px; right: -2px; top: -8px; height: 8px;
   background: radial-gradient(circle at 50% 100%, var(--cream) 6px, var(--wine-2) 6.5px 8px, #0000 8.5px) 0 0 / 16px 8px round no-repeat;
 }
-.letter::after {
+:is(.letter, .welcome__letter)::after {
   content: ""; position: absolute; top: -20px; left: 50%; width: 110px; height: 26px; translate: -50% 0; rotate: 3deg;
   background: repeating-linear-gradient(45deg, rgba(255, 240, 244, 0.45) 0 6px, transparent 6px 12px), rgba(247, 185, 203, 0.85);
 }
@@ -1018,6 +1018,62 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
 /* Theme toggle: 44px tap area on mobile and tablet (the circle stays 40px) */
 @media (max-width: 1024px) { .theme-toggle { width: 44px; height: 44px; } }
 
+/* ---------- Intro letter (homepage, once per session) ---------- */
+/* Shown only with html.intro-on (set in <head>), so without JS the page is never covered.
+   Always wine + cream, whatever the theme. */
+html:is(.intro-on, .intro-out) { overflow: hidden; scrollbar-gutter: stable; }
+html.intro-on { background: var(--wine); }
+.welcome {
+  --texture: var(--pink); --texture-opacity: 0.07;
+  display: none; position: fixed; inset: 0; z-index: 3000; overflow: hidden;
+  background: var(--wine); color: var(--wine-2); outline: 0;
+}
+.welcome:focus-visible, .welcome h2:focus, .hero__title:focus { outline: 0; box-shadow: none; }
+html:is(.intro-on, .intro-out) .welcome { display: block; }
+.welcome__env {
+  position: absolute; inset: 0; margin: auto; width: clamp(180px, 46vw, 280px); height: fit-content;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  transition: opacity 0.2s ease 0.6s, visibility 0s 0.8s;
+  animation: welcome-float 4s ease-in-out infinite;
+}
+.welcome__env > svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 16px 18px rgba(46, 4, 19, 0.45)); transition: rotate 0.3s ease; }
+.welcome__env:hover > svg { rotate: -3deg; }
+.welcome__env:focus-visible { outline-offset: 5px; box-shadow: none; border-radius: 8px; }
+.welcome__env path, .welcome__env rect { vector-effect: non-scaling-stroke; }
+.welcome__hint {
+  position: absolute; left: 0; bottom: calc(100% + 18px); display: flex; align-items: flex-end; gap: 6px;
+  color: var(--cream); font: 700 clamp(28px, 6vw, 34px)/1 var(--f-script); white-space: nowrap;
+  rotate: -5deg; transition: opacity 0.2s ease;
+}
+.welcome__hint svg { width: 1.5em; height: 0.9em; margin-bottom: -0.35em; overflow: visible; }
+:is(.welcome__hint, .welcome__chip) svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.welcome__scroll { position: absolute; inset: 0; display: grid; overflow: hidden auto; overscroll-behavior: contain; padding: 44px 20px 28px; visibility: hidden; }
+.welcome__letter {
+  position: relative; box-sizing: border-box; margin: auto; width: min(520px, 100%); padding: 36px clamp(22px, 6vw, 44px) 22px;
+  border: 2px solid var(--wine-2); border-top: 0; border-radius: 0 0 6px 6px;
+  background: var(--cream); box-shadow: 0 30px 60px -18px rgba(46, 4, 19, 0.7); rotate: -1.5deg;
+}
+.welcome h2 { margin: 0 0 12px; font: 400 clamp(1.8rem, 7vw, 2.4rem)/1.1 var(--f-serif); }
+.welcome__letter p { margin: 0 0 12px; }
+.welcome__letter .welcome__sign { margin-bottom: 8px; font: 700 2rem/1 var(--f-script); }
+.welcome__letter .welcome__ps { font: 700 1.35rem/1.15 var(--f-script); }
+.welcome__letter .welcome__chip { display: flex; align-items: center; gap: 8px; width: fit-content; margin: 0 auto 14px; padding: 5px 14px; border-radius: 999px; background: var(--pink); font-size: 0.9rem; font-weight: 500; }
+.welcome__chip svg { width: 18px; height: 18px; }
+@media (min-width: 1024px) { .welcome__letter .welcome__chip { display: none; } }
+.welcome__letter::before { translate: 0 1px; } /* closes the hairline the tilt opens */
+.welcome__actions { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; }
+.text-btn { min-height: 44px; padding: 0 8px; border: 0; background: none; font-size: 0.875rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.welcome.is-open .env__flap { transform: scaleY(-1); }
+.welcome.is-open :is(.env__seal, .welcome__hint, .welcome__env) { opacity: 0; }
+.welcome.is-open .welcome__env { visibility: hidden; animation-play-state: paused; }
+.welcome.is-open .welcome__scroll { visibility: visible; }
+.welcome.is-open .welcome__letter { animation: welcome-rise 0.5s ease-out 0.35s backwards; }
+.welcome.is-leaving { transform: translateY(-100%); transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s; }
+.welcome.is-leaving :is(.welcome__env, .welcome__letter) { animation: welcome-out 0.3s ease-in forwards; }
+@keyframes welcome-float { 50% { transform: translateY(-10px); } }
+@keyframes welcome-rise { 0% { opacity: 0; transform: translateY(20px) scale(0.35); } 40% { opacity: 1; transform: translateY(-90px) scale(0.5); } }
+@keyframes welcome-out { to { opacity: 0; transform: scale(0.8); } }
+
 /* ---------- 20. Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1031,5 +1087,7 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
   .resume-dd__panel { animation: none; }
   .chute * { animation: none !important; }
   .letter__line { transition-delay: 0s !important; }
+  .welcome, .welcome * { animation: none !important; transition-delay: 0s !important; }
+  .welcome.is-leaving { transform: none; opacity: 0; transition: opacity 0.2s !important; }
   .theme-toggle, .theme-toggle__swirl, .theme-toggle__c, .theme-toggle__rest, .theme-toggle__ring { transition: none !important; }
 }

@@ -225,3 +225,70 @@
   addEventListener('resize', () => { if (isOpen()) place(); }, { passive: true });
   wide.addEventListener?.('change', () => { if (!wide.matches) toggle(false, false); });
 })();
+
+/* ---- Intro letter: envelope → letter → page. The <head> script decides if it shows (html.intro-on). ---- */
+(() => {
+  const root = document.documentElement;
+  const original = document.querySelector('.welcome');
+  if (!original) return;
+  const replay = document.getElementById('replayIntro');
+  const texture = document.querySelector('.script-bg').cloneNode(true);
+  texture.firstElementChild.removeAttribute('id');
+  original.prepend(texture);
+  const spare = original.cloneNode(true);
+
+  function start(box) {
+    const title = box.querySelector('h2');
+    const inerted = [...document.body.children].filter((el) => el !== box && !el.inert);
+    let leaving = false;
+    inerted.forEach((el) => { el.inert = true; });
+    root.classList.add('intro-on');
+    box.focus({ preventScroll: true });
+
+    const open = () => {
+      if (leaving || box.classList.contains('is-open')) return;
+      box.classList.add('is-open');
+      title.focus({ preventScroll: true });
+    };
+    const leave = () => {
+      if (leaving) return;
+      leaving = true;
+      try { sessionStorage.setItem('introSeen', '1'); } catch (e) { /* storage blocked: shows again next load */ }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      root.classList.replace('intro-on', 'intro-out');
+      box.classList.add('is-leaving');
+      setTimeout(() => {
+        box.remove();
+        root.classList.remove('intro-out');
+        inerted.forEach((el) => { el.inert = false; });
+        document.removeEventListener('keydown', onKey);
+        document.getElementById('heroTitle').focus({ preventScroll: true });
+      }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 720);
+    };
+    function onKey(e) {
+      if (e.key === 'Escape') { e.preventDefault(); leave(); return; }
+      if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === box) { e.preventDefault(); open(); return; }
+      if (e.key !== 'Tab') return;
+      // Keep Tab inside: the envelope, or the letter's two buttons once it is open
+      const stops = [...box.querySelectorAll(box.classList.contains('is-open') ? '[data-enter]' : '.welcome__env')];
+      const i = stops.indexOf(document.activeElement);
+      const next = e.shiftKey ? (i < 1 ? stops.length - 1 : i - 1) : (i + 1) % stops.length;
+      e.preventDefault();
+      stops[next].focus();
+    }
+    document.addEventListener('keydown', onKey);
+    box.querySelector('.welcome__env').addEventListener('click', open);
+    box.querySelectorAll('[data-enter]').forEach((b) => b.addEventListener('click', leave));
+  }
+
+  if (root.classList.contains('intro-on')) start(original);
+  else original.remove();
+
+  replay.hidden = false;
+  replay.addEventListener('click', () => {
+    try { sessionStorage.removeItem('introSeen'); } catch (e) { /* nothing stored */ }
+    const box = spare.cloneNode(true);
+    document.body.prepend(box);
+    start(box);
+  });
+})();

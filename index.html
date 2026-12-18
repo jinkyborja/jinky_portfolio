@@ -15,6 +15,11 @@
       try { t = localStorage.getItem('portfolio-theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       d.setAttribute('data-theme', t);
+      /* Intro letter: once per session; never on #links or when coming back from a case study */
+      try {
+        if (!location.hash && !sessionStorage.getItem('introSeen') &&
+          document.referrer.indexOf(location.origin + '/case-study/') !== 0) d.classList.add('intro-on');
+      } catch (e) {}
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +30,32 @@
   <link rel="stylesheet" href="pixel-dog.css">
 </head>
 <body>
+  <!-- Intro letter: display:none unless the head script adds html.intro-on (home.js runs it) -->
+  <div class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" tabindex="-1">
+    <button type="button" class="welcome__env" aria-label="Open the letter">
+      <span class="welcome__hint" aria-hidden="true">open me <svg viewBox="0 0 40 24"><path d="M3 6c11-3 22 0 29 12"/><path d="m25.5 15.6 6.9 3.2 1.4-7.4"/></svg></span>
+      <svg viewBox="91 241 58 40" aria-hidden="true" fill="#FFF0F4" stroke="#6E0F2C" stroke-width="2" stroke-linejoin="round">
+        <rect x="92" y="242" width="56" height="38" rx="3"/><path d="m93 279 20-18M147 279l-20-18"/>
+        <path class="env__flap" d="M95 242h50q2 0 2 1.5L120 264 93 243.5q0-1.5 2-1.5z"/>
+        <path class="env__seal" fill="#F7B9CB" d="M120 271c-6-4-9-7-9-10a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c0 3-3 6-9 10z"/>
+      </svg>
+    </button>
+    <div class="welcome__scroll">
+      <div class="welcome__letter">
+        <h2 id="welcomeTitle" tabindex="-1">Dear visitor,</h2>
+        <p>Welcome to my portfolio! I'm Jinky, a beginner UI/UX designer and frontend developer who is still learning and growing with every project. Thank you for taking the time to look at my work.</p>
+        <p>For the best view, please open this on a desktop or laptop. It works on phones and tablets too, but this portfolio was designed for a bigger screen.</p>
+        <p class="welcome__sign">— Jinky ♡</p>
+        <p class="welcome__ps">P.S. Milky and Orange live in the footer. Say hi!</p>
+        <p class="welcome__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>Best viewed on a desktop</p>
+        <div class="welcome__actions">
+          <button type="button" class="btn btn--wine" data-enter>Enter portfolio <span aria-hidden="true">→</span></button>
+          <button type="button" class="text-btn" data-enter>Skip intro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- Reusable decorative icons -->
@@ -89,7 +120,7 @@
     <section class="slide slide--pink hero edge-wave-bottom" id="intro" aria-labelledby="heroTitle">
       <div class="hero__copy">
         <p class="tiny-label" data-reveal>UI/UX Design &amp; Frontend Development<sup aria-hidden="true">™</sup> <span aria-hidden="true">—</span> BSIT, Eastern Samar State University <span aria-hidden="true">/</span> Philippines</p>
-        <h1 class="hero__title display" id="heroTitle" data-reveal>
+        <h1 class="hero__title display" id="heroTitle" tabindex="-1" data-reveal>
           <span class="line">I design the</span>
           <span class="line"><mark class="hl">interface,</mark></span>
           <span class="line">then build</span>
@@ -440,6 +471,7 @@
       <p>© 2026 Jinky Suson</p>
       <div class="site-footer__links">
         <a href="#intro" class="btn btn--sm btn--outline-page">Back to top ↑</a>
+        <button type="button" class="text-btn" id="replayIntro" hidden>Replay intro</button>
       </div>
     </div>
   </footer>
@@ -454,7 +486,7 @@
   </div>
 
   <script src="script.js"></script>
-  <script src="home.js" defer></script>
+  <script src="home.js" defer onerror="document.documentElement.classList.remove('intro-on')"></script>
   <script src="pixel-dog.js" defer></script>
 </body>
 </html>
