@@ -16,6 +16,14 @@
     box.addEventListener('focusout', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) set(false); });
   }
 
+  /* Hero photo: a tall (3/4-body) cut-out needs no fade and no extra laptop */
+  const stage = document.querySelector('.cb-stage'), photo = stage?.querySelector('.cb-photo img');
+  if (photo) {
+    const fit = () => stage.classList.toggle('is-full', photo.naturalHeight > photo.naturalWidth * 1.25);
+    if (photo.complete) fit();
+    photo.addEventListener('load', fit);
+  }
+
   /* Reveals: once, staggered among siblings */
   const items = [...document.querySelectorAll('[data-reveal]')], cases = [...document.querySelectorAll('.cb-case')];
   if (!canWatch) {

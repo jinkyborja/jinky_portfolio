@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Inter+Tight:wght@500..800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" type="image/webp" imagesrcset="images/jinky-cutout-800.webp 800w, images/jinky-cutout.webp 1254w" imagesizes="(max-width: 1000px) min(100vw, 620px), 58vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="images/jinky-cutout-800.webp 800w, images/jinky-cutout.webp 1254w" imagesizes="(max-width: 1000px) min(106vw, 800px), 97vh" fetchpriority="high">
   <link rel="stylesheet" href="pixel-dog.css">
   <link rel="stylesheet" href="cobalt.css">
 </head>
@@ -54,24 +54,24 @@
   <main class="page" id="main-content">
 
     <!-- ═════════ HERO ═════════ -->
-    <section class="cb-screen cb-hero" id="intro" aria-labelledby="heroTitle">
+    <section class="cb-screen cb-hero cb-flow" id="intro" aria-label="Jinky Suson">
       <div class="cb-bg" aria-hidden="true"></div>
       <p class="cb-word">JINKY SUSON</p>
       <p class="cb-script">ui/ux + frontend</p>
-      <!-- New cut-out? Replace images/jinky-cutout.png AND its two .webp copies (jinky-cutout.webp, jinky-cutout-800.webp) -->
-      <div class="cb-photo"><picture>
-        <source type="image/webp" srcset="images/jinky-cutout-800.webp 800w, images/jinky-cutout.webp 1254w" sizes="(max-width: 1000px) min(100vw, 620px), 58vw">
-        <img src="images/jinky-cutout.png" alt="Portrait of Jinky Suson" width="1254" height="1254" fetchpriority="high">
-      </picture></div>
-      <div class="cb-desk"><p>UI/UX Design &amp; Frontend Development<sup aria-hidden="true">™</sup> <span aria-hidden="true">—</span> BSIT, Eastern Samar State University <span aria-hidden="true">/</span> Philippines</p></div>
-      <div class="cb-intro">
-        <h1 id="heroTitle" tabindex="-1">I design the interface, then build the system behind it.</h1>
-        <p>I’m Jinky Suson, a UI/UX designer and frontend developer from Eastern Samar. I design in Figma and build with HTML, CSS, JavaScript and SvelteKit. I also build the backends and databases for my projects.</p>
-        <div class="cb-tags">
-          <a class="cb-tag" href="#projects">view my work <span aria-hidden="true">↓</span></a>
-          <a class="cb-tag" href="#contact">contact me</a>
+      <div class="cb-stage">
+        <div class="cb-floor" aria-hidden="true"></div>
+        <!-- New photo? Replace images/jinky-cutout.png AND its two .webp copies (jinky-cutout.webp, jinky-cutout-800.webp).
+             A tall 3/4-body photo drops the fade and the laptop below by itself (cobalt.js). -->
+        <div class="cb-photo"><picture>
+          <source type="image/webp" srcset="images/jinky-cutout-800.webp 800w, images/jinky-cutout.webp 1254w" sizes="(max-width: 1000px) min(106vw, 800px), 97vh">
+          <img src="images/jinky-cutout.png" alt="Portrait of Jinky Suson" width="1254" height="1254" fetchpriority="high">
+        </picture></div>
+        <div class="cb-stage__laptop" aria-hidden="true">
+          <span class="cb-laptop__lid"><span class="cb-laptop__view"><img src="images/essudocuflow-preview-800.webp" alt="" width="800" height="397"></span></span>
+          <span class="cb-laptop__base"></span>
         </div>
       </div>
+      <p class="cb-caption">UI/UX Design &amp; Frontend Development<sup aria-hidden="true">™</sup> <span aria-hidden="true">—</span> BSIT, Eastern Samar State University <span aria-hidden="true">/</span> Philippines</p>
       <div class="cb-badge">
         <span class="cb-badge__strap" aria-hidden="true"></span>
         <svg class="cb-badge__clip" viewBox="0 0 24 36" fill="none" stroke="#8592a6" stroke-width="3" aria-hidden="true"><path d="M7 2h10v7H7z" fill="#c9d2de"/><path d="M12 9v5M12 14c-6 0-7 5-7 9s3 9 7 9 7-4 7-9"/></svg>
@@ -83,6 +83,21 @@
             <div><dt>Location</dt><dd>Eastern Samar, Philippines</dd></div>
             <div><dt>Email</dt><dd>jinkysuson09<wbr>@gmail.com</dd></div>
           </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ INTRO ═════════ -->
+    <section class="cb-sec cb-hello cb-flow" aria-labelledby="heroTitle">
+      <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
+      <div class="cb-wrap cb-hello__grid">
+        <h1 id="heroTitle" tabindex="-1" data-reveal>I design the interface, then build the system behind it.</h1>
+        <div class="cb-hello__text" data-reveal>
+          <p>I’m Jinky Suson, a UI/UX designer and frontend developer from Eastern Samar. I design in Figma and build with HTML, CSS, JavaScript and SvelteKit. I also build the backends and databases for my projects.</p>
+          <div class="cb-tags">
+            <a class="cb-tag" href="#projects">view my work <span aria-hidden="true">↓</span></a>
+            <a class="cb-tag" href="#contact">contact me</a>
+          </div>
         </div>
       </div>
     </section>
@@ -275,24 +290,36 @@
       </article>
     </section>
 
-    <aside class="cb-quote" aria-label="A note on design" data-reveal><p>Good design isn’t loud. <em>It simply</em> makes sense.</p><p class="cb-note">— a note to myself</p></aside>
+    <aside class="cb-quote cb-flow" aria-label="A note on design" data-reveal><p>Good design isn’t loud. <em>It simply</em> makes sense.</p><p class="cb-note">— a note to myself</p></aside>
 
     <!-- ═════════ ABOUT ═════════ -->
-    <section class="cb-sec cb-sky" id="about" aria-labelledby="aboutTitle"><div class="cb-wrap">
-      <p class="cb-note" aria-hidden="true">a little about me</p>
-      <h2 class="cb-h2" id="aboutTitle" data-reveal>About</h2>
-      <div class="cb-about">
-        <figure class="cb-about__card" data-reveal>
+    <section class="cb-sec cb-flow" id="about" aria-labelledby="aboutTitle">
+      <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
+      <p class="cb-outline" aria-hidden="true">ABOUT</p>
+      <div class="cb-wrap cb-about">
+        <figure class="cb-about__photo" data-reveal>
           <img src="images/jin.webp" alt="" width="1254" height="1254" loading="lazy">
           <blockquote><p>“I design for the person on the <em>other side</em> of the screen.”</p></blockquote>
         </figure>
-        <div class="cb-about__text" data-reveal>
-          <p>I’m a BSIT student at Eastern Samar State University who designs interfaces and builds them. For my thesis, ESSU DocuFlow, our team built a document-request portal for the Graduate School. I designed it and also developed the backend, so my role there was UI/UX Designer &amp; <span style="white-space: nowrap">Full-Stack</span> Developer.</p>
-          <p>Outside that, I’ve built E-Index and an RFID library system on my own, from Figma screens to a deployed backend and database. I care about interfaces that are easy to understand, and I’m looking for a team where I can keep doing both sides of the work.</p>
+        <div class="cb-about__main">
+          <p class="cb-note" aria-hidden="true">a little about me</p>
+          <div class="cb-card" data-reveal>
+            <h2 class="cb-card__title" id="aboutTitle">About</h2>
+            <svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg>
+            <dl class="cb-rows">
+              <div><dt>Role</dt><dd>UI/UX Designer &amp; Frontend Developer</dd></div>
+              <div><dt>Based in</dt><dd>Eastern Samar, Philippines</dd></div>
+              <div><dt>Studying</dt><dd>BSIT, Eastern Samar State University</dd></div>
+            </dl>
+          </div>
+          <div class="cb-about__text" data-reveal>
+            <p>I’m a BSIT student at Eastern Samar State University who designs interfaces and builds them. For my thesis, ESSU DocuFlow, our team built a document-request portal for the Graduate School. I designed it and also developed the backend, so my role there was UI/UX Designer &amp; <span style="white-space: nowrap">Full-Stack</span> Developer.</p>
+            <p>Outside that, I’ve built E-Index and an RFID library system on my own, from Figma screens to a deployed backend and database. I care about interfaces that are easy to understand, and I’m looking for a team where I can keep doing both sides of the work.</p>
+          </div>
           <span class="cb-open">Open to opportunities</span>
         </div>
       </div>
-    </div></section>
+    </section>
 
     <!-- ═════════ SKILLS ═════════ -->
     <section class="cb-sec cb-sky" id="skills" aria-labelledby="skillsTitle"><div class="cb-wrap">
