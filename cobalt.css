@@ -74,25 +74,31 @@ html[data-theme="dark"] .cb-theme__moon, html:not([data-theme="dark"]) .cb-theme
 /* ---------- Hero ---------- */
 .cb-hero { --hh: clamp(600px, 100svh, 66vw); height: var(--hh); min-height: 0; }
 .cb-hero .cb-bg { inset: 0; background: linear-gradient(var(--c-g1), var(--c-g2) 30%, var(--c-g3) 56%, var(--c-g4) 82%, var(--c-g5)); }
-/* Wordmark: --base is where the letters stand, 17% down the hero; the top edge cuts them off.
+/* Wordmark: --base is where the letters stand, 26% down the hero.
    White fades from 90% at the top of the hero to nothing at 55% of its height (a mask, so overlapping letters stay even). */
-.cb-hero { --base: max(var(--hh) * 0.17, 8.8vw); }
+.cb-hero { --base: calc(var(--hh) * 0.26); }
 .cb-word { --fs: 16.85vw; --y: calc(var(--base) - var(--fs) * 0.864); position: absolute; top: var(--y); left: 50%; z-index: -1; padding-inline: 0.1em; font: 800 var(--fs)/1 var(--c-font); letter-spacing: -0.055em; white-space: nowrap; color: #fff; translate: -50% 0; -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.9) calc(var(--y) * -1), transparent calc(var(--hh) * 0.55 - var(--y))); mask-image: linear-gradient(rgba(0, 0, 0, 0.9) calc(var(--y) * -1), transparent calc(var(--hh) * 0.55 - var(--y))); }
 /* The hero looks the same in both themes; only the header tags change */
 html[data-theme="dark"] .cb-hero { --c-g1: #001f58; --c-g2: #003f8b; --c-g3: #1e5ca8; --c-g4: #8fb4db; --c-g5: #e2edf4; --c-low: var(--c-ink); }
 html[data-theme="dark"] .cb-bar .cb-tag { background: #051a45; color: #fff; border-color: #fff; }
 html[data-theme="dark"] .cb-sec.cb-hello { padding-top: clamp(190px, 14vw, 250px); background: linear-gradient(#e2edf4 56px, #8fb4db 92px, #1c55a6 160px, var(--c-desk)); }
 html[data-theme="dark"] .cb-hello .cb-brand { color: var(--c-ink); }
-.cb-script { position: absolute; top: calc(var(--base) - 0.9vw); right: calc(var(--c-gutter) + 1.5vw); z-index: 4; padding: 0.26em 0.6em 0.2em; border: 1px solid var(--c-ink); border-radius: 4px; background: #fff; color: var(--c-ink); font: 400 clamp(1.35rem, 2.9vw, 3.6rem)/1 var(--c-script); letter-spacing: 0; white-space: nowrap; rotate: -4deg; }
+.cb-script { position: absolute; top: calc(var(--base) + 0.2vw); right: calc(var(--c-gutter) + 1.5vw); z-index: 4; color: #fff; font: 400 clamp(1.35rem, 3.5vw, 4.4rem)/1 var(--c-script); letter-spacing: 0; white-space: nowrap; text-shadow: 0 1px 3px rgba(0, 20, 70, 0.55), 0 3px 16px rgba(0, 20, 70, 0.5); rotate: -4deg; }
 .cb-stage { position: absolute; inset: 0; }
-.cb-floor { position: absolute; inset: auto 0 0; height: 19%; background: linear-gradient(#b9d0e6, #dbe8f2 22%, #e2edf4); box-shadow: 0 -18px 46px -14px rgba(0, 25, 75, 0.4); }
+/* The pale desk stands in front of the portrait: the blazer ends behind its edge, with a soft shadow on both sides */
+.cb-floor { position: absolute; inset: auto 0 0; z-index: 1; height: 19%; background: radial-gradient(34vw 62% at 52% 0, rgba(0, 25, 75, 0.34), transparent), linear-gradient(#c3d7ea, #dbe8f2 26%, #e2edf4); box-shadow: 0 -14px 34px -12px rgba(0, 15, 50, 0.5); }
 /* Any cut-out fits: the box has a fixed height and the photo stands on its bottom edge */
 .cb-photo { position: absolute; bottom: 0; left: 52%; width: 62vw; height: 97%; translate: -50% 0; }
-.cb-photo img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; -webkit-mask-image: linear-gradient(#000 83%, transparent 95%); mask-image: linear-gradient(#000 83%, transparent 95%); }
-.cb-stage.is-full .cb-photo img { -webkit-mask-image: none; mask-image: none; } /* tall photo (cobalt.js): no fade, no extra laptop */
-.cb-stage.is-full .cb-stage__laptop { display: none; }
-@media (min-width: 1001px) { .cb-stage.is-full ~ .cb-caption { max-width: 28vw; } }
-.cb-stage__laptop { position: absolute; bottom: 8.5%; left: 60.5%; width: min(29vw, var(--hh) * 0.58); }
+.cb-photo img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.cb-stage.is-full .cb-stage__laptop { display: none; } /* tall portrait (cobalt.js): no extra laptop, no desk in front */
+.cb-stage.is-full .cb-floor { z-index: auto; }
+/* Standing photo (script in index.html): photo, wordmark, cut-out. Both images share one box and one crop, so they always line up */
+.cb-hero { --focus: 55% 22%; }
+.cb-shot { position: absolute; inset: 0 0 auto; width: 100%; max-width: none; height: var(--shot, 100%); object-fit: cover; object-position: var(--focus); pointer-events: none; }
+.cb-shot--bg { z-index: -2; } /* above the gradient, below the wordmark */
+.is-shot .cb-stage > * { display: none; } /* the portrait, desk and laptop belong to the fallback */
+@media (min-width: 1001px) { :is(.cb-stage.is-full, .is-shot .cb-stage) ~ .cb-caption { max-width: 28vw; } }
+.cb-stage__laptop { position: absolute; bottom: 8.5%; z-index: 1; left: 60.5%; width: min(29vw, var(--hh) * 0.58); }
 .cb-stage__laptop .cb-laptop__lid { border-radius: 14px 14px 0 0; }
 .cb-stage__laptop .cb-laptop__base { height: 15px; }
 .cb-caption { position: absolute; bottom: 16px; left: var(--c-gutter); z-index: 2; color: var(--c-low); font-size: 0.75rem; font-weight: 700; line-height: 1.4; letter-spacing: 0.01em; text-transform: uppercase; }
@@ -152,7 +158,8 @@ html[data-theme="dark"] .cb-hello .cb-brand { color: var(--c-ink); }
   .cb-hero { --hh: 900px; --sh: calc(88px + 2.5vw + min(106vw, 800px)); height: auto; padding-bottom: 56px; }
   .cb-hero .cb-bg { background: linear-gradient(var(--c-g1), var(--c-g2) calc(var(--sh) * 0.3), var(--c-g3) calc(var(--sh) * 0.58), var(--c-g4) calc(var(--sh) * 0.82), var(--c-g5) var(--sh)); }
   .cb-word { --fs: 16.5vw; --y: 88px; -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.9) 0.1em, rgba(0, 0, 0, 0.45) 0.87em); mask-image: linear-gradient(rgba(0, 0, 0, 0.9) 0.1em, rgba(0, 0, 0, 0.45) 0.87em); }
-  .cb-script { top: calc(88px + 12.6vw); right: 12px; font-size: clamp(1.15rem, 3.4vw, 1.7rem); }
+  .cb-script { top: calc(88px + 14.6vw); right: 14px; font-size: clamp(1.4rem, 4.4vw, 2.2rem); }
+  .cb-hero.is-shot { --sh: min(150vw, 900px); --shot: var(--sh); }
   .cb-stage { position: relative; inset: auto; height: var(--sh); }
   .cb-photo { left: 50%; width: min(106vw, 800px); height: min(106vw, 800px); }
   .cb-stage__laptop { left: auto; right: 5vw; bottom: 5%; width: min(44vw, 330px); }

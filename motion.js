@@ -119,7 +119,7 @@
       // Browsers without scroll-driven animations: same values, set here while the screen is on view
       if (c === hero) {
         const p = on ? Math.min(1, Math.max(0, y / vh)) : 0;
-        [$('.cb-photo', c), $('.cb-stage__laptop', c)].forEach((el) => { el.style.opacity = p ? 1 - p : ''; el.style.transform = p ? `translateY(${p * 12}vh)` : ''; });
+        $$('.cb-photo, .cb-stage__laptop, .cb-shot', c).forEach((el) => { el.style.opacity = p ? 1 - p : ''; el.style.transform = p ? `translateY(${p * 12}vh)` : ''; });
         $('.cb-word', c).style.transform = p ? `translateY(${p * 40}vh)` : '';
       } else if (c === first) {
         const q = on ? Math.min(1, Math.max(0, top / vh)) : 0;

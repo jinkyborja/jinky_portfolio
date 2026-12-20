@@ -27,7 +27,9 @@
   .cb-word { clip-path: inset(-0.04em -0.2em 0); }
   .js .cb-word [style] { display: inline-block; animation: m-letter 0.5s var(--c-ease) calc(var(--i) * 60ms) backwards; }
   .js .cb-photo img { animation: m-photo 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s backwards; }
+  .js .cb-shot { animation: m-photo 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; } /* both photo layers move as one, or she would appear twice */
   .js .cb-stage__laptop { animation: m-rise 0.7s var(--c-ease) 0.7s backwards; }
+  .js .is-waiting :is(.cb-photo img, .cb-stage__laptop) { animation-play-state: paused; }
   .js .cb-script { animation: m-fade 0.5s ease 1.05s backwards; }
   .js .cb-bar .cb-tag { animation: m-drop 0.3s var(--c-ease) calc(0.95s + var(--i, 0) * 80ms) backwards; }
   .js .cs .cb-bar .cb-tag { animation-delay: calc(var(--i, 0) * 80ms); }
@@ -91,13 +93,14 @@
   .js #essu-docuflow .cb-laptop__body { opacity: 1; animation: none; }
   @supports (animation-timeline: view()) {
     .js .cb-photo { animation: m-leave linear both; animation-timeline: --hero; animation-range: exit; }
+    .js .cb-shot { animation: m-photo 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards, m-leave linear both; animation-timeline: auto, --hero; animation-range: normal, exit; }
     .js .cb-stage__laptop { animation: m-rise 0.7s var(--c-ease) 0.7s backwards, m-leave linear both; animation-timeline: auto, --hero; animation-range: normal, exit; }
     .js .cb-word { animation: m-word linear both; animation-timeline: --hero; animation-range: exit; }
     .js .cb-hero .cb-bg::after { animation: m-cobalt linear both; animation-timeline: --hero; animation-range: exit; }
     .js #essu-docuflow .cb-laptop__body { animation: m-first linear both; animation-timeline: --first; animation-range: entry; }
   }
 }
-@keyframes m-write { from { clip-path: inset(-10% 100% -10% -5%); } to { clip-path: inset(-10% -5%); } }
+@keyframes m-write { from { clip-path: inset(-40% 100% -40% -8%); } to { clip-path: inset(-40% -8%); } }
 @keyframes m-swing {
   0% { opacity: 0; transform: translateY(-70%) rotate(10deg); animation-timing-function: ease-out; }
   30% { opacity: 1; transform: rotate(10deg); animation-timing-function: ease-in-out; }

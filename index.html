@@ -61,8 +61,7 @@
       <p class="cb-script">ui/ux + frontend</p>
       <div class="cb-stage">
         <div class="cb-floor" aria-hidden="true"></div>
-        <!-- New photo? Replace images/jinky-cutout.png AND its two .webp copies (jinky-cutout.webp, jinky-cutout-800.webp).
-             A tall 3/4-body photo drops the fade and the laptop below by itself (cobalt.js). -->
+        <!-- Fallback portrait: shown while images/hero-photo.jpg and images/hero-cutout.png are not both there -->
         <div class="cb-photo"><picture>
           <source type="image/webp" srcset="images/jinky-cutout-800.webp 800w, images/jinky-cutout.webp 1254w" sizes="(max-width: 1000px) min(106vw, 800px), 97vh">
           <img src="images/jinky-cutout.png" alt="Portrait of Jinky Suson" width="1254" height="1254" fetchpriority="high">
@@ -72,6 +71,36 @@
           <span class="cb-laptop__base"></span>
         </div>
       </div>
+      <script>
+        /* Hero layers. Put BOTH files in images/ and the standing photo replaces the portrait, nothing else to change:
+             hero-photo.jpg   the full 16:9 photo, background included
+             hero-cutout.png  the person cut out of that same photo, same pixel size, transparent background
+           If either one is missing or broken, the portrait stays. Crop: --focus in cobalt.css. */
+        (function () {
+          var hero = document.getElementById('intro'), stage = hero.querySelector('.cb-stage'), files = ['images/hero-photo.jpg', 'images/hero-cutout.png'];
+          var portrait = function () { hero.classList.remove('is-waiting'); };
+          if (!window.fetch || !window.Promise) return;
+          hero.classList.add('is-waiting'); // holds the portrait's entrance until we know which photo to show
+          var late = new Promise(function (ok, no) { setTimeout(no, 2500); });
+          var there = Promise.all(files.map(function (f) {
+            return fetch(f, { method: 'HEAD' }).then(function (r) { if (!r.ok || !/^image\//.test(r.headers.get('content-type') || '')) throw 0; });
+          }));
+          Promise.race([there, late]).then(function () {
+            return Promise.all(files.map(function (f, i) {
+              var img = new Image();
+              img.className = 'cb-shot ' + (i ? 'cb-shot--cut' : 'cb-shot--bg');
+              img.alt = i ? 'Portrait of Jinky Suson' : '';
+              img.src = f;
+              return img.decode().then(function () { return img; });
+            }));
+          }).then(function (imgs) {
+            if (imgs[0].naturalWidth * imgs[1].naturalHeight !== imgs[1].naturalWidth * imgs[0].naturalHeight) console.warn('hero-photo.jpg and hero-cutout.png have different shapes, so they will not line up.');
+            stage.before(imgs[0]); stage.after(imgs[1]);
+            hero.classList.add('is-shot');
+            portrait();
+          }).catch(portrait);
+        })();
+      </script>
       <p class="cb-caption">UI/UX Design &amp; Frontend Development<sup aria-hidden="true">™</sup> <span aria-hidden="true">—</span> BSIT, Eastern Samar State University <span aria-hidden="true">/</span> Philippines</p>
       <div class="cb-badge">
         <span class="cb-badge__strap" aria-hidden="true"></span>
