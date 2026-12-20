@@ -74,17 +74,20 @@ html[data-theme="dark"] .cb-theme__moon, html:not([data-theme="dark"]) .cb-theme
 /* ---------- Hero ---------- */
 .cb-hero { --hh: clamp(600px, 100svh, 66vw); height: var(--hh); min-height: 0; }
 .cb-hero .cb-bg { inset: 0; background: linear-gradient(var(--c-g1), var(--c-g2) 30%, var(--c-g3) 56%, var(--c-g4) 82%, var(--c-g5)); }
-.cb-word { position: absolute; top: 56px; left: 50%; z-index: -1; font: 800 16.5vw/1 var(--c-font); letter-spacing: -0.055em; white-space: nowrap; color: rgba(184, 212, 246, 0.66); translate: -50% 0; }
+/* Wordmark: --base is where the letters stand, 17% down the hero; the top edge cuts them off.
+   White fades from 90% at the top of the hero to nothing at 55% of its height (a mask, so overlapping letters stay even). */
+.cb-hero { --base: max(var(--hh) * 0.17, 8.8vw); }
+.cb-word { --fs: 16.85vw; --y: calc(var(--base) - var(--fs) * 0.864); position: absolute; top: var(--y); left: 50%; z-index: -1; padding-inline: 0.1em; font: 800 var(--fs)/1 var(--c-font); letter-spacing: -0.055em; white-space: nowrap; color: #fff; translate: -50% 0; -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.9) calc(var(--y) * -1), transparent calc(var(--hh) * 0.55 - var(--y))); mask-image: linear-gradient(rgba(0, 0, 0, 0.9) calc(var(--y) * -1), transparent calc(var(--hh) * 0.55 - var(--y))); }
 /* The hero looks the same in both themes; only the header tags change */
 html[data-theme="dark"] .cb-hero { --c-g1: #001f58; --c-g2: #003f8b; --c-g3: #1e5ca8; --c-g4: #8fb4db; --c-g5: #e2edf4; --c-low: var(--c-ink); }
 html[data-theme="dark"] .cb-bar .cb-tag { background: #051a45; color: #fff; border-color: #fff; }
 html[data-theme="dark"] .cb-sec.cb-hello { padding-top: clamp(190px, 14vw, 250px); background: linear-gradient(#e2edf4 56px, #8fb4db 92px, #1c55a6 160px, var(--c-desk)); }
 html[data-theme="dark"] .cb-hello .cb-brand { color: var(--c-ink); }
-.cb-script { position: absolute; top: calc(56px + 13.4vw); right: calc(var(--c-gutter) + 1.5vw); z-index: 4; padding: 0.26em 0.6em 0.2em; border: 1px solid var(--c-ink); border-radius: 4px; background: #fff; color: var(--c-ink); font: 400 clamp(1.35rem, 2.3vw, 2.7rem)/1 var(--c-script); letter-spacing: 0; white-space: nowrap; rotate: -4deg; }
+.cb-script { position: absolute; top: calc(var(--base) - 0.9vw); right: calc(var(--c-gutter) + 1.5vw); z-index: 4; padding: 0.26em 0.6em 0.2em; border: 1px solid var(--c-ink); border-radius: 4px; background: #fff; color: var(--c-ink); font: 400 clamp(1.35rem, 2.9vw, 3.6rem)/1 var(--c-script); letter-spacing: 0; white-space: nowrap; rotate: -4deg; }
 .cb-stage { position: absolute; inset: 0; }
 .cb-floor { position: absolute; inset: auto 0 0; height: 19%; background: linear-gradient(#b9d0e6, #dbe8f2 22%, #e2edf4); box-shadow: 0 -18px 46px -14px rgba(0, 25, 75, 0.4); }
 /* Any cut-out fits: the box has a fixed height and the photo stands on its bottom edge */
-.cb-photo { position: absolute; bottom: 0; left: 50%; width: 62vw; height: 97%; translate: -50% 0; }
+.cb-photo { position: absolute; bottom: 0; left: 52%; width: 62vw; height: 97%; translate: -50% 0; }
 .cb-photo img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; -webkit-mask-image: linear-gradient(#000 83%, transparent 95%); mask-image: linear-gradient(#000 83%, transparent 95%); }
 .cb-stage.is-full .cb-photo img { -webkit-mask-image: none; mask-image: none; } /* tall photo (cobalt.js): no fade, no extra laptop */
 .cb-stage.is-full .cb-stage__laptop { display: none; }
@@ -148,10 +151,10 @@ html[data-theme="dark"] .cb-hello .cb-brand { color: var(--c-ink); }
   /* Hero: wordmark, portrait and laptop, then the badge hanging below */
   .cb-hero { --hh: 900px; --sh: calc(88px + 2.5vw + min(106vw, 800px)); height: auto; padding-bottom: 56px; }
   .cb-hero .cb-bg { background: linear-gradient(var(--c-g1), var(--c-g2) calc(var(--sh) * 0.3), var(--c-g3) calc(var(--sh) * 0.58), var(--c-g4) calc(var(--sh) * 0.82), var(--c-g5) var(--sh)); }
-  .cb-word { top: 88px; }
+  .cb-word { --fs: 16.5vw; --y: 88px; -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0.9) 0.1em, rgba(0, 0, 0, 0.45) 0.87em); mask-image: linear-gradient(rgba(0, 0, 0, 0.9) 0.1em, rgba(0, 0, 0, 0.45) 0.87em); }
   .cb-script { top: calc(88px + 12.6vw); right: 12px; font-size: clamp(1.15rem, 3.4vw, 1.7rem); }
   .cb-stage { position: relative; inset: auto; height: var(--sh); }
-  .cb-photo { width: min(106vw, 800px); height: min(106vw, 800px); }
+  .cb-photo { left: 50%; width: min(106vw, 800px); height: min(106vw, 800px); }
   .cb-stage__laptop { left: auto; right: 5vw; bottom: 5%; width: min(44vw, 330px); }
   .cb-stage__laptop .cb-laptop__lid { border-radius: 9px 9px 0 0; }
   .cb-stage__laptop .cb-laptop__base { height: 9px; }
