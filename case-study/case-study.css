@@ -121,3 +121,6 @@
   .cs-lightbox { padding-bottom: 74px; }
   .cs-lightbox__prev, .cs-lightbox__next { top: auto; bottom: 14px; translate: none; }
 }
+
+/* Six quick facts: an even 3 x 2 until all six fit on one row */
+@media (min-width: 701px) and (max-width: 1560px) { .cs-facts:has(li:nth-child(6)) { grid-template-columns: repeat(3, 1fr); } }
