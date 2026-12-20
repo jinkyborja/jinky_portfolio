@@ -9,10 +9,10 @@
    ========================================================================== */
 .hero {
   --hh: 100svh;
-  --fs: min(20.2vw, var(--hh) * 0.46); 
+  --fs: min(20.2vw, var(--hh) * 0.46);
   --size: clamp(3rem, 21.8vw, var(--hh) * 0.52);
   --tall: 1.28;
-  --line: 0.46;                         /* where the middle of the name sits, as a share of the hero's height */
+  --line: 0.46;
   --name: linear-gradient(#dc6587, #e77c9a); /* dark pink, about 3:1 on the wine behind it */
   --mid: 0.4935em;
   --head: 0.18;
@@ -33,7 +33,7 @@
 }
 .hero__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---------- Wordmark: see --line ---------- */
+/* ---------- Wordmark: the middle of the letters sits 46% down the hero ---------- */
 .hero__word { position: absolute; inset: 0; z-index: 1; margin: 0; pointer-events: none; }
 .hero__letters {
   position: absolute; top: calc(var(--hh) * 0.46); left: 0; right: 0;
