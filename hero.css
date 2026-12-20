@@ -6,14 +6,16 @@
    ========================================================================== */
 .hero {
   --hh: 100svh;
-  --fs: min(18.6vw, var(--hh) * 0.39);
+  --fs: min(20.2vw, var(--hh) * 0.46); /* 20.2vw: the name fills about 97% of the width */
+  --line: 0.46;                         /* where the middle of the name sits, as a share of the hero's height */
+  --name: linear-gradient(#dc6587, #e77c9a); /* dark pink, about 3:1 on the wine behind it */
   --mid: 0.4935em;
   --head: 0.18;
   --photo: calc(var(--hh) * (1 - var(--head)) / 0.91);
   --focus: 50% 20%;                     /* the face in hero-photo.jpg, kept in view when cropped */
   --bw: min(var(--hh) * 0.3, 26vw);     /* badge width */
-  --hang: 13.9%;                        /* the strap hangs between the J and the I */
-  --drop: calc(var(--hh) * 0.575);      /* where the badge card starts */
+  --hang: calc(50% - var(--fs) * 1.93); /* the strap hangs between the J and the I */
+  --drop: clamp(var(--hh) * 0.575, var(--hh) * var(--line) + var(--fs) * 0.44, var(--hh) * 0.6); /* the badge card starts under the name */
   --shade: 70, 5, 28;
   --h-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   position: relative; isolation: isolate; overflow: clip;
@@ -26,10 +28,10 @@
 }
 .hero__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---------- Wordmark: the middle of the letters sits 46% down the hero ---------- */
+/* ---------- Wordmark: see --line ---------- */
 .hero__word { position: absolute; inset: 0; z-index: 1; margin: 0; pointer-events: none; }
 .hero__letters {
-  position: absolute; top: calc(var(--hh) * 0.46); left: 0; right: 0;
+  position: absolute; top: calc(var(--hh) * var(--line)); left: 0; right: 0;
   font: 400 var(--fs)/1 var(--f-display); letter-spacing: 0.01em; text-align: center; white-space: nowrap;
   transform: translateY(calc(var(--mid) * -1));
 }
@@ -37,7 +39,7 @@
 .hero__l { display: inline-block; clip-path: inset(-0.1em -0.1em 0.055em); } /* the mask the letters rise from */
 .hero__l i {
   display: inline-block; font-style: normal; color: transparent;
-  background: linear-gradient(rgba(247, 185, 203, 0.72) 0.064em, rgba(247, 185, 203, 0.68) 0.923em);
+  background: var(--name);
   -webkit-background-clip: text; background-clip: text;
 }
 
@@ -76,7 +78,7 @@
 
 /* ---------- Script tag ---------- */
 .hero__script {
-  position: absolute; top: calc(var(--hh) * 0.46 + var(--fs) * 0.31); right: 2.6%; z-index: 5;
+  position: absolute; top: calc(var(--hh) * var(--line) + var(--fs) * 0.31); right: 2.6%; z-index: 5;
   margin: 0; padding: 0.08em 0.1em; color: var(--cream);
   font: 400 clamp(2rem, 4vw, 5.4rem)/1 "Covered By Your Grace", "Caveat", cursive; white-space: nowrap;
   text-shadow: 0 0 3px var(--wine-2), 0 0 4px var(--wine-2), 0 0 7px var(--wine-2), 0 0 7px var(--wine-2), 0 0 11px rgba(110, 15, 44, 0.95), 0 2px 22px rgba(110, 15, 44, 0.7);
@@ -93,6 +95,7 @@
 .lead .script-note--cta { flex-basis: 100%; margin: 0 0 10px 8px; }
 
 /* ---------- Smaller screens ---------- */
+@media (max-width: 1100px) { .hero { --hang: calc(50% - var(--fs) * 1.695); } } /* between the I and the N: the card needs the room on its left */
 @media (max-width: 1280px) {
   .hero__card dl div { display: block; padding: 0.3em 0; }
   .hero__card dt { opacity: 0.8; }
@@ -104,10 +107,10 @@
 @media (max-width: 640px) { .hero { margin-top: -92px; } }
 /* Phones: JINKY over SUSON. The portrait is smaller, or it would hide most of both words */
 @media (max-width: 599px) {
-  .hero { --fs: min(36vw, var(--hh) * 0.17); --mid: 0.9635em; --head: 0.42; --bw: 190px; --hang: 105px; --drop: 120px; }
+  .hero { --fs: min(40vw, var(--hh) * 0.19); --line: 0.48; --mid: 0.9635em; --head: 0.42; --bw: 190px; --hang: 105px; --drop: 92px; }
   .hero__w { display: block; margin: 0 0 0 0.01em; }
   .hero__w + .hero__w { margin-top: -0.06em; }
-  .hero__script { top: calc(var(--hh) * 0.46 + var(--fs) * 0.76); right: 2.5%; width: min-content; font-size: clamp(1.45rem, 7vw, 2.2rem); line-height: 0.9; text-align: right; white-space: normal; } /* two lines, clear of the face */
+  .hero__script { top: calc(var(--hh) * var(--line) + var(--fs) * 0.76); right: 2.5%; width: min-content; font-size: clamp(1.45rem, 7vw, 2.2rem); line-height: 0.9; text-align: right; white-space: normal; } /* two lines, clear of the face */
   .hero__card { grid-template-columns: 1fr 46px; gap: 6px; padding: 13px 10px 7px; }
   .hero__card dl div { padding: 0; border: 0; }
   .hero__card dl { padding-top: 5px; border-top: 1px solid rgba(110, 15, 44, 0.35); }
