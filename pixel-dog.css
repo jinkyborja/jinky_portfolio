@@ -20,7 +20,7 @@
   cursor: pointer; pointer-events: auto; touch-action: none; user-select: none;
   -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
 }
-.pd-pet:focus-visible { outline: 2px solid var(--on-page, #6E0F2C); outline-offset: 4px; }
+.pd-pet:focus-visible { outline: 2px solid var(--on-page, #071A3A); outline-offset: 4px; }
 .pd-face { display: block; width: 100%; height: 100%; }
 .pd-face.is-r { scale: -1 1; }
 .pd-sprite { position: relative; display: block; width: 100%; height: 100%; transform-origin: 50% 100%; }
@@ -38,7 +38,7 @@
 
 /* Dark mode: a cream halo keeps the outlines visible */
 html[data-theme="dark"] :is(.pd-still, .pd-walk, .pd-run, .pd-fx svg) {
-  filter: drop-shadow(2px 0 0 #FFF0F4) drop-shadow(-2px 0 0 #FFF0F4) drop-shadow(0 2px 0 #FFF0F4) drop-shadow(0 -2px 0 #FFF0F4);
+  filter: drop-shadow(2px 0 0 #FFFFFF) drop-shadow(-2px 0 0 #FFFFFF) drop-shadow(0 2px 0 #FFFFFF) drop-shadow(0 -2px 0 #FFFFFF);
 }
 
 .pd-bob { animation: pd-bob 1.6s steps(1) infinite; }
@@ -60,17 +60,17 @@ html[data-theme="dark"] :is(.pd-still, .pd-walk, .pd-run, .pd-fx svg) {
   transform-origin: var(--tail) 100%;
   position: absolute; left: 0; bottom: calc(var(--dog) + 12px); z-index: 3;
   width: max-content; padding: 4px 10px;
-  background: #FFF0F4; color: #6E0F2C;
+  background: #FFFFFF; color: #071A3A;
   font: 700 1.05rem/1.15 var(--f-script, cursive); text-align: center;
-  box-shadow: 0 -3px 0 #6E0F2C, 0 3px 0 #6E0F2C, -3px 0 0 #6E0F2C, 3px 0 0 #6E0F2C;
+  box-shadow: 0 -3px 0 #071A3A, 0 3px 0 #071A3A, -3px 0 0 #071A3A, 3px 0 0 #071A3A;
   pointer-events: none; visibility: hidden;
 }
 .pd-bubble b { font: 700 0.68rem/1 var(--f-body, sans-serif); letter-spacing: 0.04em; text-transform: uppercase; vertical-align: 0.15em; }
 .pd-bubble.is-on { visibility: visible; animation: pd-pop 0.2s steps(2) 1; }
 .pd-bubble::after {
   content: ""; position: absolute; top: 100%; left: calc(var(--tail) - 3px);
-  width: 6px; height: 3px; margin-top: 3px; background: #FFF0F4;
-  box-shadow: -3px 0 #6E0F2C, 3px 0 #6E0F2C, 0 3px #6E0F2C, 0 6px 0 -1.5px #6E0F2C;
+  width: 6px; height: 3px; margin-top: 3px; background: #FFFFFF;
+  box-shadow: -3px 0 #071A3A, 3px 0 #071A3A, 0 3px #071A3A, 0 6px 0 -1.5px #071A3A;
 }
 @keyframes pd-pop { from { scale: 0.6; } to { scale: 1; } }
 

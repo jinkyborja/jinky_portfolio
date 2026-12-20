@@ -19,21 +19,13 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@0;1&family=Inter+Tight:wght@500;600;700;800&family=Covered+By+Your+Grace&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="images/jinky-cutout-placeholder.webp" fetchpriority="high">
-  <link rel="stylesheet" href="home.css">
+  <link href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Inter+Tight:wght@500..800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="images/jinky-cutout-800.webp 800w, images/jinky-cutout.webp 1254w" imagesizes="(max-width: 1000px) min(100vw, 620px), 58vw" fetchpriority="high">
   <link rel="stylesheet" href="pixel-dog.css">
   <link rel="stylesheet" href="cobalt.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <!-- Reusable decorative icons -->
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5 4.2 12.9A4.9 4.9 0 0 1 11.1 6l.9.9.9-.9a4.9 4.9 0 0 1 6.9 6.9z"/></symbol>
-    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 1c.8 6.4 2.6 8.2 9 9-6.4.8-8.2 2.6-9 9-.8-6.4-2.6-8.2-9-9 6.4-.8 8.2-2.6 9-9z"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 40 24"><path d="M2 5c10-2 24 0 31 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M26 15.5l7.4 3.2 1.4-7.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  </svg>
 
   <header class="cb-bar">
     <div class="cb-bar__side">
@@ -59,15 +51,18 @@
     </div>
   </header>
 
-  <main class="page page--cobalt" id="main-content">
+  <main class="page" id="main-content">
 
     <!-- ═════════ HERO ═════════ -->
     <section class="cb-screen cb-hero" id="intro" aria-labelledby="heroTitle">
       <div class="cb-bg" aria-hidden="true"></div>
       <p class="cb-word">JINKY SUSON</p>
       <p class="cb-script">ui/ux + frontend</p>
-      <!-- Temporary cut-out: swap for images/jinky-cutout.png when it is ready -->
-      <div class="cb-photo"><img src="images/jinky-cutout-placeholder.webp" alt="Portrait of Jinky Suson" width="1254" height="1254" fetchpriority="high"></div>
+      <!-- New cut-out? Replace images/jinky-cutout.png AND its two .webp copies (jinky-cutout.webp, jinky-cutout-800.webp) -->
+      <div class="cb-photo"><picture>
+        <source type="image/webp" srcset="images/jinky-cutout-800.webp 800w, images/jinky-cutout.webp 1254w" sizes="(max-width: 1000px) min(100vw, 620px), 58vw">
+        <img src="images/jinky-cutout.png" alt="Portrait of Jinky Suson" width="1254" height="1254" fetchpriority="high">
+      </picture></div>
       <div class="cb-desk"><p>UI/UX Design &amp; Frontend Development<sup aria-hidden="true">™</sup> <span aria-hidden="true">—</span> BSIT, Eastern Samar State University <span aria-hidden="true">/</span> Philippines</p></div>
       <div class="cb-intro">
         <h1 id="heroTitle" tabindex="-1">I design the interface, then build the system behind it.</h1>
@@ -82,7 +77,7 @@
         <svg class="cb-badge__clip" viewBox="0 0 24 36" fill="none" stroke="#8592a6" stroke-width="3" aria-hidden="true"><path d="M7 2h10v7H7z" fill="#c9d2de"/><path d="M12 9v5M12 14c-6 0-7 5-7 9s3 9 7 9 7-4 7-9"/></svg>
         <div class="cb-badge__card">
           <p class="cb-badge__role">UI/UX Designer &amp; Frontend Developer</p>
-          <img src="images/jin.webp" alt="" width="1254" height="1254">
+          <img src="images/jin-320.webp" alt="" width="320" height="320">
           <dl class="cb-rows">
             <div><dt>Name</dt><dd>Jinky Suson</dd></div>
             <div><dt>Location</dt><dd>Eastern Samar, Philippines</dd></div>
@@ -94,9 +89,16 @@
 
     <!-- ═════════ PROJECTS ═════════ -->
     <section class="projects" id="projects" aria-labelledby="projectsTitle">
+      <div class="cb-sec cb-work-head"><div class="cb-wrap">
+        <span class="cb-note" aria-hidden="true">scroll ↓</span>
+        <p class="cb-label">Selected work <sup aria-hidden="true">™</sup></p>
+        <h2 class="cb-h2" id="projectsTitle" data-reveal>Featured Projects</h2>
+        <p class="cb-lead" data-reveal>A closer look at the interfaces and systems I’ve designed and built.</p>
+      </div></div>
+
       <article class="cb-screen cb-case" id="case-docuflow" aria-labelledby="docuflowTitle">
         <div class="cb-bg" aria-hidden="true"></div>
-        <p class="cb-brand">JINKY SUSON</p>
+        <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
         <div class="cb-laptop"><a class="cb-laptop__body" href="case-study/essu-docuflow/index.html" aria-label="View ESSU DocuFlow case study">
           <span class="cb-laptop__lid"><span class="cb-laptop__view"><picture>
             <source type="image/webp" srcset="images/essudocuflow-preview-800.webp 800w, images/essudocuflow-preview.webp 1547w" sizes="(max-width: 1000px) 112vw, 80vw">
@@ -110,315 +112,276 @@
           <dl class="cb-rows">
             <div><dt>Role</dt><dd>UI/UX Designer &amp; Full-Stack Developer</dd></div>
             <div><dt>Type</dt><dd>Thesis project (team)</dd></div>
-            <div><dt>Year</dt><dd><span class="cb-todo">[add year]</span></dd></div>
+            <div><dt>Tools</dt><dd>SvelteKit, JavaScript, MySQL</dd></div>
           </dl>
         </div>
         <div class="cb-text">
           <p>A portal for graduate students to request documents, track progress, and message university teams.</p>
-          <p>SvelteKit / JavaScript / MySQL</p>
           <div class="cb-tags">
-            <a class="cb-tag" href="case-study/essu-docuflow/index.html">View case study <span aria-hidden="true">↗</span></a>
+            <a class="cb-tag" href="case-study/essu-docuflow/index.html" aria-label="View case study: ESSU DocuFlow">View case study <span aria-hidden="true">↗</span></a>
             <a class="cb-tag" href="https://essu-docuflow-five.vercel.app/login" target="_blank" rel="noopener noreferrer" aria-label="View live: ESSU DocuFlow (opens in a new tab)">View live <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <a class="cb-next" href="#case-eindex"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
       </article>
 
-      <div class="section-head section-head--page">
-        <p class="tiny-label">Selected work <sup aria-hidden="true">™</sup></p>
-        <h2 class="display display--xl" id="projectsTitle" data-reveal>Featured Projects</h2>
-        <p class="section-head__serif" data-reveal>A closer look at the interfaces and systems I’ve designed and built.</p>
-        <span class="script-note script-note--page" aria-hidden="true">scroll <svg class="script-note__arrow script-note__arrow--down"><use href="#i-arrow"/></svg></span>
-      </div>
-
-      <div class="project-list">
-        <article class="project slide slide--pink project--flip" id="case-eindex" aria-labelledby="eindexTitle">
-          <a class="project__media" href="case-study/e-index-system/index.html" aria-label="View E-Index System case study" data-reveal><span class="wavy-frame wavy-frame--wine">
+      <article class="cb-screen cb-case cb-case--flip" id="case-eindex" aria-labelledby="eindexTitle">
+        <div class="cb-bg" aria-hidden="true"></div>
+        <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
+        <div class="cb-laptop"><a class="cb-laptop__body" href="case-study/e-index-system/index.html" aria-label="View E-Index System case study">
+          <span class="cb-laptop__lid"><span class="cb-laptop__view"><picture>
+            <source type="image/webp" srcset="images/eindex-login-800.webp 800w, images/eindex-login.webp 1599w" sizes="(max-width: 1000px) 112vw, 80vw">
             <img src="images/eindex-login.png" alt="E-Index academic portal login screen" width="1599" height="768" loading="lazy">
-            </span>
-          </a>
-          <div class="project__content" data-reveal>
-            <p class="tiny-label">Solo project · Designer &amp; Developer</p>
-            <h3 class="project__title display" id="eindexTitle">E-Index System</h3>
-            <p class="project__description">Teacher and administration portals for class management, student records, attendance with an RFID scan simulation, and academic reports.</p>
-            <ul class="chips chips--wine" aria-label="Project tags"><li>Node.js</li><li>JavaScript</li><li>MySQL</li></ul>
-            <div class="project__actions">
-              <a class="btn btn--wine" href="case-study/e-index-system/index.html">View Case Study <span aria-hidden="true">↗</span></a>
-              <a class="btn btn--outline" href="https://e-index-fr8e.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="View E-Index System live (opens in a new tab)">View Live <span aria-hidden="true">↗</span></a>
-            </div>
+          </picture></span></span>
+          <span class="cb-laptop__base"></span>
+        </a></div>
+        <div class="cb-info">
+          <h3 id="eindexTitle">E-Index System</h3>
+          <svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg>
+          <dl class="cb-rows">
+            <div><dt>Role</dt><dd>Designer &amp; Developer</dd></div>
+            <div><dt>Type</dt><dd>Solo project</dd></div>
+            <div><dt>Tools</dt><dd>Node.js, JavaScript, MySQL</dd></div>
+          </dl>
+        </div>
+        <div class="cb-text">
+          <p>Teacher and administration portals for class management, student records, attendance with an RFID scan simulation, and academic reports.</p>
+          <div class="cb-tags">
+            <a class="cb-tag" href="case-study/e-index-system/index.html" aria-label="View case study: E-Index System">View case study <span aria-hidden="true">↗</span></a>
+            <a class="cb-tag" href="https://e-index-fr8e.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="View live: E-Index System (opens in a new tab)">View live <span aria-hidden="true">↗</span></a>
           </div>
-        </article>
+        </div>
+        <a class="cb-next" href="#case-sapao"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
+      </article>
 
-        <article class="project slide slide--wine" aria-labelledby="sapaoTitle">
-          <a class="project__media" style="--rot:2.5deg" href="case-study/sapao-coast-extensions/index.html" aria-label="View Sapao Coast case study" data-reveal><span class="polaroid">
+      <article class="cb-screen cb-case" id="case-sapao" aria-labelledby="sapaoTitle">
+        <div class="cb-bg" aria-hidden="true"></div>
+        <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
+        <div class="cb-laptop"><a class="cb-laptop__body" href="case-study/sapao-coast-extensions/index.html" aria-label="View Sapao Coast case study">
+          <span class="cb-laptop__lid"><span class="cb-laptop__view"><picture>
+            <source type="image/webp" srcset="images/sapao-coast-homepage-800.webp 800w, images/sapao-coast-homepage.webp 1592w" sizes="(max-width: 1000px) 112vw, 80vw">
             <img src="images/sapao-coast-homepage.jpg" alt="Sapao Coast homepage featuring the beach, coconut palms, and destination navigation" width="1592" height="768" loading="lazy">
-            <span class="polaroid__caption">sun, sand &amp; code</span>
-            </span>
-          </a>
-          <div class="project__content" data-reveal>
-            <p class="tiny-label tiny-label--light">Team project · Researcher &amp; Frontend Developer</p>
-            <h3 class="project__title display" id="sapaoTitle">Sapao Coast</h3>
-            <p class="project__description">A community website by our section about Sapao’s coastline, culture and visit planning. I researched the destination and built the frontend.</p>
-            <ul class="chips chips--pink" aria-label="Project tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-            <div class="project__actions">
-              <a class="btn btn--cream" href="case-study/sapao-coast-extensions/index.html">View Case Study <span aria-hidden="true">↗</span></a>
-              <a class="btn btn--outline-light" href="https://sapao-coast-three.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="View Sapao Coast live (opens in a new tab)">View Live <span aria-hidden="true">↗</span></a>
-            </div>
+          </picture></span></span>
+          <span class="cb-laptop__base"></span>
+        </a></div>
+        <div class="cb-info">
+          <h3 id="sapaoTitle">Sapao Coast</h3>
+          <svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg>
+          <dl class="cb-rows">
+            <div><dt>Role</dt><dd>Researcher &amp; Frontend Developer</dd></div>
+            <div><dt>Type</dt><dd>Team project</dd></div>
+            <div><dt>Tools</dt><dd>HTML, CSS, JavaScript</dd></div>
+          </dl>
+        </div>
+        <div class="cb-text">
+          <p>A community website by our section about Sapao’s coastline, culture and visit planning. I researched the destination and built the frontend.</p>
+          <div class="cb-tags">
+            <a class="cb-tag" href="case-study/sapao-coast-extensions/index.html" aria-label="View case study: Sapao Coast">View case study <span aria-hidden="true">↗</span></a>
+            <a class="cb-tag" href="https://sapao-coast-three.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="View live: Sapao Coast (opens in a new tab)">View live <span aria-hidden="true">↗</span></a>
           </div>
-        </article>
+        </div>
+        <a class="cb-next" href="#case-rfid"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
+      </article>
 
-        <article class="project slide slide--pink project--flip" aria-labelledby="rfidTitle">
-          <a class="project__media" href="case-study/rfid-library-system/index.html" aria-label="View RFID Library System case study" data-reveal><span class="stamp stamp--wine">
+      <article class="cb-screen cb-case cb-case--flip cb-case--night" id="case-rfid" aria-labelledby="rfidTitle">
+        <div class="cb-bg" aria-hidden="true"></div>
+        <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
+        <div class="cb-laptop"><a class="cb-laptop__body" href="case-study/rfid-library-system/index.html" aria-label="View RFID Library System case study">
+          <span class="cb-laptop__lid"><span class="cb-laptop__view"><picture>
+            <source type="image/webp" srcset="images/rfid-library-admin-login-dark-800.webp 800w, images/rfid-library-admin-login-dark.webp 1599w" sizes="(max-width: 1000px) 112vw, 80vw">
             <img src="images/rfid-library-admin-login-dark.png" alt="RFID Library System administrator sign-in screen" width="1599" height="768" loading="lazy">
-            </span>
-          </a>
-          <div class="project__content" data-reveal>
-            <p class="tiny-label">Solo project · Designer &amp; Developer</p>
-            <h3 class="project__title display" id="rfidTitle">RFID Library System</h3>
-            <p class="project__description">A library system with RFID student check-ins, an admin dashboard, and a Visit Log for library attendance.</p>
-            <ul class="chips chips--wine" aria-label="Project tags"><li>Node.js</li><li>JavaScript</li><li>PostgreSQL</li></ul>
-            <div class="project__actions">
-              <a class="btn btn--wine" href="case-study/rfid-library-system/index.html">View Case Study <span aria-hidden="true">↗</span></a>
-              <a class="btn btn--outline" href="https://rfid-library-r38h.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="View RFID Library System live (opens in a new tab)">View Live <span aria-hidden="true">↗</span></a>
-            </div>
+          </picture></span></span>
+          <span class="cb-laptop__base"></span>
+        </a></div>
+        <div class="cb-info">
+          <h3 id="rfidTitle">RFID Library System</h3>
+          <svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg>
+          <dl class="cb-rows">
+            <div><dt>Role</dt><dd>Designer &amp; Developer</dd></div>
+            <div><dt>Type</dt><dd>Solo project</dd></div>
+            <div><dt>Tools</dt><dd>Node.js, JavaScript, PostgreSQL</dd></div>
+          </dl>
+        </div>
+        <div class="cb-text">
+          <p>A library system with RFID student check-ins, an admin dashboard, and a Visit Log for library attendance.</p>
+          <div class="cb-tags">
+            <a class="cb-tag" href="case-study/rfid-library-system/index.html" aria-label="View case study: RFID Library System">View case study <span aria-hidden="true">↗</span></a>
+            <a class="cb-tag" href="https://rfid-library-r38h.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="View live: RFID Library System (opens in a new tab)">View live <span aria-hidden="true">↗</span></a>
           </div>
-        </article>
+        </div>
+        <a class="cb-next" href="#case-forno"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
+      </article>
 
-        <article class="project slide slide--wine" aria-labelledby="fornoTitle">
-          <a class="project__media" href="https://www.figma.com/proto/YxTqlGAeZwGz8qzvYYt8fF/FORNO-%E2%80%94-Landing-Page-Recreation?node-id=13-24&amp;page-id=0%3A1&amp;starting-point-node-id=13%3A24&amp;show-proto-sidebar=1&amp;t=bsoVjqPBMMhDTRbO-1" target="_blank" rel="noopener noreferrer" aria-label="View FORNO prototype in Figma (opens in a new tab)" data-reveal><span class="wavy-frame wavy-frame--pink">
-            <img src="images/forno-preview.png" alt="FORNO pizza restaurant landing page featuring a wood-fired pizza, menu navigation, and ordering links" loading="lazy">
-            </span>
-          </a>
-          <div class="project__content" data-reveal>
-            <p class="tiny-label tiny-label--light">Solo concept · Figma recreation and prototype</p>
-            <h3 class="project__title display" id="fornoTitle">FORNO</h3>
-            <p class="project__description">A landing page design for a pizza restaurant with a clear menu showcase, appetizing visuals, and an easy path to ordering.</p>
-            <ul class="chips chips--pink" aria-label="Project tags"><li>Figma</li><li>Prototyping</li><li>Responsive UI</li></ul>
-            <div class="project__actions">
-              <a class="btn btn--cream" href="https://www.figma.com/proto/YxTqlGAeZwGz8qzvYYt8fF/FORNO-%E2%80%94-Landing-Page-Recreation?node-id=13-24&amp;page-id=0%3A1&amp;starting-point-node-id=13%3A24&amp;show-proto-sidebar=1&amp;t=bsoVjqPBMMhDTRbO-1" target="_blank" rel="noopener noreferrer">View Prototype <span aria-hidden="true">↗</span></a>
-            </div>
+      <article class="cb-screen cb-case cb-case--night" id="case-forno" aria-labelledby="fornoTitle">
+        <div class="cb-bg" aria-hidden="true"></div>
+        <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
+        <div class="cb-laptop"><a class="cb-laptop__body" href="https://www.figma.com/proto/YxTqlGAeZwGz8qzvYYt8fF/FORNO-%E2%80%94-Landing-Page-Recreation?node-id=13-24&amp;page-id=0%3A1&amp;starting-point-node-id=13%3A24&amp;show-proto-sidebar=1&amp;t=bsoVjqPBMMhDTRbO-1" target="_blank" rel="noopener noreferrer" aria-label="View FORNO prototype in Figma (opens in a new tab)">
+          <span class="cb-laptop__lid"><span class="cb-laptop__view"><picture>
+            <source type="image/webp" srcset="images/forno-preview-800.webp 800w, images/forno-preview.webp 1439w" sizes="(max-width: 1000px) 112vw, 80vw">
+            <img src="images/forno-preview.png" alt="FORNO pizza restaurant landing page featuring a wood-fired pizza, menu navigation, and ordering links" width="1439" height="811" loading="lazy">
+          </picture></span></span>
+          <span class="cb-laptop__base"></span>
+        </a></div>
+        <div class="cb-info">
+          <h3 id="fornoTitle">FORNO</h3>
+          <svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg>
+          <dl class="cb-rows">
+            <div><dt>Type</dt><dd>Solo concept</dd></div>
+            <div><dt>Work</dt><dd>Figma recreation and prototype</dd></div>
+            <div><dt>Skills</dt><dd>Figma, Prototyping, Responsive UI</dd></div>
+          </dl>
+        </div>
+        <div class="cb-text">
+          <p>A landing page design for a pizza restaurant with a clear menu showcase, appetizing visuals, and an easy path to ordering.</p>
+          <div class="cb-tags">
+            <a class="cb-tag" href="https://www.figma.com/proto/YxTqlGAeZwGz8qzvYYt8fF/FORNO-%E2%80%94-Landing-Page-Recreation?node-id=13-24&amp;page-id=0%3A1&amp;starting-point-node-id=13%3A24&amp;show-proto-sidebar=1&amp;t=bsoVjqPBMMhDTRbO-1" target="_blank" rel="noopener noreferrer" aria-label="View prototype: FORNO (opens in a new tab)">View prototype <span aria-hidden="true">↗</span></a>
           </div>
-        </article>
+        </div>
+        <a class="cb-next" href="#case-lumiere"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
+      </article>
 
-        <article class="project slide slide--pink project--flip" aria-labelledby="lumiereTitle">
-          <a class="project__media" style="--rot:-2deg" href="https://www.figma.com/proto/4oLGrxGaqoQOsZFDlot6K4/Lumi%C3%A8re---Oak-%E2%80%93-Furniture-Landing-Page--Copy---Copy-?node-id=3004-2751&amp;starting-point-node-id=3006%3A5966&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer" aria-label="View Lumière Oak prototype in Figma (opens in a new tab)" data-reveal><span class="polaroid">
-            <img src="images/lumiere-oak-preview.jpg" alt="Lumière and Oak furniture landing page with a warm living room scene, featured collection, and browsing navigation" loading="lazy">
-            <span class="polaroid__caption">calm &amp; cozy</span>
-            </span>
-          </a>
-          <div class="project__content" data-reveal>
-            <p class="tiny-label">Solo concept · Figma prototype</p>
-            <h3 class="project__title display" id="lumiereTitle">Lumière Oak</h3>
-            <p class="project__description">A furniture landing page with a warm, minimal look that highlights featured pieces and makes browsing feel calm and easy.</p>
-            <ul class="chips chips--wine" aria-label="Project tags"><li>Figma</li><li>Prototyping</li><li>Visual Hierarchy</li></ul>
-            <div class="project__actions">
-              <a class="btn btn--wine" href="https://www.figma.com/proto/4oLGrxGaqoQOsZFDlot6K4/Lumi%C3%A8re---Oak-%E2%80%93-Furniture-Landing-Page--Copy---Copy-?node-id=3004-2751&amp;starting-point-node-id=3006%3A5966&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer">View Prototype <span aria-hidden="true">↗</span></a>
-            </div>
+      <article class="cb-screen cb-case cb-case--flip" id="case-lumiere" aria-labelledby="lumiereTitle">
+        <div class="cb-bg" aria-hidden="true"></div>
+        <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
+        <div class="cb-laptop"><a class="cb-laptop__body" href="https://www.figma.com/proto/4oLGrxGaqoQOsZFDlot6K4/Lumi%C3%A8re---Oak-%E2%80%93-Furniture-Landing-Page--Copy---Copy-?node-id=3004-2751&amp;starting-point-node-id=3006%3A5966&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer" aria-label="View Lumière Oak prototype in Figma (opens in a new tab)">
+          <span class="cb-laptop__lid"><span class="cb-laptop__view"><picture>
+            <source type="image/webp" srcset="images/lumiere-oak-preview-800.webp 800w, images/lumiere-oak-preview.webp 1444w" sizes="(max-width: 1000px) 112vw, 80vw">
+            <img src="images/lumiere-oak-preview.jpg" alt="Lumière and Oak furniture landing page with a warm living room scene, featured collection, and browsing navigation" width="1444" height="918" loading="lazy">
+          </picture></span></span>
+          <span class="cb-laptop__base"></span>
+        </a></div>
+        <div class="cb-info">
+          <h3 id="lumiereTitle">Lumière Oak</h3>
+          <svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg>
+          <dl class="cb-rows">
+            <div><dt>Type</dt><dd>Solo concept</dd></div>
+            <div><dt>Work</dt><dd>Figma prototype</dd></div>
+            <div><dt>Skills</dt><dd>Figma, Prototyping, Visual Hierarchy</dd></div>
+          </dl>
+        </div>
+        <div class="cb-text">
+          <p>A furniture landing page with a warm, minimal look that highlights featured pieces and makes browsing feel calm and easy.</p>
+          <div class="cb-tags">
+            <a class="cb-tag" href="https://www.figma.com/proto/4oLGrxGaqoQOsZFDlot6K4/Lumi%C3%A8re---Oak-%E2%80%93-Furniture-Landing-Page--Copy---Copy-?node-id=3004-2751&amp;starting-point-node-id=3006%3A5966&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer" aria-label="View prototype: Lumière Oak (opens in a new tab)">View prototype <span aria-hidden="true">↗</span></a>
           </div>
-        </article>
-      </div>
+        </div>
+        <a class="cb-next" href="#about"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>about me</a>
+      </article>
     </section>
 
-    <aside class="interlude" aria-label="A note on design" data-reveal>
-      <p class="interlude__quote">Good design isn’t loud. <em>It simply</em> makes sense.</p>
-      <p class="interlude__sign">— a note to myself</p>
-    </aside>
+    <aside class="cb-quote" aria-label="A note on design" data-reveal><p>Good design isn’t loud. <em>It simply</em> makes sense.</p><p class="cb-note">— a note to myself</p></aside>
 
     <!-- ═════════ ABOUT ═════════ -->
-    <section class="slide slide--pink about" id="about" aria-labelledby="aboutTitle">
-      <div class="about__left">
-        <p class="script-note script-note--light" aria-hidden="true">a little about me</p>
-        <h2 class="display display--lg about__title" id="aboutTitle" data-reveal>About</h2>
-        <figure class="wavy-frame wavy-frame--pink about__quote" data-reveal>
-          <blockquote>
-            <p>“I design for the person on the <em>other side</em> of the screen.”</p>
-          </blockquote>
+    <section class="cb-sec cb-sky" id="about" aria-labelledby="aboutTitle"><div class="cb-wrap">
+      <p class="cb-note" aria-hidden="true">a little about me</p>
+      <h2 class="cb-h2" id="aboutTitle" data-reveal>About</h2>
+      <div class="cb-about">
+        <figure class="cb-about__card" data-reveal>
+          <img src="images/jin.webp" alt="" width="1254" height="1254" loading="lazy">
+          <blockquote><p>“I design for the person on the <em>other side</em> of the screen.”</p></blockquote>
         </figure>
-        <svg class="deco deco--heart about__heart" data-float="0.14" aria-hidden="true"><use href="#i-heart"/></svg>
-      </div>
-      <div class="about__right">
-        <div class="about__content" data-reveal>
-          <p class="about__text about__text--lead">I’m a BSIT student at Eastern Samar State University who designs interfaces and builds them. For my thesis, ESSU DocuFlow, our team built a document-request portal for the Graduate School. I designed it and also developed the backend, so my role there was UI/UX Designer &amp; <span style="white-space: nowrap">Full-Stack</span> Developer.</p>
-          <p class="about__text">Outside that, I’ve built E-Index and an RFID library system on my own, from Figma screens to a deployed backend and database. I care about interfaces that are easy to understand, and I’m looking for a team where I can keep doing both sides of the work.</p>
-        </div>
-        <div class="stamp stamp--wine about__badge" data-reveal>
-          <span class="about__badge-dot" aria-hidden="true"></span>
-          <span>Open to<br>opportunities</span>
+        <div class="cb-about__text" data-reveal>
+          <p>I’m a BSIT student at Eastern Samar State University who designs interfaces and builds them. For my thesis, ESSU DocuFlow, our team built a document-request portal for the Graduate School. I designed it and also developed the backend, so my role there was UI/UX Designer &amp; <span style="white-space: nowrap">Full-Stack</span> Developer.</p>
+          <p>Outside that, I’ve built E-Index and an RFID library system on my own, from Figma screens to a deployed backend and database. I care about interfaces that are easy to understand, and I’m looking for a team where I can keep doing both sides of the work.</p>
+          <span class="cb-open">Open to opportunities</span>
         </div>
       </div>
-    </section>
+    </div></section>
 
     <!-- ═════════ SKILLS ═════════ -->
-    <section class="slide slide--wine skills-slide" id="skills" aria-labelledby="skillsTitle">
-      <div class="section-head">
-        <p class="tiny-label tiny-label--light">What I work with</p>
-        <h2 class="display display--lg" id="skillsTitle" data-reveal>Skills <span class="amp">&amp;</span> Tools</h2>
-        <p class="section-head__serif" data-reveal>The toolkit behind <em>every</em> screen I make.</p>
+    <section class="cb-sec cb-sky" id="skills" aria-labelledby="skillsTitle"><div class="cb-wrap">
+      <p class="cb-label">What I work with</p>
+      <h2 class="cb-h2" id="skillsTitle" data-reveal>Skills &amp; Tools</h2>
+      <p class="cb-lead" data-reveal>The toolkit behind <em>every</em> screen I make.</p>
+      <div class="cb-skills">
+          <article data-reveal><h3>UI/UX Design</h3><ul class="cb-chips"><li>Figma</li><li>Wireframing</li><li>Prototyping</li><li>Visual hierarchy</li><li>Responsive UI design</li><li>Accessibility basics</li><li>WordPress</li><li>Framer</li></ul><span class="cb-note" aria-hidden="true">my happy place ♡</span></article>
+          <article data-reveal><h3>Frontend Development</h3><ul class="cb-chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Svelte</li><li>SvelteKit</li><li>Responsive layouts</li></ul></article>
+          <article data-reveal><h3>Backend &amp; Database</h3><ul class="cb-chips"><li>Node.js</li><li>MySQL</li><li>PostgreSQL</li></ul></article>
+          <article data-reveal><h3>Development Tools</h3><ul class="cb-chips"><li>VS Code</li><li>Git</li><li>GitHub</li><li>Chrome DevTools</li><li>Aiven</li><li>HeidiSQL</li><li>Vercel</li><li>Render</li><li>Netlify</li></ul></article>
       </div>
-      <div class="bento">
-        <article class="bento__card bento__card--uiux wavy-frame wavy-frame--pink" data-reveal>
-          <h3 class="bento__title">UI/UX Design</h3>
-          <ul class="chips chips--wine">
-            <li>Figma</li><li>Wireframing</li><li>Prototyping</li><li>Visual hierarchy</li>
-            <li>Responsive UI design</li><li>Accessibility basics</li><li>WordPress</li><li>Framer</li>
-          </ul>
-          <span class="script-note bento__note" aria-hidden="true">my happy place ♡</span>
-        </article>
-        <article class="bento__card bento__card--front stamp stamp--cream" data-reveal>
-          <h3 class="bento__title">Frontend Development</h3>
-          <ul class="chips chips--wine">
-            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Svelte</li><li>SvelteKit</li><li>Responsive layouts</li>
-          </ul>
-        </article>
-        <article class="bento__card bento__card--back checker" data-reveal>
-          <div class="bento__inner">
-            <h3 class="bento__title">Backend &amp; Database</h3>
-            <ul class="chips chips--wine">
-              <li>Node.js</li><li>MySQL</li><li>PostgreSQL</li>
-            </ul>
-          </div>
-        </article>
-        <article class="bento__card bento__card--tools" data-reveal>
-          <h3 class="bento__title">Development Tools</h3>
-          <ul class="chips chips--pink">
-            <li>VS Code</li><li>Git</li><li>GitHub</li><li>Chrome DevTools</li><li>Aiven</li><li>HeidiSQL</li><li>Vercel</li><li>Render</li><li>Netlify</li>
-          </ul>
-          <svg class="deco deco--sparkle bento__spark" aria-hidden="true"><use href="#i-sparkle"/></svg>
-        </article>
-      </div>
-    </section>
+    </div></section>
 
-    <aside class="interlude" aria-label="A note on design" data-reveal>
-      <p class="interlude__quote">Every pixel is a <em>small promise</em> to the person using it.</p>
-    </aside>
-
-    <aside class="interlude" aria-label="A note on design" data-reveal>
-      <p class="interlude__quote">Design slowly, <em>build</em> carefully, keep learning.</p>
-    </aside>
+    <aside class="cb-quote" aria-label="A note on design" data-reveal><p>Every pixel is a <em>small promise</em> to the person using it.</p></aside>
 
     <!-- ═════════ UI LAB ═════════ -->
-    <section class="slide slide--pink ui-lab" id="designs" aria-labelledby="designsTitle">
-      <div class="checker-strip" aria-hidden="true"></div>
-      <div class="section-head">
-        <p class="tiny-label">The creative playground</p>
-        <h2 class="display display--lg" id="designsTitle" data-reveal>UI Lab</h2>
-        <p class="section-head__serif" data-reveal>A hands-on collection of interface explorations. Move through the canvas to explore the screens.</p>
-      </div>
-      <div class="gallery-toolbar">
-        <p class="gallery-hint" id="galleryHint">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5a1.5 1.5 0 0 1 3 0V11h.5V5.5a1.5 1.5 0 0 1 3 0V11h.5V7.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1.1a5 5 0 0 1-3.54-1.46l-3.3-3.3a1.5 1.5 0 0 1 2.12-2.12L8 14.5V3.5Z"/></svg>
-          Drag to explore
-        </p>
-        <button class="btn btn--wine btn--sm gallery-reset" id="galleryReset" type="button" aria-label="Reset gallery view">Reset view</button>
-      </div>
-      <div class="gallery-viewport" id="designsViewport" role="region" aria-label="Interactive gallery of UI designs. Drag to explore or use the arrow keys to pan." tabindex="0">
-        <div class="gallery-canvas" id="designsCanvas">
-          <div class="gallery-item"><img src="images/Figma_vHf0NmMBtn.png" alt="Sapao coastal resort booking homepage" draggable="false" loading="eager"><p class="gallery-item__label">Concept design</p></div>
-          <div class="gallery-item"><img src="images/Figma_vuabxHx0k0.png" alt="Flexora running shoe ecommerce landing page" draggable="false" loading="eager"><p class="gallery-item__label">Concept design</p></div>
-          <div class="gallery-item"><img src="images/Figma_eh9LZPJ6OR.png" alt="BurgerLicious restaurant homepage" draggable="false" loading="eager"><p class="gallery-item__label">Concept design</p></div>
-          <div class="gallery-item"><img src="images/Figma_L2gCeynd5e.png" alt="Pixie no-code platform landing page" draggable="false" loading="eager"><p class="gallery-item__label">Concept design</p></div>
-          <div class="gallery-item"><img src="images/Figma_mBbw5T55Rb.png" alt="PawHaven dog care website homepage" draggable="false" loading="lazy"><p class="gallery-item__label">Concept design</p></div>
-          <div class="gallery-item"><img src="images/Figma_oTnaq7xOkR.png" alt="PawHaven dog adoption landing page" draggable="false" loading="lazy"><p class="gallery-item__label">Concept design</p></div>
-          <div class="gallery-item"><img src="images/Figma_t7sPDhZRsa.png" alt="Nomiro botanical skincare storefront" draggable="false" loading="lazy"><p class="gallery-item__label">Concept design</p></div>
-          <div class="gallery-item"><img src="images/s10.jpg" alt="JS Cafe coffee shop homepage" draggable="false" loading="lazy"><p class="gallery-item__label">Concept design</p></div>
-          <div class="gallery-item"><img src="images/Figma_GqkzbRV4y0.png" alt="Commona community onboarding experience" draggable="false" loading="lazy"><p class="gallery-item__label">Concept design</p></div>
+    <section class="cb-sec cb-sky" id="designs" aria-labelledby="designsTitle">
+      <div class="cb-lab-head">
+        <div>
+          <p class="cb-label">The creative playground</p>
+          <h2 class="cb-h2" id="designsTitle" data-reveal>UI Lab</h2>
+          <p class="cb-lead" data-reveal>A hands-on collection of interface explorations.</p>
         </div>
+        <div class="cb-arrows"><button class="cb-round" type="button" data-lab="-1" aria-label="Scroll the gallery back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button class="cb-round" type="button" data-lab="1" aria-label="Scroll the gallery forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
       </div>
-      <p class="gallery-keyboard-help">Focus the gallery and use arrow keys to pan. Press Home to reset.</p>
+      <ul class="cb-lab" tabindex="0" aria-label="UI designs. Scroll sideways to explore.">
+        <li><button type="button" data-lightbox data-src="images/Figma_vHf0NmMBtn.webp" data-alt="Sapao coastal resort booking homepage" aria-label="Enlarge: Sapao coastal resort booking homepage"><img src="images/Figma_vHf0NmMBtn-800.webp" alt="Sapao coastal resort booking homepage" width="1081" height="768" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/Figma_vuabxHx0k0.webp" data-alt="Flexora running shoe ecommerce landing page" aria-label="Enlarge: Flexora running shoe ecommerce landing page"><img src="images/Figma_vuabxHx0k0-800.webp" alt="Flexora running shoe ecommerce landing page" width="1229" height="768" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/Figma_eh9LZPJ6OR.webp" data-alt="BurgerLicious restaurant homepage" aria-label="Enlarge: BurgerLicious restaurant homepage"><img src="images/Figma_eh9LZPJ6OR-800.webp" alt="BurgerLicious restaurant homepage" width="1067" height="768" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/Figma_L2gCeynd5e.webp" data-alt="Pixie no-code platform landing page" aria-label="Enlarge: Pixie no-code platform landing page"><img src="images/Figma_L2gCeynd5e-800.webp" alt="Pixie no-code platform landing page" width="1082" height="768" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/Figma_mBbw5T55Rb.webp" data-alt="PawHaven dog care website homepage" aria-label="Enlarge: PawHaven dog care website homepage"><img src="images/Figma_mBbw5T55Rb-800.webp" alt="PawHaven dog care website homepage" width="719" height="510" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/Figma_oTnaq7xOkR.webp" data-alt="PawHaven dog adoption landing page" aria-label="Enlarge: PawHaven dog adoption landing page"><img src="images/Figma_oTnaq7xOkR-800.webp" alt="PawHaven dog adoption landing page" width="1007" height="644" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/Figma_t7sPDhZRsa.webp" data-alt="Nomiro botanical skincare storefront" aria-label="Enlarge: Nomiro botanical skincare storefront"><img src="images/Figma_t7sPDhZRsa-800.webp" alt="Nomiro botanical skincare storefront" width="1348" height="875" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/s10.webp" data-alt="JS Cafe coffee shop homepage" aria-label="Enlarge: JS Cafe coffee shop homepage"><img src="images/s10-800.webp" alt="JS Cafe coffee shop homepage" width="798" height="806" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/Figma_GqkzbRV4y0.webp" data-alt="Commona community onboarding experience" aria-label="Enlarge: Commona community onboarding experience"><img src="images/Figma_GqkzbRV4y0-800.webp" alt="Commona community onboarding experience" width="719" height="449" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
+      </ul>
+      <p class="cb-hint">Scroll sideways to explore. Select a screen to enlarge it.</p>
     </section>
+
+    <aside class="cb-quote" aria-label="A note on design" data-reveal><p>Design slowly, <em>build</em> carefully, keep learning.</p></aside>
 
     <!-- ═════════ PROCESS ═════════ -->
-    <section class="process" id="process" aria-labelledby="processTitle">
-      <div class="section-head section-head--page">
-        <p class="tiny-label">How I approach a project</p>
-        <h2 class="display display--xl" id="processTitle" data-reveal>Design &amp; Development Process</h2>
-        <p class="section-head__serif" data-reveal>A flexible framework I adapt to the scope and needs of each project.</p>
-      </div>
-      <ol class="process-list">
-        <li class="stamp stamp--wine" data-reveal><span class="process__number" aria-hidden="true">01</span><h3>Understand</h3><p>I start with who uses it: students, staff, teachers or admins.</p></li>
-        <li class="stamp stamp--pink" data-reveal><span class="process__number" aria-hidden="true">02</span><h3>Plan</h3><p>I map the flows and the data before drawing screens.</p></li>
-        <li class="stamp stamp--wine" data-reveal><span class="process__number" aria-hidden="true">03</span><h3>Design</h3><p>I design in Figma with a shared set of components.</p></li>
-        <li class="stamp stamp--pink" data-reveal><span class="process__number" aria-hidden="true">04</span><h3>Develop</h3><p>I build the frontend, backend and database.</p></li>
-        <li class="stamp stamp--wine" data-reveal><span class="process__number" aria-hidden="true">05</span><h3>Improve</h3><p>I test the live build and fix what’s confusing.</p></li>
+    <section class="cb-sec" id="process" aria-labelledby="processTitle"><div class="cb-wrap">
+      <p class="cb-label">How I approach a project</p>
+      <h2 class="cb-h2" id="processTitle" data-reveal>Design &amp; Development Process</h2>
+      <p class="cb-lead" data-reveal>A flexible framework I adapt to the scope and needs of each project.</p>
+      <ol class="cb-steps">
+          <li data-reveal><span class="cb-steps__n" aria-hidden="true">01</span><h3>Understand</h3><p>I start with who uses it: students, staff, teachers or admins.</p></li>
+          <li data-reveal><span class="cb-steps__n" aria-hidden="true">02</span><h3>Plan</h3><p>I map the flows and the data before drawing screens.</p></li>
+          <li data-reveal><span class="cb-steps__n" aria-hidden="true">03</span><h3>Design</h3><p>I design in Figma with a shared set of components.</p></li>
+          <li data-reveal><span class="cb-steps__n" aria-hidden="true">04</span><h3>Develop</h3><p>I build the frontend, backend and database.</p></li>
+          <li data-reveal><span class="cb-steps__n" aria-hidden="true">05</span><h3>Improve</h3><p>I test the live build and fix what’s confusing.</p></li>
       </ol>
-    </section>
+    </div></section>
 
     <!-- ═════════ CONTACT ═════════ -->
-    <section class="slide slide--wine contact edge-wave-top" id="contact" aria-labelledby="contactTitle">
-      <div class="contact__copy">
-        <p class="contact__availability"><span aria-hidden="true"></span>Open to opportunities</p>
-        <h2 class="display display--xxl contact__title" id="contactTitle" data-reveal>Have a project in mind? <span class="contact__title-accent">Let’s make it happen.</span></h2>
-        <p class="contact__serif" data-reveal>Open to internships and junior roles in UI/UX design and frontend development.</p>
-      </div>
-      <div class="contact__actions" data-reveal>
-        <a class="btn btn--cream btn--lg" href="mailto:jinkysuson09@gmail.com">
-          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h16.5v12.5H3.75zM4.5 6.5l7.5 6 7.5-6"/></svg>
-          Email me
-        </a>
-        <a class="btn btn--outline-light btn--lg" href="https://wa.me/639855162530" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in a new tab)">
-          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/></svg>
-          WhatsApp
-        </a>
+    <section class="cb-sec cb-sky" id="contact" aria-labelledby="contactTitle"><div class="cb-wrap">
+      <p class="cb-open">Open to opportunities</p>
+      <h2 class="cb-talk" id="contactTitle" data-reveal>Let’s talk</h2>
+      <p class="cb-contact__line" data-reveal>Have a project in mind? <em>Let’s make it happen.</em></p>
+      <p class="cb-lead" data-reveal>Open to internships and junior roles in UI/UX design and frontend development.</p>
+      <div class="cb-contact__actions">
+        <a class="cb-tag" href="mailto:jinkysuson09@gmail.com"><svg class="cb-tag__i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 5.75h16.5v12.5H3.75zM4.5 6.5l7.5 6 7.5-6"/></svg>Email me</a>
+        <a class="cb-tag" href="https://wa.me/639855162530" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (opens in a new tab)"><svg class="cb-tag__i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4.1A8 8 0 1 1 20 11.6Z"/></svg>WhatsApp</a>
         <div class="resume-dd" data-resume-dropdown>
-          <button class="btn btn--pink btn--lg resume-dd__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="resumeMenu">
-            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.75v11.5m-4.25-4.25L12 15.75l4.25-4.75M4.75 17v3.25h14.5V17"/></svg>
+          <button class="cb-tag resume-dd__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="resumeMenu">
+            <svg class="cb-tag__i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.75v11.5m-4.25-4.25L12 15.75l4.25-4.75M4.75 17v3.25h14.5V17"/></svg>
             Download CV
-            <svg class="resume-dd__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+            <svg class="cb-tag__i resume-dd__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
           </button>
           <ul class="resume-dd__panel" id="resumeMenu" hidden>
             <li><a class="resume-dd__item" href="assets/UI-UX-Designer-CV.pdf" download="Jinky-Suson-UI-UX-Designer-Resume.pdf">
-              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.75v11.5m-4.25-4.25L12 15.75l4.25-4.75M4.75 17v3.25h14.5V17"/></svg>
+              <svg class="cb-tag__i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.75v11.5m-4.25-4.25L12 15.75l4.25-4.75M4.75 17v3.25h14.5V17"/></svg>
               <span>UI/UX Designer CV <small>PDF</small></span>
             </a></li>
             <li><a class="resume-dd__item" href="assets/Frontend-Developer-CV.pdf" download="Jinky-Suson-Frontend-Developer-Resume.pdf">
-              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.75v11.5m-4.25-4.25L12 15.75l4.25-4.75M4.75 17v3.25h14.5V17"/></svg>
+              <svg class="cb-tag__i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.75v11.5m-4.25-4.25L12 15.75l4.25-4.75M4.75 17v3.25h14.5V17"/></svg>
               <span>Frontend Developer CV <small>PDF</small></span>
             </a></li>
           </ul>
         </div>
       </div>
-      <svg class="deco deco--heart contact__heart" data-float="0.16" aria-hidden="true"><use href="#i-heart"/></svg>
-      <div class="contact__sky">
-        <div class="chute" data-reveal><div class="chute__sway"><div class="chute__bob">
-          <svg class="chute__art" viewBox="0 0 240 284" aria-hidden="true">
-            <path d="M12 112 120 236M48 112 120 236M84 112 120 236M156 112 120 236M192 112 120 236M228 112 120 236" stroke="#FFF0F4" stroke-width="2"/>
-            <g stroke="#6E0F2C" stroke-width="2" stroke-linejoin="round">
-              <path fill="#FFF0F4" d="M12 112A108 100 0 0 1 228 112a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0z"/>
-              <path fill="#F7B9CB" d="M12 112A108 100 0 0 1 120 12A72 100 0 0 0 48 112a9 9 0 0 1-18 0a9 9 0 0 1-18 0zM84 112A36 100 0 0 1 120 12V112a9 9 0 0 1-18 0a9 9 0 0 1-18 0zM156 112A36 100 0 0 0 120 12A72 100 0 0 1 192 112a9 9 0 0 1-18 0a9 9 0 0 1-18 0z"/>
-            </g>
-          </svg>
-          <button class="chute__env" type="button" aria-label="Open the letter" aria-expanded="false" aria-controls="letter">
-            <span class="chute__hint" aria-hidden="true">open me <svg viewBox="0 0 40 24"><path d="M3 6c11-3 22 0 29 12"/><path d="m25.5 15.6 6.9 3.2 1.4-7.4"/></svg></span>
-            <svg viewBox="88 232 68 56" aria-hidden="true"><g transform="rotate(-6 120 236)" stroke="#6E0F2C" stroke-width="2" stroke-linejoin="round">
-              <path d="M120 236v6" stroke="#FFF0F4"/>
-              <rect x="92" y="242" width="56" height="38" rx="3" fill="#FFF0F4"/>
-              <path class="env__flap" d="M92 242h56l-28 22z" fill="#FFF0F4"/>
-              <path class="env__seal" fill="#F7B9CB" d="M120 271c-6-4-9-7-9-10a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c0 3-3 6-9 10z"/>
-            </g></svg>
-          </button>
-        </div></div></div>
-      </div>
-      <div class="letter" id="letter" role="dialog" aria-labelledby="letterTitle" hidden>
-        <button class="letter__close" type="button" aria-label="Close the letter"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg></button>
-        <h3 class="letter__title letter__line" id="letterTitle" style="--i:0">Dear future teammate,</h3>
-        <p class="letter__line" style="--i:1">Thanks for scrolling all the way down. I’m Jinky, a UI/UX designer and frontend developer who likes interfaces that feel clear and kind. If you have an internship or junior role in mind, I’d love to hear about it.</p>
-        <p class="letter__sign letter__line" style="--i:2">— Jinky ♡</p>
-        <p class="letter__ps letter__line" style="--i:3">P.S. Milky says hi. Orange is pretending not to care.</p>
-      </div>
-    </section>
+    </div></section>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer__inner">
-      <p class="site-footer__sign" aria-hidden="true">thanks for stopping by ♡</p>
       <p>© 2026 Jinky Suson</p>
-      <div class="site-footer__links">
-        <a href="#intro" class="btn btn--sm btn--outline-page">Back to top ↑</a>
-      </div>
+      <p class="site-footer__sign" aria-hidden="true">thanks for stopping by ♡</p>
+      <a href="#intro" class="btn">Back to top ↑</a>
     </div>
   </footer>
 
-  <!-- Required by script.js (the UI Lab gallery logic lives inside its lightbox block) -->
+  <!-- UI Lab image viewer (script.js) -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <div class="lightbox__backdrop"></div>
     <div class="lightbox__dialog" role="dialog" aria-modal="true" aria-label="Image preview">
@@ -428,7 +391,6 @@
   </div>
 
   <script src="script.js"></script>
-  <script src="home.js" defer></script>
   <script src="pixel-dog.js" defer></script>
   <script src="cobalt.js" defer></script>
 </body>

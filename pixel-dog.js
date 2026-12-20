@@ -5,7 +5,7 @@ const btt = footer && footer.querySelector('a.btn[href^="#"]');
 if (!footer || footer.querySelector('.pd-lane')) return;
 
 // --- Pixel art
-const COL = { o: '#6E0F2C', c: '#FFF0F4', p: '#F7B9CB', r: '#8B1538', g: '#F2A154', d: '#D9822B' };
+const COL = { o: '#071A3A', c: '#FFFFFF', p: '#9CC0EA', r: '#1E5CA8', g: '#F2A154', d: '#D9822B' };
 const BLANK = '.'.repeat(18);
 const m = (s) => s.split(' ').map((r) => r.padEnd(18, '.'));
 const edit = (map, ...lists) => {
@@ -153,7 +153,7 @@ const DUETS = [
   [['M', 'Orange! my human designs the frontend.'], ['O', 'mine builds the whole stack.'], ['M', 'design + code...'],
     ['O', '...that’s a match.'], ['M', 'meant to be 🐾'], ['O', 'meow. (merged.)']],
   [['M', 'do you think they’d get along?'], ['O', 'they’d debug each other’s hearts'], ['M', 'awww'], ['O', 'don’t tell him I said that']],
-  [['O', 'your human has great taste in pink'], ['M', 'your human has great taste in pets'], ['O', 'obviously'],
+  [['O', 'your human has great taste in blue'], ['M', 'your human has great taste in pets'], ['O', 'obviously'],
     ['M', 'sit with me?'], ['O', '...fine.']],
   [['M', 'Jinky designs it'], ['O', 'he ships it'], ['M', 'we should introduce them'], ['O', 'already working on it']],
   [['O', 'my human codes all night'], ['M', 'mine too, plus pixels'], ['O', 'should we set up a pull request?'],
