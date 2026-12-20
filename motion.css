@@ -122,6 +122,15 @@
 @keyframes m-word { to { transform: translateY(40vh); } } /* 0.6x of the scroll speed */
 @keyframes m-cobalt { to { opacity: 1; } }
 
+/* ---------- Skills: each card writes itself (motion.js) ----------
+   .is-unwritten is added by the script and taken away when the card is done, so without it everything simply shows. */
+.is-unwritten :is(.cb-card__title, .cb-ink, .cb-note) { clip-path: inset(0 100% 0 0); }
+.is-unwritten :is(.cb-squiggle, small) { opacity: 0; }
+.is-unwritten .cb-list li { position: relative; border-bottom-color: transparent; }
+.is-unwritten .cb-list li::after { content: ""; position: absolute; inset: auto 0 -1.5px; border-bottom: 1.5px dotted #7d8ca5; transform: scaleX(0); transform-origin: 0 50%; }
+.cb-ink__heart { display: inline-block; }
+.cb-caret { position: absolute; top: 50%; left: 0; width: 2px; height: 1em; margin-top: -0.5em; background: #1e5ca8; opacity: 0; pointer-events: none; }
+
 /* Pause the endless ones when their screen is off view or the tab is hidden */
 :is(.is-off, html.is-hidden) :is(.cb-badge, .cb-next svg), :is(.is-off.cb-case--night, html.is-hidden .cb-case--night) .cb-bg::after { animation-play-state: paused !important; }
 

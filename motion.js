@@ -2,6 +2,7 @@
    Web Animations, IntersectionObserver and View Transitions only, no library. */
 (() => {
   const root = document.documentElement;
+  if (!('IntersectionObserver' in window)) { root.classList.remove('js'); return; } // nothing could reveal the content, so never hide it
   const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const full = matchMedia('(min-width: 1001px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
@@ -27,12 +28,13 @@
   if (document.readyState === 'complete') preload(); else addEventListener('load', preload);
 
   /* ---------- Entrances ---------- */
+  const waves = (box) => { // length of a squiggle's 16 waves in screen pixels
+    const w = box.clientWidth * 0.06, h = box.clientHeight * 0.375;
+    return Math.ceil(16 * w * (1 + 2.667 * (h / w) ** 2) * 1.04);
+  };
   const enter = (screen) => {
     const line = $('.cb-squiggle path', screen);
-    if (line && full.matches) { // length of the 16 waves in screen pixels
-      const box = line.ownerSVGElement, w = box.clientWidth * 0.06, h = box.clientHeight * 0.375;
-      line.style.setProperty('--len', `${Math.ceil(16 * w * (1 + 2.667 * (h / w) ** 2) * 1.04)}px`);
-    }
+    if (line && full.matches) line.style.setProperty('--len', `${waves(line.ownerSVGElement)}px`);
     screen.classList.add('is-in');
   };
   once(screens, enter, '0px 0px -25% 0px');
@@ -78,6 +80,96 @@
       [{ clipPath: 'inset(-5% -5% 105% -5%)', transform: 'translateY(45%)' }, { clipPath: 'inset(-5% -5% -12% -5%)', transform: 'none' }],
       { duration: 650, delay: i * 110, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' }).finished));
     title.textContent = text;
+  }
+
+  /* ---------- Skills: each card writes itself, once ----------
+     The text is always in the page; only clip-path, transform and opacity (and the squiggle's dash) move over it. */
+  const skills = reduce.matches ? [] : $$('#skills .cb-card');
+  if (skills.length) {
+    const TITLE = 450, WAVE = 400, NOTE = 900, LIMIT = 4000, FASTEST = 22; // ms; FASTEST = least time per character
+    const state = new Map(), queue = []; // state: undefined > 'waiting' > { stop } > 'done'
+    let busy = 0, last = -Infinity;
+
+    skills.forEach((card) => {
+      $$('.cb-list li', card).forEach((li) => { // the row's own text gets a box to clip; the tag stays beside it
+        const ink = document.createElement('span');
+        ink.className = 'cb-ink'; ink.textContent = li.firstChild.textContent.trim();
+        li.firstChild.replaceWith(ink, ' ');
+      });
+      const note = $('.cb-note', card), at = note ? note.textContent.indexOf('♡') : -1;
+      if (at > -1) {
+        const heart = document.createElement('span');
+        heart.className = 'cb-ink__heart'; heart.textContent = '♡';
+        note.replaceChildren(note.textContent.slice(0, at), heart);
+      }
+      card.classList.add('is-unwritten');
+      card.addEventListener('click', () => finish(card));
+    });
+
+    function finish(card) {
+      const s = state.get(card);
+      if (!s || s === 'done') return;
+      state.set(card, 'done');
+      card.classList.remove('is-unwritten');
+      if (s === 'waiting') { queue.splice(queue.indexOf(card), 1); return; }
+      s.stop(); busy--;
+      if (queue.length && !busy) write(queue.shift(), 0);
+    }
+
+    function write(card, wait) {
+      const run = [], carets = [];
+      const play = (el, frames, duration, delay, easing = 'linear', more) => { run.push(el.animate(frames, { duration, delay: wait + delay, easing, fill: 'both', ...more })); };
+      const rows = $$('.cb-list li', card).map((li) => ({ li, ink: $('.cb-ink', li), tag: $('small', li) }));
+      const sizes = rows.map(({ ink }) => ({ n: ink.textContent.length, w: ink.getBoundingClientRect().width })); // read first, then write
+      const box = $('.cb-squiggle', card), path = $('path', box), len = waves(box), note = $('.cb-note', card);
+
+      // Speed: shorten characters and pauses together, then only the pauses, so the card stays near the limit
+      const chars = sizes.reduce((a, s) => a + s.n, 0), gaps = rows.length - 1, room = LIMIT - TITLE - WAVE - (note ? NOTE : 0);
+      let each = full.matches ? 35 : 25, pause = 120;
+      const k = room / (chars * each + gaps * pause);
+      if (k < 1) { each = Math.max(FASTEST, each * k); pause = Math.max(0, Math.min(pause, (room - chars * each) / gaps)); }
+
+      play($('.cb-card__title', card), [{ clipPath: 'inset(-5% 100% -5% -2%)' }, { clipPath: 'inset(-5% -2% -5% -2%)' }], TITLE, 0, 'ease-in-out');
+      play(box, [{ opacity: 1 }, { opacity: 1 }], 1, TITLE, 'linear', { fill: 'forwards' });
+      path.style.strokeDasharray = `${len}px`;
+      play(path, [{ strokeDashoffset: `${len}px` }, { strokeDashoffset: '0px' }], WAVE, TITLE, 'ease-out');
+
+      let t = TITLE + WAVE;
+      rows.forEach(({ li, ink, tag }, i) => {
+        const { n, w } = sizes[i], time = n * each, caret = document.createElement('span');
+        caret.className = 'cb-caret'; caret.setAttribute('aria-hidden', 'true');
+        li.append(caret); carets.push(caret);
+        play(ink, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], time, t, `steps(${n})`);
+        // no outline is drawn: a changing outlineOffset makes the browser paint the caret in step with the text, or it runs a letter ahead
+        play(caret, [{ transform: 'translateX(0)', outlineOffset: '0px' }, { transform: `translateX(${w}px)`, outlineOffset: '1px' }], time, t, `steps(${n})`);
+        play(caret, [{ opacity: 1 }, { opacity: 1, offset: time / (time + 150) }, { opacity: 0 }], time + 150, t, 'linear', { fill: 'forwards' });
+        t += time;
+        play(li, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 250, t, 'ease-out', { pseudoElement: '::after' });
+        if (tag) play(tag, [{ opacity: 0, transform: 'scale(0.8)' }, { opacity: 1, transform: 'none' }], 200, t, 'cubic-bezier(0.34, 1.56, 0.64, 1)');
+        if (i < gaps) t += pause;
+      });
+      if (note) {
+        play(note, [{ clipPath: 'inset(-20% 100% -20% -4%)' }, { clipPath: 'inset(-20% -8% -20% -4%)' }], NOTE, t, 'ease-in-out');
+        play($('.cb-ink__heart', note), [{ transform: 'scale(0.6)' }, { transform: 'scale(1.3)', offset: 0.6 }, { transform: 'none' }], 260, t + NOTE - 160, 'ease-out');
+      }
+      busy++;
+      state.set(card, { stop() { run.forEach((a) => a.cancel()); carets.forEach((c) => c.remove()); path.style.strokeDasharray = ''; } });
+      Promise.all(run.map((a) => a.finished)).then(() => finish(card), () => {}); // cancelled = already finished early
+    }
+
+    const seen = new IntersectionObserver((es) => es.forEach(({ target: card, isIntersecting, intersectionRatio }) => {
+      const s = state.get(card);
+      if (!s && isIntersecting && intersectionRatio > 0.345) {
+        if (reduce.matches) { state.set(card, 'waiting'); queue.push(card); finish(card); }
+        else if (full.matches) { // side by side: all together, 200ms apart
+          const now = performance.now(), start = Math.max(now, last + 200);
+          last = start; write(card, start - now);
+        } else if (busy) { state.set(card, 'waiting'); queue.push(card); } // phones and tablets: one at a time
+        else write(card, 0);
+      } else if (s && !isIntersecting) finish(card); // scrolled away
+      if (state.get(card) === 'done') seen.unobserve(card);
+    }), { threshold: [0, 0.35] });
+    skills.forEach((card) => seen.observe(card));
   }
 
   /* ---------- Desktop: cursor tilt, gradient parallax ---------- */
