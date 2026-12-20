@@ -1,5 +1,5 @@
 /* Case-study template script (shared by all four case studies).
-   Theme, nav: ../../script.js.  Reveals + parallax: ../../home.js.
+   Theme, nav: ../../script.js.  Menu, reveals: ../../cobalt.js.
    This file: the screenshot viewer (lightbox) with keyboard support. */
 (() => {
   const box = document.getElementById('csLightbox');
