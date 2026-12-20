@@ -74,18 +74,7 @@
 .hero__card dl div { display: flex; justify-content: space-between; gap: 12px; padding: 0.5em 0; border-top: 1px solid rgba(110, 15, 44, 0.35); }
 .hero__card dd { margin: 0; text-align: right; text-wrap: balance; }
 
-/* ---------- Small tags and the script tag ---------- */
-.hero__tag {
-  position: absolute; top: 82px; z-index: 5;
-  display: inline-flex; align-items: center; min-height: 32px; padding: 0 13px;
-  border: 1px solid var(--wine-2); border-radius: 4px;
-  background: var(--cream); color: var(--wine-2);
-  font: 700 0.9rem/1 var(--h-sans); letter-spacing: -0.02em; text-decoration: none; white-space: nowrap;
-}
-.hero__tag::after { content: ""; position: absolute; inset: -6px 0; } /* 44px tap area */
-.hero__tag--l { left: 17%; }
-.hero__tag--r { right: var(--gutter); }
-.hero__tag:hover { background: var(--wine-2); color: var(--cream); }
+/* ---------- Script tag ---------- */
 .hero__script {
   position: absolute; top: calc(var(--hh) * 0.46 + var(--fs) * 0.31); right: 2.6%; z-index: 5;
   margin: 0; padding: 0.08em 0.1em; color: var(--cream);
@@ -113,13 +102,12 @@
   .hero { --hh: max(560px, min(100svh, 84vw)); }
   .lead { grid-template-columns: 1fr; row-gap: 22px; }
 }
-@media (max-width: 640px) { .hero { margin-top: -92px; } .hero__tag { top: 78px; } }
+@media (max-width: 640px) { .hero { margin-top: -92px; } }
 /* Phones: JINKY over SUSON. The portrait is smaller, or it would hide most of both words */
 @media (max-width: 599px) {
   .hero { --hh: clamp(680px, 100svh, 205vw); --fs: min(36vw, var(--hh) * 0.17); --mid: 0.9635em; --head: 0.42; --bw: 190px; --hang: 105px; --drop: 120px; }
   .hero__w { display: block; margin: 0 0 0 0.01em; }
   .hero__w + .hero__w { margin-top: -0.06em; }
-  .hero__tag--l { left: 124px; } /* beside the strap, not under it */
   .hero__script { top: calc(var(--hh) * 0.46 + var(--fs) * 0.76); right: 2.5%; width: min-content; font-size: clamp(1.45rem, 7vw, 2.2rem); line-height: 0.9; text-align: right; white-space: normal; } /* two lines, clear of the face */
   .hero__card { grid-template-columns: 1fr 46px; gap: 6px; padding: 13px 10px 7px; }
   .hero__card dl div { padding: 0; border: 0; }
@@ -128,12 +116,10 @@
 }
 
 /* ---------- Motion. hero.js adds .is-in once the photo is chosen and the intro letter has left ---------- */
-html.js .hero:not(.is-in) :is(.hero__l i, .hero__person img, .hero__shot, .hero__tag, .hero__badge, .hero__script) { opacity: 0; }
+html.js .hero:not(.is-in) :is(.hero__l i, .hero__person img, .hero__shot, .hero__badge, .hero__script) { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .hero.is-in .hero__l i { animation: hero-letter 0.7s var(--ease-out) calc(var(--i) * 60ms) backwards; }
   .hero.is-in :is(.hero__person img, .hero__shot) { animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.9s backwards; }
-  .hero.is-in .hero__tag { animation: hero-drop 0.45s var(--ease-out) 1.6s backwards; }
-  .hero.is-in .hero__tag--r { animation-delay: 1.68s; }
   .hero.is-in .hero__badge { animation: hero-swing 1.9s ease-in-out 1.9s backwards; }
   .hero.is-in .hero__sway { animation: hero-sway 4s ease-in-out 3.8s infinite; }
   .hero.is-in .hero__script { animation: hero-write 0.5s ease-in-out 2.4s backwards; }
@@ -141,7 +127,6 @@ html.js .hero:not(.is-in) :is(.hero__l i, .hero__person img, .hero__shot, .hero_
 }
 @keyframes hero-letter { from { transform: translateY(105%); } }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(8%); } }
-@keyframes hero-drop { from { opacity: 0; transform: translateY(-26px); } }
 @keyframes hero-swing {
   0% { opacity: 0; transform: translateY(-30%) rotate(13deg); }
   14% { opacity: 1; }
@@ -151,5 +136,5 @@ html.js .hero:not(.is-in) :is(.hero__l i, .hero__person img, .hero__shot, .hero_
 @keyframes hero-write { from { clip-path: inset(-30% 100% -30% -5%); } to { clip-path: inset(-30% -5%); } }
 @keyframes hero-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { /* beats the page-wide "no animation" rule in home.css */
-  .hero.is-in :is(.hero__l i, .hero__person img, .hero__shot, .hero__tag, .hero__badge, .hero__script) { animation: hero-fade 150ms linear !important; }
+  .hero.is-in :is(.hero__l i, .hero__person img, .hero__shot, .hero__badge, .hero__script) { animation: hero-fade 150ms linear !important; }
 }
