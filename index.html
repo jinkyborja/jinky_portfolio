@@ -54,7 +54,7 @@
   <main class="page" id="main-content">
 
     <!-- ═════════ HERO ═════════ -->
-    <section class="cb-screen cb-hero cb-flow" id="intro" aria-label="Jinky Suson">
+    <section class="cb-screen cb-hero" id="intro" aria-label="Jinky Suson">
       <div class="cb-bg" aria-hidden="true"></div>
       <p class="cb-word">JINKY SUSON</p>
       <p class="cb-script">ui/ux + frontend</p>
@@ -88,7 +88,7 @@
     </section>
 
     <!-- ═════════ INTRO ═════════ -->
-    <section class="cb-sec cb-hello cb-flow" aria-labelledby="heroTitle">
+    <section class="cb-sec cb-hello" aria-labelledby="heroTitle">
       <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
       <div class="cb-wrap cb-hello__grid">
         <h1 id="heroTitle" tabindex="-1" data-reveal>I design the interface, then build the system behind it.</h1>
@@ -104,7 +104,7 @@
 
     <!-- ═════════ PROJECTS ═════════ -->
     <section class="projects" id="projects" aria-labelledby="projectsTitle">
-      <div class="cb-sec cb-work-head"><div class="cb-wrap">
+      <div class="cb-sec cb-work-head"><p class="cb-brand" aria-hidden="true">JINKY SUSON</p><div class="cb-wrap">
         <span class="cb-note" aria-hidden="true">scroll ↓</span>
         <p class="cb-label">Selected work <sup aria-hidden="true">™</sup></p>
         <h2 class="cb-h2" id="projectsTitle" data-reveal>Featured Projects</h2>
@@ -290,10 +290,10 @@
       </article>
     </section>
 
-    <aside class="cb-quote cb-flow" aria-label="A note on design" data-reveal><p>Good design isn’t loud. <em>It simply</em> makes sense.</p><p class="cb-note">— a note to myself</p></aside>
+    <aside class="cb-quote" aria-label="A note on design" data-reveal><p>Good design isn’t loud. <em>It simply</em> makes sense.</p><p class="cb-note">— a note to myself</p></aside>
 
     <!-- ═════════ ABOUT ═════════ -->
-    <section class="cb-sec cb-flow" id="about" aria-labelledby="aboutTitle">
+    <section class="cb-sec" id="about" aria-labelledby="aboutTitle">
       <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
       <p class="cb-outline" aria-hidden="true">ABOUT</p>
       <div class="cb-wrap cb-about">
@@ -322,62 +322,108 @@
     </section>
 
     <!-- ═════════ SKILLS ═════════ -->
-    <section class="cb-sec cb-sky" id="skills" aria-labelledby="skillsTitle"><div class="cb-wrap">
+    <section class="cb-sec cb-sky" id="skills" aria-labelledby="skillsTitle"><p class="cb-brand" aria-hidden="true">JINKY SUSON</p><div class="cb-wrap">
       <p class="cb-label">What I work with</p>
       <h2 class="cb-h2" id="skillsTitle" data-reveal>Skills &amp; Tools</h2>
       <p class="cb-lead" data-reveal>The toolkit behind <em>every</em> screen I make.</p>
       <div class="cb-skills">
-          <article data-reveal><h3>UI/UX Design</h3><ul class="cb-chips"><li>Figma</li><li>Wireframing</li><li>Prototyping</li><li>Visual hierarchy</li><li>Responsive UI design</li><li>Accessibility basics</li><li>WordPress</li><li>Framer</li></ul><span class="cb-note" aria-hidden="true">my happy place ♡</span></article>
-          <article data-reveal><h3>Frontend Development</h3><ul class="cb-chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Svelte</li><li>SvelteKit</li><li>Responsive layouts</li></ul></article>
-          <article data-reveal><h3>Backend &amp; Database</h3><ul class="cb-chips"><li>Node.js</li><li>MySQL</li><li>PostgreSQL</li></ul></article>
-          <article data-reveal><h3>Development Tools</h3><ul class="cb-chips"><li>VS Code</li><li>Git</li><li>GitHub</li><li>Chrome DevTools</li><li>Aiven</li><li>HeidiSQL</li><li>Vercel</li><li>Render</li><li>Netlify</li></ul></article>
+        <article class="cb-card" data-reveal>
+          <h3 class="cb-card__title">UI/UX Design</h3>
+          <svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg>
+          <ul class="cb-list">
+            <li>Figma <small><span class="cb-vh">used </span>in DocuFlow</small></li>
+            <li>Wireframing</li>
+            <li>Prototyping <small><span class="cb-vh">used </span>in FORNO</small></li>
+            <li>Visual hierarchy <small><span class="cb-vh">used </span>in Lumière Oak</small></li>
+            <li>Responsive UI design <small><span class="cb-vh">used </span>in FORNO</small></li>
+            <li>Accessibility basics</li>
+            <li>WordPress</li>
+            <li>Framer</li>
+          </ul>
+          <span class="cb-note" aria-hidden="true">my happy place ♡</span>
+        </article>
+        <article class="cb-card" data-reveal>
+          <h3 class="cb-card__title">Frontend Development</h3>
+          <svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg>
+          <ul class="cb-list">
+            <li>HTML <small><span class="cb-vh">used </span>in Sapao Coast</small></li>
+            <li>CSS <small><span class="cb-vh">used </span>in Sapao Coast</small></li>
+            <li>JavaScript <small><span class="cb-vh">used </span>in E-Index</small></li>
+            <li>Svelte <small><span class="cb-vh">used </span>in DocuFlow</small></li>
+            <li>SvelteKit <small><span class="cb-vh">used </span>in DocuFlow</small></li>
+            <li>Responsive layouts <small><span class="cb-vh">used </span>in DocuFlow</small></li>
+          </ul>
+        </article>
+        <article class="cb-card" data-reveal>
+          <h3 class="cb-card__title">Backend &amp; Database</h3>
+          <svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg>
+          <ul class="cb-list">
+            <li>Node.js <small><span class="cb-vh">used </span>in RFID Library</small></li>
+            <li>MySQL <small><span class="cb-vh">used </span>in DocuFlow</small></li>
+            <li>PostgreSQL <small><span class="cb-vh">used </span>in RFID Library</small></li>
+          </ul>
+        </article>
+        <article class="cb-card" data-reveal>
+          <h3 class="cb-card__title">Development Tools</h3>
+          <svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg>
+          <ul class="cb-list">
+            <li>VS Code</li>
+            <li>Git</li>
+            <li>GitHub</li>
+            <li>Chrome DevTools</li>
+            <li>Aiven <small><span class="cb-vh">used </span>in E-Index</small></li>
+            <li>HeidiSQL <small><span class="cb-vh">used </span>in E-Index</small></li>
+            <li>Vercel <small><span class="cb-vh">used </span>in Sapao Coast</small></li>
+            <li>Render <small><span class="cb-vh">used </span>in RFID Library</small></li>
+            <li>Netlify</li>
+          </ul>
+        </article>
       </div>
     </div></section>
 
-    <aside class="cb-quote" aria-label="A note on design" data-reveal><p>Every pixel is a <em>small promise</em> to the person using it.</p></aside>
-
     <!-- ═════════ UI LAB ═════════ -->
     <section class="cb-sec cb-sky" id="designs" aria-labelledby="designsTitle">
+      <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
       <div class="cb-lab-head">
         <div>
           <p class="cb-label">The creative playground</p>
           <h2 class="cb-h2" id="designsTitle" data-reveal>UI Lab</h2>
+          <p class="cb-sub" data-reveal>Every pixel is a <em>small promise</em> to the person using it.</p>
           <p class="cb-lead" data-reveal>A hands-on collection of interface explorations.</p>
         </div>
-        <div class="cb-arrows"><button class="cb-round" type="button" data-lab="-1" aria-label="Scroll the gallery back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button class="cb-round" type="button" data-lab="1" aria-label="Scroll the gallery forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+        <div class="cb-arrows"><p class="cb-count" data-lab-count>01 / 09</p><button class="cb-round" type="button" data-lab="-1" aria-label="Scroll the gallery back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button class="cb-round" type="button" data-lab="1" aria-label="Scroll the gallery forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
       </div>
       <ul class="cb-lab" tabindex="0" aria-label="UI designs. Scroll sideways to explore.">
-        <li><button type="button" data-lightbox data-src="images/Figma_vHf0NmMBtn.webp" data-alt="Sapao coastal resort booking homepage" aria-label="Enlarge: Sapao coastal resort booking homepage"><img src="images/Figma_vHf0NmMBtn-800.webp" alt="Sapao coastal resort booking homepage" width="1081" height="768" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
-        <li><button type="button" data-lightbox data-src="images/Figma_vuabxHx0k0.webp" data-alt="Flexora running shoe ecommerce landing page" aria-label="Enlarge: Flexora running shoe ecommerce landing page"><img src="images/Figma_vuabxHx0k0-800.webp" alt="Flexora running shoe ecommerce landing page" width="1229" height="768" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
-        <li><button type="button" data-lightbox data-src="images/Figma_eh9LZPJ6OR.webp" data-alt="BurgerLicious restaurant homepage" aria-label="Enlarge: BurgerLicious restaurant homepage"><img src="images/Figma_eh9LZPJ6OR-800.webp" alt="BurgerLicious restaurant homepage" width="1067" height="768" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
-        <li><button type="button" data-lightbox data-src="images/Figma_L2gCeynd5e.webp" data-alt="Pixie no-code platform landing page" aria-label="Enlarge: Pixie no-code platform landing page"><img src="images/Figma_L2gCeynd5e-800.webp" alt="Pixie no-code platform landing page" width="1082" height="768" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
-        <li><button type="button" data-lightbox data-src="images/Figma_mBbw5T55Rb.webp" data-alt="PawHaven dog care website homepage" aria-label="Enlarge: PawHaven dog care website homepage"><img src="images/Figma_mBbw5T55Rb-800.webp" alt="PawHaven dog care website homepage" width="719" height="510" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
-        <li><button type="button" data-lightbox data-src="images/Figma_oTnaq7xOkR.webp" data-alt="PawHaven dog adoption landing page" aria-label="Enlarge: PawHaven dog adoption landing page"><img src="images/Figma_oTnaq7xOkR-800.webp" alt="PawHaven dog adoption landing page" width="1007" height="644" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
-        <li><button type="button" data-lightbox data-src="images/Figma_t7sPDhZRsa.webp" data-alt="Nomiro botanical skincare storefront" aria-label="Enlarge: Nomiro botanical skincare storefront"><img src="images/Figma_t7sPDhZRsa-800.webp" alt="Nomiro botanical skincare storefront" width="1348" height="875" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
-        <li><button type="button" data-lightbox data-src="images/s10.webp" data-alt="JS Cafe coffee shop homepage" aria-label="Enlarge: JS Cafe coffee shop homepage"><img src="images/s10-800.webp" alt="JS Cafe coffee shop homepage" width="798" height="806" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
-        <li><button type="button" data-lightbox data-src="images/Figma_GqkzbRV4y0.webp" data-alt="Commona community onboarding experience" aria-label="Enlarge: Commona community onboarding experience"><img src="images/Figma_GqkzbRV4y0-800.webp" alt="Commona community onboarding experience" width="719" height="449" loading="lazy"><span aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/Figma_vHf0NmMBtn.webp" data-alt="Sapao coastal resort booking homepage" aria-label="Enlarge: Sapao coastal resort booking homepage"><img src="images/Figma_vHf0NmMBtn-800.webp" srcset="images/Figma_vHf0NmMBtn-800.webp 800w, images/Figma_vHf0NmMBtn.webp 1081w" sizes="(max-width: 1000px) 84vw, 60vw" alt="Sapao coastal resort booking homepage" width="1081" height="768" loading="lazy" draggable="false"><span class="cb-lab__cap" aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/Figma_vuabxHx0k0.webp" data-alt="Flexora running shoe ecommerce landing page" aria-label="Enlarge: Flexora running shoe ecommerce landing page"><img src="images/Figma_vuabxHx0k0-800.webp" srcset="images/Figma_vuabxHx0k0-800.webp 800w, images/Figma_vuabxHx0k0.webp 1229w" sizes="(max-width: 1000px) 84vw, 60vw" alt="Flexora running shoe ecommerce landing page" width="1229" height="768" loading="lazy" draggable="false"><span class="cb-lab__cap" aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/Figma_eh9LZPJ6OR.webp" data-alt="BurgerLicious restaurant homepage" aria-label="Enlarge: BurgerLicious restaurant homepage"><img src="images/Figma_eh9LZPJ6OR-800.webp" srcset="images/Figma_eh9LZPJ6OR-800.webp 800w, images/Figma_eh9LZPJ6OR.webp 1067w" sizes="(max-width: 1000px) 84vw, 60vw" alt="BurgerLicious restaurant homepage" width="1067" height="768" loading="lazy" draggable="false"><span class="cb-lab__cap" aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/Figma_L2gCeynd5e.webp" data-alt="Pixie no-code platform landing page" aria-label="Enlarge: Pixie no-code platform landing page"><img src="images/Figma_L2gCeynd5e-800.webp" srcset="images/Figma_L2gCeynd5e-800.webp 800w, images/Figma_L2gCeynd5e.webp 1082w" sizes="(max-width: 1000px) 84vw, 60vw" alt="Pixie no-code platform landing page" width="1082" height="768" loading="lazy" draggable="false"><span class="cb-lab__cap" aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/Figma_mBbw5T55Rb.webp" data-alt="PawHaven dog care website homepage" aria-label="Enlarge: PawHaven dog care website homepage"><img src="images/Figma_mBbw5T55Rb-800.webp" alt="PawHaven dog care website homepage" width="719" height="510" loading="lazy" draggable="false"><span class="cb-lab__cap" aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/Figma_oTnaq7xOkR.webp" data-alt="PawHaven dog adoption landing page" aria-label="Enlarge: PawHaven dog adoption landing page"><img src="images/Figma_oTnaq7xOkR-800.webp" srcset="images/Figma_oTnaq7xOkR-800.webp 800w, images/Figma_oTnaq7xOkR.webp 1007w" sizes="(max-width: 1000px) 84vw, 60vw" alt="PawHaven dog adoption landing page" width="1007" height="644" loading="lazy" draggable="false"><span class="cb-lab__cap" aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/Figma_t7sPDhZRsa.webp" data-alt="Nomiro botanical skincare storefront" aria-label="Enlarge: Nomiro botanical skincare storefront"><img src="images/Figma_t7sPDhZRsa-800.webp" srcset="images/Figma_t7sPDhZRsa-800.webp 800w, images/Figma_t7sPDhZRsa.webp 1348w" sizes="(max-width: 1000px) 84vw, 60vw" alt="Nomiro botanical skincare storefront" width="1348" height="875" loading="lazy" draggable="false"><span class="cb-lab__cap" aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/s10.webp" data-alt="JS Cafe coffee shop homepage" aria-label="Enlarge: JS Cafe coffee shop homepage"><img src="images/s10-800.webp" alt="JS Cafe coffee shop homepage" width="798" height="806" loading="lazy" draggable="false"><span class="cb-lab__cap" aria-hidden="true">Concept design</span></button></li>
+        <li><button type="button" data-lightbox data-src="images/Figma_GqkzbRV4y0.webp" data-alt="Commona community onboarding experience" aria-label="Enlarge: Commona community onboarding experience"><img src="images/Figma_GqkzbRV4y0-800.webp" alt="Commona community onboarding experience" width="719" height="449" loading="lazy" draggable="false"><span class="cb-lab__cap" aria-hidden="true">Concept design</span></button></li>
       </ul>
       <p class="cb-hint">Scroll sideways to explore. Select a screen to enlarge it.</p>
     </section>
 
-    <aside class="cb-quote" aria-label="A note on design" data-reveal><p>Design slowly, <em>build</em> carefully, keep learning.</p></aside>
-
     <!-- ═════════ PROCESS ═════════ -->
-    <section class="cb-sec" id="process" aria-labelledby="processTitle"><div class="cb-wrap">
-      <p class="cb-label">How I approach a project</p>
-      <h2 class="cb-h2" id="processTitle" data-reveal>Design &amp; Development Process</h2>
+    <section class="cb-sec cb-sky" id="process" aria-labelledby="processTitle"><p class="cb-brand" aria-hidden="true">JINKY SUSON</p><div class="cb-wrap">
+      <p class="cb-label">Design &amp; Development Process</p>
+      <h2 class="cb-h2" id="processTitle" data-reveal>How I approach a project</h2>
+      <p class="cb-sub" data-reveal>Design slowly, <em>build</em> carefully, keep learning.</p>
       <p class="cb-lead" data-reveal>A flexible framework I adapt to the scope and needs of each project.</p>
       <ol class="cb-steps">
-          <li data-reveal><span class="cb-steps__n" aria-hidden="true">01</span><h3>Understand</h3><p>I start with who uses it: students, staff, teachers or admins.</p></li>
-          <li data-reveal><span class="cb-steps__n" aria-hidden="true">02</span><h3>Plan</h3><p>I map the flows and the data before drawing screens.</p></li>
-          <li data-reveal><span class="cb-steps__n" aria-hidden="true">03</span><h3>Design</h3><p>I design in Figma with a shared set of components.</p></li>
-          <li data-reveal><span class="cb-steps__n" aria-hidden="true">04</span><h3>Develop</h3><p>I build the frontend, backend and database.</p></li>
-          <li data-reveal><span class="cb-steps__n" aria-hidden="true">05</span><h3>Improve</h3><p>I test the live build and fix what’s confusing.</p></li>
+          <li class="cb-card" data-reveal><span class="cb-steps__n" aria-hidden="true">01</span><h3>Understand</h3><p>I start with who uses it: students, staff, teachers or admins.</p></li>
+          <li class="cb-card" data-reveal><span class="cb-steps__n" aria-hidden="true">02</span><h3>Plan</h3><p>I map the flows and the data before drawing screens.</p></li>
+          <li class="cb-card" data-reveal><span class="cb-steps__n" aria-hidden="true">03</span><h3>Design</h3><p>I design in Figma with a shared set of components.</p></li>
+          <li class="cb-card" data-reveal><span class="cb-steps__n" aria-hidden="true">04</span><h3>Develop</h3><p>I build the frontend, backend and database.</p></li>
+          <li class="cb-card" data-reveal><span class="cb-steps__n" aria-hidden="true">05</span><h3>Improve</h3><p>I test the live build and fix what’s confusing.</p></li>
       </ol>
     </div></section>
 
     <!-- ═════════ CONTACT ═════════ -->
-    <section class="cb-sec cb-sky" id="contact" aria-labelledby="contactTitle"><div class="cb-wrap">
+    <section class="cb-sec cb-sky" id="contact" aria-labelledby="contactTitle"><p class="cb-brand" aria-hidden="true">JINKY SUSON</p><div class="cb-wrap">
       <p class="cb-open">Open to opportunities</p>
       <h2 class="cb-talk" id="contactTitle" data-reveal>Let’s talk</h2>
       <div class="cb-contact__grid"><div>
@@ -405,7 +451,7 @@
         </div>
       </div>
       </div>
-      <article class="cb-letter" aria-labelledby="letterTitle" data-reveal>
+      <article class="cb-card cb-letter" aria-labelledby="letterTitle" data-reveal>
         <h3 id="letterTitle">Dear future teammate,</h3>
         <p>Thanks for scrolling all the way down. I’m Jinky, a UI/UX designer and frontend developer who likes interfaces that feel clear and kind. If you have an internship or junior role in mind, I’d love to hear about it.</p>
         <p class="cb-letter__sign">— Jinky ♡</p>

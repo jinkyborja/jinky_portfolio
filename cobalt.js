@@ -62,11 +62,38 @@
     reduce.addEventListener?.('change', queue);
   }
 
-  /* UI Lab arrows: the list itself also scrolls by touch, wheel and arrow keys */
+  /* UI Lab: the frame in the middle is the current one. Arrows, arrow keys and mouse drag; touch scrolls natively */
   const lab = document.querySelector('.cb-lab');
-  if (lab) document.querySelectorAll('[data-lab]').forEach((b) => b.addEventListener('click', () => {
-    lab.scrollBy({ left: Number(b.dataset.lab) * lab.clientWidth * 0.7, behavior: reduce.matches ? 'auto' : 'smooth' });
-  }));
+  if (lab) {
+    const cells = [...lab.children], count = document.querySelector('[data-lab-count]'), two = (n) => String(n).padStart(2, '0');
+    const left = (c) => c.offsetLeft - lab.offsetLeft + c.offsetWidth / 2 - lab.clientWidth / 2;
+    const now = () => cells.reduce((b, c, i) => (Math.abs(left(c) - lab.scrollLeft) < Math.abs(left(cells[b]) - lab.scrollLeft) ? i : b), 0);
+    let aim = 0, idle = 0, drag = null, moved = false;
+    const show = (i) => { aim = Math.max(0, Math.min(cells.length - 1, i)); lab.scrollTo({ left: left(cells[aim]), behavior: reduce.matches ? 'auto' : 'smooth' }); };
+    lab.addEventListener('scroll', () => {
+      count.textContent = `${two(now() + 1)} / ${two(cells.length)}`;
+      clearTimeout(idle); idle = setTimeout(() => { aim = now(); if (!drag) lab.classList.remove('is-drag'); }, 160);
+    }, { passive: true });
+    document.querySelectorAll('[data-lab]').forEach((b) => b.addEventListener('click', () => show(aim + Number(b.dataset.lab))));
+    lab.addEventListener('keydown', (e) => {
+      const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (d) { e.preventDefault(); show(aim + d); }
+    });
+    lab.addEventListener('pointerdown', (e) => { moved = false; if (e.pointerType === 'mouse' && e.button === 0) drag = { x: e.clientX, from: lab.scrollLeft, i: now() }; });
+    addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) < 6) return;
+      moved = true; lab.classList.add('is-drag'); lab.scrollLeft = drag.from - dx;
+    });
+    const drop = (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, i = drag.i; drag = null;
+      if (moved) { const n = now(); show(n === i && Math.abs(dx) > 60 ? i - Math.sign(dx) : n); } // a short pull still turns one frame
+    };
+    addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+    lab.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true); // a drag never opens the viewer
+  }
 })();
 
 /* Contact "Download Resume" dropdown: a button that shows a plain list of two download links.
