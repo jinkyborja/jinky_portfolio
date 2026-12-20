@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Homepage hero. Switch its colours with data-palette on <section id="intro"> in index.html.
+   --hh   height of the hero        --base  where the wordmark stands, from the top
+   --fs   wordmark size             --sy    its vertical stretch
+   Everything else is placed from these four, so the layers keep their places at every size.
+   ========================================================================== */
+.hero {
+  --hh: max(560px, min(100svh, 56.25vw));
+  --base: calc(var(--hh) * 0.26);
+  --fs: 16.95vw;
+  --sy: 1.28;
+  --cap: calc(var(--fs) * 0.727 * var(--sy));                        /* height of the letters */
+  --photo: calc((var(--hh) - var(--base) + var(--cap) / 3) / 0.91);  /* puts the top of the hair a third of the way up the letters */
+  --x: 52%;
+  --focus: 52% 20%;                                                  /* the face in hero-photo.jpg, kept in view when cropped */
+  --hero-ink: #001f58;
+  --shade: 0, 20, 70;
+  --h-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  position: relative; isolation: isolate; overflow: clip;
+  height: var(--hh);
+  margin: -104px 0 clamp(18px, 3vw, 32px);
+  scroll-margin-top: 0;
+  background:
+    radial-gradient(62% 17% at 50% 88%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)),
+    linear-gradient(var(--sky));
+}
+.hero[data-palette="reference"] { --sky: #001f58, #003f8b 21%, #1e5ca8 36%, #8fb4db 51%, #e2edf4 69%; }
+.hero[data-palette="site"] { --sky: #6e0f2c, #8b1538 33%, #f7b9cb 66%, #fff0f4 88%; --hero-ink: #6e0f2c; --shade: 70, 5, 28; }
+
+.hero__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Wordmark: one gradient from the top of the hero to 55% down it, repeated on each letter ---------- */
+.hero__word { position: absolute; inset: 0; z-index: 1; margin: 0; pointer-events: none; }
+.hero__letters {
+  --top: calc(var(--base) / var(--sy) - var(--fs) * 0.864);
+  position: absolute; top: 0; left: 50%;
+  padding-top: max(0px, var(--top)); margin-top: min(0px, var(--top) * var(--sy));
+  font: 800 var(--fs)/1 var(--h-sans); letter-spacing: -0.055em; white-space: nowrap;
+  transform: translateX(-50%) scaleY(var(--sy)); transform-origin: 50% 0;
+}
+.hero__l { display: inline-block; clip-path: inset(-0.2em -0.1em 0.115em); } /* the mask the letters rise from */
+.hero__l:nth-child(6) { margin-left: 0.17em; }
+.hero__l i {
+  display: inline-block; margin-inline: -0.1em; padding-inline: 0.1em;
+  font-style: normal; color: transparent;
+  background: linear-gradient(rgba(255, 255, 255, 0.92) calc(var(--top) * -1), rgba(255, 255, 255, 0) calc(var(--hh) * 0.55 / var(--sy) - var(--top)));
+  -webkit-background-clip: text; background-clip: text;
+}
+
+/* ---------- Portrait ---------- */
+.hero__person { position: absolute; bottom: 0; left: var(--x); z-index: 2; width: var(--photo); height: var(--photo); margin-left: calc(var(--photo) / -2); pointer-events: none;
+  /* the fade stays put while the photo slides behind it, so there is never a hard edge */
+  -webkit-mask-image: linear-gradient(#000 74%, rgba(0, 0, 0, 0.72) 83%, rgba(0, 0, 0, 0.24) 92%, transparent 99%);
+          mask-image: linear-gradient(#000 74%, rgba(0, 0, 0, 0.72) 83%, rgba(0, 0, 0, 0.24) 92%, transparent 99%);
+}
+.hero__person img { width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: 50% 100%; }
+/* Standing photo (hero.js): background, wordmark, cut-out. Both files share one box and one crop, so they line up */
+.hero__shot { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--focus); pointer-events: none; }
+.hero__shot--bg { z-index: 0; }
+.hero.has-photo .hero__person { display: none; }
+
+/* ---------- Script tag, small tags ---------- */
+.hero__script {
+  position: absolute; top: calc(var(--base) - 2.5vw); left: 72%; z-index: 3;
+  margin: 0; padding: 0.08em 0.1em; color: #fff;
+  font: 400 clamp(2rem, 4vw, 5.4rem)/1 "Covered By Your Grace", "Caveat", cursive; white-space: nowrap;
+  text-shadow: 0 0 4px rgb(var(--shade)), 0 0 7px rgb(var(--shade)), 0 0 11px rgba(var(--shade), 0.95), 0 2px 22px rgba(var(--shade), 0.7);
+  rotate: -3deg;
+}
+.hero__tag {
+  position: absolute; top: 82px; z-index: 5;
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 13px;
+  border: 1px solid var(--hero-ink); border-radius: 4px;
+  background: #fff; color: var(--hero-ink);
+  font: 700 0.9rem/1 var(--h-sans); letter-spacing: -0.02em; text-decoration: none; white-space: nowrap;
+}
+.hero__tag::after { content: ""; position: absolute; inset: -6px 0; } /* 44px tap area */
+.hero__tag--l { left: 17%; }
+.hero__tag--r { right: var(--gutter); }
+.hero__tag:hover { background: var(--hero-ink); color: #fff; }
+
+/* ---------- Badge on a lanyard ---------- */
+.hero__badge { --bw: calc(var(--hh) * 0.327); position: absolute; top: -12px; left: 3.2%; z-index: 4; width: var(--bw); transform-origin: 50% 0; }
+.hero__sway { transform-origin: 50% 0; }
+.hero__strap { display: block; width: calc(var(--bw) * 0.115); height: calc(var(--hh) * 0.42); margin: 0 auto; background: linear-gradient(90deg, #d3dbe6, #fff 28% 72%, #c9d3e0); box-shadow: 0 4px 12px rgba(var(--shade), 0.25); }
+.hero__clip { display: block; position: relative; z-index: 1; width: calc(var(--bw) * 0.12); margin: -3px auto calc(var(--bw) * -0.07); }
+.hero__card { padding: calc(var(--bw) * 0.13) calc(var(--bw) * 0.08) calc(var(--bw) * 0.08); border-radius: calc(var(--bw) * 0.035); background: linear-gradient(160deg, #fff, #eef1f6); color: var(--hero-ink); box-shadow: 0 26px 46px -14px rgba(var(--shade), 0.55), inset 0 0 0 1px #fff; font: 600 max(11px, var(--bw) * 0.037)/1.25 var(--h-sans); }
+.hero__role { font-size: calc(var(--bw) * 0.092); font-weight: 800; line-height: 1; letter-spacing: -0.04em; text-transform: uppercase; }
+.hero__card img { width: 48%; margin: calc(var(--bw) * 0.065) auto; aspect-ratio: 1; border-radius: calc(var(--bw) * 0.03); object-fit: cover; }
+.hero__card dl { margin: 0; }
+.hero__card dl div { display: flex; justify-content: space-between; gap: 12px; padding: 0.62em 0; border-top: 1px solid rgba(var(--shade), 0.3); }
+.hero__card dd { margin: 0; text-align: right; text-wrap: balance; }
+
+/* ---------- Intro strip: the old hero's words ---------- */
+.lead { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; column-gap: clamp(28px, 5vw, 72px); }
+.lead .tiny-label { grid-column: 1 / -1; }
+.lead .hero__title { color: var(--wine-2); font-size: clamp(2.7rem, 5.5vw, 5rem); line-height: 1; }
+.lead .hl { display: inline-block; padding: 0.02em 0.14em 0; background: var(--wine); color: var(--pink); rotate: -2deg; }
+.lead__text { max-width: 46ch; font: 400 clamp(1.1rem, 1.7vw, 1.35rem)/1.45 var(--f-serif); }
+.lead__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
+.lead .script-note--cta { flex-basis: 100%; margin: 0 0 10px 8px; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1280px) {
+  .hero__card dl div { display: block; padding: 0.32em 0; }
+  .hero__card dt { opacity: 0.8; }
+  .hero__card dd { text-align: left; }
+}
+@media (max-width: 960px) { /* the wordmark moves below the nav and the two tags */
+  .hero { --hh: clamp(640px, 100svh, 112vw); --sy: 1.15; --base: calc(134px + var(--cap)); --x: 63%; }
+  .hero__tag--l { left: var(--gutter); }
+  .hero__script { top: calc(var(--base) - 1vw); left: auto; right: 2.5%; }
+  .hero__badge { --bw: 206px; left: 3%; }
+  .hero__strap { height: calc(var(--hh) * 0.42); }
+  .lead { grid-template-columns: 1fr; row-gap: 22px; }
+}
+@media (max-width: 640px) {
+  .hero { --hh: clamp(600px, 100svh, 190vw); margin-top: -92px; --x: 62%; }
+  .hero__tag { top: 78px; }
+  .hero__tag--l { left: 28%; } /* beside the strap, not under it */
+  .hero__script { font-size: clamp(1.5rem, 7.4vw, 2.4rem); }
+  .hero__badge { --bw: 146px; left: 10px; }
+  .hero__strap { height: calc(var(--hh) * 0.46); }
+  .hero__card { padding-inline: 10px; }
+}
+
+/* ---------- Motion. hero.js adds .is-in once the photo is chosen and the intro letter has left ---------- */
+html.js .hero:not(.is-in) :is(.hero__l i, .hero__person img, .hero__shot, .hero__tag, .hero__badge, .hero__script) { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero.is-in .hero__l i { animation: hero-letter 0.7s var(--ease-out) calc(var(--i) * 60ms) backwards; }
+  .hero.is-in :is(.hero__person img, .hero__shot) { animation: hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.9s backwards; }
+  .hero.is-in .hero__tag { animation: hero-drop 0.45s var(--ease-out) 1.6s backwards; }
+  .hero.is-in .hero__tag--r { animation-delay: 1.68s; }
+  .hero.is-in .hero__badge { animation: hero-swing 1.9s ease-in-out 1.9s backwards; }
+  .hero.is-in .hero__sway { animation: hero-sway 4s ease-in-out 3.8s infinite; }
+  .hero.is-in .hero__script { animation: hero-write 0.5s ease-in-out 2.4s backwards; }
+  .hero.is-off .hero__sway { animation-play-state: paused; }
+}
+@keyframes hero-letter { from { transform: translateY(105%); } }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(8%); } }
+@keyframes hero-drop { from { opacity: 0; transform: translateY(-26px); } }
+@keyframes hero-swing {
+  0% { opacity: 0; transform: translateY(-30%) rotate(13deg); }
+  14% { opacity: 1; }
+  26% { transform: rotate(-9deg); } 44% { transform: rotate(6deg); } 61% { transform: rotate(-3.6deg); } 77% { transform: rotate(1.8deg); } 90% { transform: rotate(-0.7deg); }
+}
+@keyframes hero-sway { 25% { transform: rotate(2deg); } 75% { transform: rotate(-2deg); } }
+@keyframes hero-write { from { clip-path: inset(-30% 100% -30% -5%); } to { clip-path: inset(-30% -5%); } }
+@keyframes hero-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { /* beats the page-wide "no animation" rule in home.css */
+  .hero.is-in :is(.hero__l i, .hero__person img, .hero__shot, .hero__tag, .hero__badge, .hero__script) { animation: hero-fade 150ms linear !important; }
+}

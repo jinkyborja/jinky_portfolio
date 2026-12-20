@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<!-- The homepage hero used until December 2026: headline, arch portrait, polaroids, stamp, scalloped card.
+     Not linked from the site. To bring it back: put the <section> in index.html (change ../images/ to images/)
+     and move the <style> rules into home.css. -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Retired hero collage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../home.css">
+  <style>
+/* ---------- 9. Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+  min-height: min(820px, calc(100svh - 128px));
+}
+.hero__copy { position: relative; z-index: 3; }
+.hero__title {
+  margin-right: -16%;
+  color: var(--wine-2);
+  font-size: clamp(3.3rem, 8.6vw, 8.4rem);
+}
+.hero__title .line { display: block; }
+.hl {
+  display: inline-block;
+  padding: 0.02em 0.14em 0;
+  background: var(--wine);
+  color: var(--pink);
+  rotate: -2deg;
+}
+.hero__description {
+  max-width: 44ch;
+  margin-top: clamp(20px, 3vw, 30px);
+  font: 400 clamp(1.1rem, 1.7vw, 1.35rem)/1.45 var(--f-serif);
+}
+.hero__actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  margin-top: 26px;
+}
+.script-note--cta { flex-basis: 100%; margin: 0 0 16px 8px; }
+
+.hero__collage { position: relative; z-index: 1; padding: 8% 0 10%; }
+.hero__portrait {
+  --s: 13px;
+  --frame: var(--wine);
+  --ring: var(--pink);
+  width: 80%;
+  margin-left: auto;
+  rotate: 2deg;
+}
+.hero__pol { position: absolute; width: 40%; }
+.hero__pol--a { left: -4%; bottom: 4%; z-index: 2; }
+.hero__pol--b { right: -3%; top: 0; width: 44%; z-index: 2; }
+.hero__pol .polaroid__caption { font-size: 1.15rem; bottom: 8px; }
+.polaroid--sm { padding: 8px 8px 36px; }
+.crop-face { aspect-ratio: 1; object-fit: cover; object-position: 50% 35%; filter: grayscale(1) contrast(1.05); }
+.crop-cover { aspect-ratio: 4 / 3; object-fit: cover; object-position: 0 0; }
+.hero__stamp {
+  --h: 6px;
+  position: absolute; right: 2%; bottom: 0; z-index: 3;
+  rotate: 7deg;
+}
+.hero__stamp span {
+  display: block;
+  padding: 4px 6px;
+  font: 400 1.5rem/0.92 var(--f-display);
+  text-transform: uppercase;
+  text-align: center;
+}
+.hero__heart  { top: 4%; left: 6%; color: var(--wine); }
+.hero__spark  { top: 44%; right: -2%; color: var(--wine); }
+.hero__spark2 { bottom: 26%; left: 34%; width: 20px; height: 20px; color: var(--wine-2); }
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero__title { margin-right: 0; }
+  .hero__collage { width: min(520px, 100%); margin: 0 auto; }
+}
+@media (max-width: 640px) {
+  .hero__pol--b { right: -2%; }
+  .hero__stamp span { font-size: 1.2rem; }
+}
+  </style>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5 4.2 12.9A4.9 4.9 0 0 1 11.1 6l.9.9.9-.9a4.9 4.9 0 0 1 6.9 6.9z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 1c.8 6.4 2.6 8.2 9 9-6.4.8-8.2 2.6-9 9-.8-6.4-2.6-8.2-9-9 6.4-.8 8.2-2.6 9-9z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 40 24"><path d="M2 5c10-2 24 0 31 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M26 15.5l7.4 3.2 1.4-7.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <main class="page">
+    <section class="slide slide--pink hero edge-wave-bottom" id="intro" aria-labelledby="heroTitle">
+      <div class="hero__copy">
+        <p class="tiny-label" data-reveal>UI/UX Design &amp; Frontend Development<sup aria-hidden="true">™</sup> <span aria-hidden="true">—</span> BSIT, Eastern Samar State University <span aria-hidden="true">/</span> Philippines</p>
+        <h1 class="hero__title display" id="heroTitle" tabindex="-1" data-reveal>
+          <span class="line">I design the</span>
+          <span class="line"><mark class="hl">interface,</mark></span>
+          <span class="line">then build</span>
+          <span class="line">the system</span>
+          <span class="line">behind it.</span>
+        </h1>
+        <p class="hero__description" data-reveal>I’m Jinky Suson, a UI/UX designer and frontend developer from Eastern Samar. I design in Figma and build with HTML, CSS, JavaScript and SvelteKit. I also build the backends and databases for my projects.</p>
+        <div class="hero__actions" data-reveal>
+          <span class="script-note script-note--cta" aria-hidden="true">read here <svg class="script-note__arrow"><use href="#i-arrow"/></svg></span>
+          <a href="#projects" class="btn btn--wine">View my work <span aria-hidden="true">&darr;</span></a>
+          <a href="#contact" class="btn btn--outline">Contact me</a>
+        </div>
+      </div>
+
+      <div class="hero__collage" data-reveal>
+        <figure class="hero__portrait wavy-frame">
+          <img class="arch" src="../images/jin.webp" alt="Portrait of Jinky Suson" width="1254" height="1254" fetchpriority="high">
+        </figure>
+        <!-- Supporting polaroids: replace with extra photos of yourself when available -->
+        <div class="polaroid polaroid--sm hero__pol hero__pol--a" style="--rot:-8deg" aria-hidden="true">
+          <img src="../images/jin.webp" alt="" width="1254" height="1254" loading="lazy" class="crop-face">
+          <span class="polaroid__caption">hello!</span>
+        </div>
+        <div class="polaroid polaroid--sm hero__pol hero__pol--b" style="--rot:7deg" aria-hidden="true">
+          <picture>
+            <source type="image/webp" srcset="../images/essudocuflow-preview-800.webp 800w, ../images/essudocuflow-preview.webp 1547w" sizes="200px">
+            <img src="../images/essudocuflow-preview.png" alt="" width="1547" height="768" loading="lazy" class="crop-cover">
+          </picture>
+          <span class="polaroid__caption">work in progress</span>
+        </div>
+        <div class="stamp hero__stamp" aria-hidden="true"><span>About<br>me</span></div>
+        <svg class="deco deco--heart hero__heart" data-float="0.18" aria-hidden="true"><use href="#i-heart"/></svg>
+        <svg class="deco deco--sparkle hero__spark" data-float="-0.12" aria-hidden="true"><use href="#i-sparkle"/></svg>
+        <svg class="deco deco--sparkle hero__spark2" data-float="0.08" aria-hidden="true"><use href="#i-sparkle"/></svg>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
