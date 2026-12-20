@@ -299,3 +299,16 @@ html[data-theme="dark"] .cb-case--night .cb-bg { background: radial-gradient(60%
 .site-footer a.btn { display: inline-block; padding: 6px 0; } /* 24px+ target */
 #about .cb-note { margin-bottom: 14px; }
 @media (max-width: 430px) { .site-footer__sign { display: none; } } /* keeps the footer on one line */
+
+/* Contact: the letter card */
+.cb-contact__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px clamp(32px, 5vw, 90px); align-items: start; }
+.cb-contact__actions { position: relative; z-index: 2; } /* CV menu opens above the letter */
+.cb-letter { position: relative; padding: 40px clamp(24px, 2.6vw, 44px) 36px; border-radius: 8px; background: #fff; color: #071a3a; box-shadow: 0 22px 44px -18px rgba(0, 15, 50, 0.6); }
+.cb-letter::before, .cb-letter::after { content: ""; position: absolute; width: 15px; height: 15px; border-radius: 50%; background: #003f8b; }
+.cb-letter::before { top: 10px; left: 10px; }
+.cb-letter::after { right: 10px; bottom: 10px; }
+.cb-letter h3 { margin-bottom: 14px; font-size: clamp(1.4rem, 2vw, 2.1rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; }
+.cb-letter p { font-size: 1.05rem; font-weight: 500; line-height: 1.5; }
+.cb-letter .cb-letter__sign { margin: 18px 0 14px; font: 400 clamp(1.7rem, 2.4vw, 2.3rem)/1 var(--c-script); letter-spacing: 0; }
+.cb-letter .cb-letter__ps { padding-top: 14px; border-top: 1.5px dotted #7d8ca5; font-size: 0.92rem; }
+@media (max-width: 1000px) { .cb-contact__grid { grid-template-columns: minmax(0, 1fr); } .cb-letter { max-width: 620px; } }
