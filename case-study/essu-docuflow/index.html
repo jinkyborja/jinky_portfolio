@@ -61,12 +61,14 @@
     <section class="cb-screen cs-hero" aria-labelledby="csTitle">
       <div class="cb-bg" aria-hidden="true"></div>
       <p class="cb-brand"><a href="../../index.html#intro">JINKY SUSON</a></p>
-      <div class="cs-hero__grid">
-      <div class="cs-hero__copy">
+      <div class="cs-hero__head">
         <nav class="cs-crumb" aria-label="Breadcrumb"><a href="../../index.html#projects">&larr; All projects</a></nav>
         <p class="cb-label">Case study <span aria-hidden="true">/</span> UI-UX design<sup aria-hidden="true">™</sup></p>
         <h1 class="cs-hero__title" id="csTitle">ESSU DocuFlow</h1>
         <svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg>
+      </div>
+      <div class="cs-hero__grid">
+      <div class="cs-hero__copy">
         <p class="cs-hero__intro">A graduate student document request portal designed to make requesting and tracking university documents clearer.</p>
         <ul class="cb-chips" aria-label="Project tags"><li>SvelteKit</li><li>JavaScript</li><li>MySQL</li></ul>
         <div class="cs-hero__actions">
@@ -80,28 +82,32 @@
       <div class="cs-laptop">
         <button class="cb-laptop__body" type="button" data-cs-zoom data-full="../../images/essudocuflow-preview.png" data-caption="Sign-in screen" aria-label="Enlarge: ESSU DocuFlow sign-in screen">
           <span class="cb-laptop__lid"><span class="cb-laptop__view"><picture>
-            <source type="image/webp" srcset="../../images/essudocuflow-preview-800.webp 800w, ../../images/essudocuflow-preview.webp 1547w" sizes="(max-width: 960px) 90vw, 560px">
+            <source type="image/webp" srcset="../../images/essudocuflow-preview-800.webp 800w, ../../images/essudocuflow-preview.webp 1547w" sizes="(max-width: 1000px) 88vw, 48vw">
             <img src="../../images/essudocuflow-preview.png" alt="ESSU DocuFlow student document request portal sign-in screen" width="1547" height="768" fetchpriority="high">
           </picture></span></span>
           <span class="cb-laptop__base"></span>
         </button>
         <span class="cs-laptop__cap" aria-hidden="true">essu-docuflow-five.vercel.app</span>
       </div>
-      </div>
 
       <!-- Quick facts -->
-      <ul class="cs-facts" data-reveal aria-label="Quick facts">
+      <div class="cb-card cs-facts">
+        <p class="cb-card__title" aria-hidden="true">Quick facts</p>
+        <svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg>
+        <ul class="cs-rows" aria-label="Quick facts">
         <li><span class="cs-fact__k">Role</span><span class="cs-fact__v">UI/UX Designer &amp; Full-Stack Developer</span></li>
         <li><span class="cs-fact__k">Team</span><span class="cs-fact__v">Thesis team project. I handled the UI/UX design, frontend, backend and database.</span></li>
         <li><span class="cs-fact__k">Context</span><span class="cs-fact__v">Graduate thesis project, ESSU Graduate School</span></li>
         <li><span class="cs-fact__k">Platform</span><span class="cs-fact__v">Responsive web · Student, Admin &amp; Staff portals</span></li>
         <li><span class="cs-fact__k">Year</span><span class="cs-fact__v">2025–2026</span></li>
         <li><span class="cs-fact__k">Tools</span><span class="cs-fact__v">Figma, SvelteKit, Node.js, MySQL, Vercel</span></li>
-      </ul>
+        </ul>
+      </div>
+      </div>
     </section>
 
     <!-- ═════════ 01 PROBLEM ═════════ -->
-    <section class="cs-sec cs-sec--blue" id="problem" aria-labelledby="problemTitle">
+    <section class="cb-sec cb-sky cs-sec" id="problem" aria-labelledby="problemTitle">
       <div class="cs-sec__head" data-reveal>
         <p class="cb-label">Chapter 01</p>
         <h2 class="cs-sec__title" id="problemTitle">Problem &amp; Project Context</h2>
@@ -115,70 +121,76 @@
     </section>
 
     <!-- ═════════ 02 USERS ═════════ -->
-    <section class="cs-sec" id="users" aria-labelledby="usersTitle">
+    <section class="cb-sec cb-sky cs-sec" id="users" aria-labelledby="usersTitle">
       <div class="cs-sec__head" data-reveal>
         <p class="cb-label">Chapter 02</p>
         <h2 class="cs-sec__title" id="usersTitle">Project Objectives &amp; Target Users</h2>
       </div>
       <p class="cs-lead" data-reveal>I designed DocuFlow for Eastern Samar State University Graduate School students who request documents and the staff who receive and process them. I organized the experience across the Student, Admin, and Staff portals.</p>
       <ul class="cs-notes">
-        <li class="cs-note" data-reveal><strong>Student Portal</strong><span>Students request documents.</span></li>
-        <li class="cs-note" data-reveal><strong>Admin Portal</strong><span>Admins track request totals and pending work, manage every request in one queue, and review reports.</span></li>
-        <li class="cs-note" data-reveal><strong>Staff Portal</strong><span>Staff receive and process requests.</span></li>
+        <li class="cb-card cs-note" data-reveal><strong>Student Portal</strong><span>Students request documents.</span></li>
+        <li class="cb-card cs-note" data-reveal><strong>Admin Portal</strong><span>Admins track request totals and pending work, manage every request in one queue, and review reports.</span></li>
+        <li class="cb-card cs-note" data-reveal><strong>Staff Portal</strong><span>Staff receive and process requests.</span></li>
       </ul>
     </section>
 
     <!-- ═════════ 03 ROLE ═════════ -->
-    <section class="cs-sec cs-sec--blue" id="my-role" aria-labelledby="roleTitle">
+    <section class="cb-sec cb-sky cs-sec" id="my-role" aria-labelledby="roleTitle">
       <div class="cs-sec__head" data-reveal>
         <p class="cb-label">Chapter 03</p>
         <h2 class="cs-sec__title" id="roleTitle">My Role</h2>
       </div>
       <div class="cs-split">
-        <div class="cs-card cs-role" data-reveal>
+        <p class="cs-lead" data-reveal>As UI/UX designer and full-stack developer on our thesis team, I designed the Student, Admin and Staff interfaces in Figma and built them in SvelteKit with a Node.js and MySQL backend.</p>
+        <div class="cb-card cs-role" data-reveal>
           <p class="cb-label">Role</p>
           <p class="cs-role__title">UI/UX Designer &amp; Full-Stack Developer</p>
+          <svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg>
+          <ul class="cs-rows">
+            <li><span class="cs-fact__k">Team</span><span class="cs-fact__v">Thesis team project. I handled the UI/UX design, frontend, backend and database.</span></li>
+            <li><span class="cs-fact__k">Context</span><span class="cs-fact__v">Graduate thesis project, ESSU Graduate School</span></li>
+            <li><span class="cs-fact__k">Tools</span><span class="cs-fact__v">Figma, SvelteKit, Node.js, MySQL, Vercel</span></li>
+          </ul>
           <ul class="cb-chips" aria-label="What I designed">
             <li>Dashboards</li><li>Document request forms</li><li>Request tracking</li><li>Messaging</li><li>Document management</li>
           </ul>
         </div>
-        <p class="cs-lead" data-reveal>As UI/UX designer and full-stack developer on our thesis team, I designed the Student, Admin and Staff interfaces in Figma and built them in SvelteKit with a Node.js and MySQL backend.</p>
       </div>
     </section>
 
     <!-- ═════════ 04 PROCESS ═════════ -->
-    <section class="cs-sec" id="research" aria-labelledby="researchTitle">
+    <section class="cb-sec cb-sky cs-sec" id="research" aria-labelledby="researchTitle">
       <div class="cs-sec__head" data-reveal>
         <p class="cb-label">Chapter 04</p>
         <h2 class="cs-sec__title" id="researchTitle">Design Process &amp; Information Architecture</h2>
       </div>
       <p class="cs-lead" data-reveal>I mapped the student request flow from account access and document selection through request details, review, submission, and tracking to guide the final interfaces.</p>
-      <ol class="cs-steps" aria-label="Student request flow">
-        <li data-reveal><span class="cs-steps__num" aria-hidden="true">01</span><h3>Account access</h3><p>Users sign in and land in the portal for their role: Student, Admin or Staff.</p></li>
-        <li data-reveal><span class="cs-steps__num" aria-hidden="true">02</span><h3>Document selection</h3><p>A visible step indicator clarifies progress.</p></li>
-        <li data-reveal><span class="cs-steps__num" aria-hidden="true">03</span><h3>Request details</h3><p>Students add the details the office needs for each document before reviewing.</p></li>
-        <li data-reveal><span class="cs-steps__num" aria-hidden="true">04</span><h3>Review</h3><p>Request details come together in a scannable review table.</p></li>
-        <li data-reveal><span class="cs-steps__num" aria-hidden="true">05</span><h3>Submission</h3><p>Submitting sends the request to the Graduate School’s queue, where staff and admins can see it.</p></li>
-        <li data-reveal><span class="cs-steps__num" aria-hidden="true">06</span><h3>Tracking</h3><p>The tracking timeline sits with the request details, so students see status and context together.</p></li>
+      <ol class="cb-steps cs-steps" aria-label="Student request flow">
+        <li class="cb-card" data-reveal><span class="cb-steps__n" aria-hidden="true">01</span><h3>Account access</h3><p>Users sign in and land in the portal for their role: Student, Admin or Staff.</p></li>
+        <li class="cb-card" data-reveal><span class="cb-steps__n" aria-hidden="true">02</span><h3>Document selection</h3><p>A visible step indicator clarifies progress.</p></li>
+        <li class="cb-card" data-reveal><span class="cb-steps__n" aria-hidden="true">03</span><h3>Request details</h3><p>Students add the details the office needs for each document before reviewing.</p></li>
+        <li class="cb-card" data-reveal><span class="cb-steps__n" aria-hidden="true">04</span><h3>Review</h3><p>Request details come together in a scannable review table.</p></li>
+        <li class="cb-card" data-reveal><span class="cb-steps__n" aria-hidden="true">05</span><h3>Submission</h3><p>Submitting sends the request to the Graduate School’s queue, where staff and admins can see it.</p></li>
+        <li class="cb-card" data-reveal><span class="cb-steps__n" aria-hidden="true">06</span><h3>Tracking</h3><p>The tracking timeline sits with the request details, so students see status and context together.</p></li>
       </ol>
     </section>
 
     <!-- ═════════ 05 PATTERNS ═════════ -->
-    <section class="cs-sec cs-sec--blue" id="design-decisions" aria-labelledby="patternsTitle">
+    <section class="cb-sec cb-sky cs-sec" id="design-decisions" aria-labelledby="patternsTitle">
       <div class="cs-sec__head" data-reveal>
         <p class="cb-label">Chapter 05</p>
         <h2 class="cs-sec__title" id="patternsTitle">Interface Patterns</h2>
       </div>
       <p class="cs-lead" data-reveal>I brought request details together in a scannable review table and used a visible step indicator to clarify progress. I paired the tracking timeline with request details so students can see status and context together.</p>
       <ul class="cs-notes">
-        <li class="cs-note" data-reveal><strong>Scannable review table</strong><span>Request details in one place.</span></li>
-        <li class="cs-note" data-reveal><strong>Visible step indicator</strong><span>Progress stays clear.</span></li>
-        <li class="cs-note" data-reveal><strong>Timeline + details</strong><span>Status and context together.</span></li>
+        <li class="cb-card cs-note" data-reveal><strong>Scannable review table</strong><span>Request details in one place.</span></li>
+        <li class="cb-card cs-note" data-reveal><strong>Visible step indicator</strong><span>Progress stays clear.</span></li>
+        <li class="cb-card cs-note" data-reveal><strong>Timeline + details</strong><span>Status and context together.</span></li>
       </ul>
     </section>
 
     <!-- ═════════ 06 FINAL UI (gallery) ═════════ -->
-    <section class="cs-sec" id="final-ui" aria-labelledby="finalTitle">
+    <section class="cb-sec cb-sky cs-sec" id="final-ui" aria-labelledby="finalTitle">
       <div class="cs-sec__head" data-reveal>
         <p class="cb-label">Chapter 06</p>
         <h2 class="cs-sec__title" id="finalTitle">Final UI</h2>
@@ -189,21 +201,21 @@
       <div class="cs-gallery">
         <figure class="cs-shot" data-reveal>
           <button class="cs-frame cs-zoom" type="button" data-cs-zoom data-full="../../images/4_student_dashboard.png" data-caption="Student dashboard" aria-label="Enlarge: Student dashboard">
-            <picture><source type="image/webp" srcset="../../images/4_student_dashboard-800.webp 800w, ../../images/4_student_dashboard.webp 1599w" sizes="(max-width: 760px) 90vw, 380px"><img src="../../images/4_student_dashboard.png" alt="ESSU DocuFlow student portal dashboard with the next request step and recent notifications" width="1599" height="768" loading="lazy"></picture>
+            <picture><source type="image/webp" srcset="../../images/4_student_dashboard-800.webp 800w, ../../images/4_student_dashboard.webp 1599w" sizes="(max-width: 1000px) 92vw, 68vw"><img src="../../images/4_student_dashboard.png" alt="ESSU DocuFlow student portal dashboard with the next request step and recent notifications" width="1599" height="768" loading="lazy"></picture>
             <span class="cs-cap" aria-hidden="true">Student dashboard</span>
           </button>
           <figcaption class="cs-shot__note">The “Your next step” card tells students what to do next, so they don’t have to search the menus.</figcaption>
         </figure>
         <figure class="cs-shot" data-reveal>
           <button class="cs-frame cs-zoom" type="button" data-cs-zoom data-full="../../images/5_student_request_document.png" data-caption="Request document (select documents)" aria-label="Enlarge: Request document (select documents)">
-            <picture><source type="image/webp" srcset="../../images/5_student_request_document-800.webp 800w, ../../images/5_student_request_document.webp 1599w" sizes="(max-width: 760px) 90vw, 380px"><img src="../../images/5_student_request_document.png" alt="Student request document screen with a step indicator and selectable document types" width="1599" height="768" loading="lazy"></picture>
+            <picture><source type="image/webp" srcset="../../images/5_student_request_document-800.webp 800w, ../../images/5_student_request_document.webp 1599w" sizes="(max-width: 640px) 92vw, 46vw"><img src="../../images/5_student_request_document.png" alt="Student request document screen with a step indicator and selectable document types" width="1599" height="768" loading="lazy"></picture>
             <span class="cs-cap" aria-hidden="true">Request document (select documents)</span>
           </button>
           <figcaption class="cs-shot__note">Step indicator: a visible step indicator clarifies progress.</figcaption>
         </figure>
         <figure class="cs-shot" data-reveal>
           <button class="cs-frame cs-zoom" type="button" data-cs-zoom data-full="../../images/6_student_my_documents.png" data-caption="My documents (request tracking)" aria-label="Enlarge: My documents (request tracking)">
-            <picture><source type="image/webp" srcset="../../images/6_student_my_documents-800.webp 800w, ../../images/6_student_my_documents.webp 1599w" sizes="(max-width: 760px) 90vw, 380px"><img src="../../images/6_student_my_documents.png" alt="Student My Documents screen showing request status and document tracking details" width="1599" height="768" loading="lazy"></picture>
+            <picture><source type="image/webp" srcset="../../images/6_student_my_documents-800.webp 800w, ../../images/6_student_my_documents.webp 1599w" sizes="(max-width: 640px) 92vw, 46vw"><img src="../../images/6_student_my_documents.png" alt="Student My Documents screen showing request status and document tracking details" width="1599" height="768" loading="lazy"></picture>
             <span class="cs-cap" aria-hidden="true">My documents (request tracking)</span>
           </button>
           <figcaption class="cs-shot__note">Tracking with details: status sits with the request details, so students see status and context together.</figcaption>
@@ -214,20 +226,20 @@
       <div class="cs-gallery">
         <figure class="cs-shot" data-reveal>
           <button class="cs-frame cs-zoom" type="button" data-cs-zoom data-full="../../images/1_admin_dashboard.png" data-caption="Admin dashboard" aria-label="Enlarge: Admin dashboard">
-            <picture><source type="image/webp" srcset="../../images/1_admin_dashboard-800.webp 800w, ../../images/1_admin_dashboard.webp 1599w" sizes="(max-width: 760px) 90vw, 380px"><img src="../../images/1_admin_dashboard.png" alt="ESSU DocuFlow admin dashboard with request totals, pending work, and recent activity" width="1599" height="768" loading="lazy"></picture>
+            <picture><source type="image/webp" srcset="../../images/1_admin_dashboard-800.webp 800w, ../../images/1_admin_dashboard.webp 1599w" sizes="(max-width: 1000px) 92vw, 68vw"><img src="../../images/1_admin_dashboard.png" alt="ESSU DocuFlow admin dashboard with request totals, pending work, and recent activity" width="1599" height="768" loading="lazy"></picture>
             <span class="cs-cap" aria-hidden="true">Admin dashboard</span>
           </button>
         </figure>
         <figure class="cs-shot" data-reveal>
           <button class="cs-frame cs-zoom" type="button" data-cs-zoom data-full="../../images/2_admin_all_requests.png" data-caption="All requests (work queue)" aria-label="Enlarge: All requests (work queue)">
-            <picture><source type="image/webp" srcset="../../images/2_admin_all_requests-800.webp 800w, ../../images/2_admin_all_requests.webp 1599w" sizes="(max-width: 760px) 90vw, 380px"><img src="../../images/2_admin_all_requests.png" alt="Admin All Requests work queue with request status filters and a requests table" width="1599" height="768" loading="lazy"></picture>
+            <picture><source type="image/webp" srcset="../../images/2_admin_all_requests-800.webp 800w, ../../images/2_admin_all_requests.webp 1599w" sizes="(max-width: 640px) 92vw, 46vw"><img src="../../images/2_admin_all_requests.png" alt="Admin All Requests work queue with request status filters and a requests table" width="1599" height="768" loading="lazy"></picture>
             <span class="cs-cap" aria-hidden="true">All requests (work queue)</span>
           </button>
           <figcaption class="cs-shot__note">Status filters narrow the queue to what needs action, such as pending requests.</figcaption>
         </figure>
         <figure class="cs-shot" data-reveal>
           <button class="cs-frame cs-zoom" type="button" data-cs-zoom data-full="../../images/3_admin_reports.png?v=2" data-caption="Reports &amp; analytics" aria-label="Enlarge: Reports and analytics">
-            <picture><source type="image/webp" srcset="../../images/3_admin_reports-800.webp 800w, ../../images/3_admin_reports.webp 1599w" sizes="(max-width: 760px) 90vw, 380px"><img src="../../images/3_admin_reports.png?v=2" alt="Admin reports page with request totals, a monthly request volume chart, a status distribution donut and a recent requests table" width="1599" height="768" loading="lazy"></picture>
+            <picture><source type="image/webp" srcset="../../images/3_admin_reports-800.webp 800w, ../../images/3_admin_reports.webp 1599w" sizes="(max-width: 640px) 92vw, 46vw"><img src="../../images/3_admin_reports.png?v=2" alt="Admin reports page with request totals, a monthly request volume chart, a status distribution donut and a recent requests table" width="1599" height="768" loading="lazy"></picture>
             <span class="cs-cap" aria-hidden="true">Reports &amp; analytics</span>
           </button>
           <figcaption class="cs-shot__note">Reports &amp; analytics: request totals, monthly volume, status breakdown and recent requests.</figcaption>
@@ -237,7 +249,7 @@
     </section>
 
     <!-- ═════════ 07 SYSTEM OVERVIEW ═════════ -->
-    <section class="cs-sec cs-sec--blue" id="system-design-overview" aria-labelledby="systemTitle">
+    <section class="cb-sec cb-sky cs-sec" id="system-design-overview" aria-labelledby="systemTitle">
       <div class="cs-sec__head" data-reveal>
         <p class="cb-label">Chapter 07</p>
         <h2 class="cs-sec__title" id="systemTitle">System Design Overview</h2>
@@ -257,12 +269,12 @@
     </section>
 
     <!-- ═════════ 08 TECH STACK ═════════ -->
-    <section class="cs-sec" id="frontend-implementation" aria-labelledby="stackTitle">
+    <section class="cb-sec cb-sky cs-sec" id="frontend-implementation" aria-labelledby="stackTitle">
       <div class="cs-sec__head" data-reveal>
         <p class="cb-label">Chapter 08</p>
         <h2 class="cs-sec__title" id="stackTitle">Tech Stack &amp; Deployment</h2>
       </div>
-      <dl class="cs-stack" data-reveal>
+      <dl class="cb-card cs-stack" data-reveal>
         <div><dt class="cb-label">Frontend</dt><dd><ul class="cb-chips"><li>SvelteKit</li><li>Svelte</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
         <div><dt class="cb-label">Backend</dt><dd><ul class="cb-chips"><li>Node.js</li></ul></dd></div>
         <div><dt class="cb-label">Database</dt><dd><ul class="cb-chips"><li>MySQL</li></ul></dd></div>
@@ -272,15 +284,17 @@
     </section>
 
     <!-- ═════════ 09 REFLECTION ═════════ -->
-    <section class="cs-sec cs-sec--blue" id="reflection" aria-labelledby="reflectTitle">
+    <section class="cb-sec cb-sky cs-sec" id="reflection" aria-labelledby="reflectTitle">
       <div class="cs-sec__head" data-reveal>
         <p class="cb-label">Chapter 09</p>
         <h2 class="cs-sec__title" id="reflectTitle">Reflection</h2>
       </div>
       <div class="cs-reflect">
-        <article class="cs-card" data-reveal><h3>What I learned</h3><p>Doing both the design and the backend showed me that interface decisions depend on data. Request statuses had to be defined in the database before the UI could show them clearly. Working with a team also taught me to keep components consistent so everyone’s screens fit together.</p></article>
-        <article class="cs-card" data-reveal><h3>What I’d improve</h3><p>I’d test with real graduate students and Graduate School staff, and run a proper keyboard and contrast accessibility check.</p></article>
-        <article class="cs-card cs-reflect__wide" data-reveal><h3>Challenge and how I solved it</h3><p>Making three portals feel like one system, and adding messaging so students and staff could talk about a request without leaving DocuFlow.</p><p>I defined shared navigation, card and status components in Figma first, then reused them in SvelteKit. For messaging, I tied each conversation to its request in the database, so people see the right messages with the right request.</p></article>
+        <article class="cb-card" data-reveal><h3 class="cs-card__title">What I learned</h3><svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg><p>Doing both the design and the backend showed me that interface decisions depend on data. Request statuses had to be defined in the database before the UI could show them clearly. Working with a team also taught me to keep components consistent so everyone’s screens fit together.</p></article>
+        <article class="cb-card" data-reveal><h3 class="cs-card__title">What I’d improve</h3><svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg><p>I’d test with real graduate students and Graduate School staff, and run a proper keyboard and contrast accessibility check.</p></article>
+        <h3 class="cs-group cs-reflect__wide" data-reveal>Challenge and how I solved it</h3>
+        <article class="cb-card" data-reveal><h4 class="cs-card__title">Challenge</h4><svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg><p>Making three portals feel like one system, and adding messaging so students and staff could talk about a request without leaving DocuFlow.</p></article>
+        <article class="cb-card" data-reveal><h4 class="cs-card__title">Solution</h4><svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg><p>I defined shared navigation, card and status components in Figma first, then reused them in SvelteKit. For messaging, I tied each conversation to its request in the database, so people see the right messages with the right request.</p></article>
       </div>
     </section>
 
