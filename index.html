@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jinky Suson — UI/UX Designer &amp; Frontend Developer</title>
   <meta name="description" content="Jinky Suson — UI/UX Designer &amp; Frontend Developer">
-  <meta name="theme-color" content="#8B1538">
+  <meta name="theme-color" content="#001F58">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>
     /* Set theme + JS flag before first paint (avoids a flash of the wrong theme). */
@@ -15,70 +15,17 @@
       try { t = localStorage.getItem('portfolio-theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       d.setAttribute('data-theme', t);
-      /* Intro letter: once per session; never on #links or when coming back from a case study */
-      try {
-        if (!location.hash && !sessionStorage.getItem('introSeen') &&
-          document.referrer.indexOf(location.origin + '/case-study/') !== 0) d.classList.add('intro-on');
-      } catch (e) {}
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="images/jin.webp" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@0;1&family=Inter+Tight:wght@500;600;700;800&family=Covered+By+Your+Grace&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="images/jinky-cutout-placeholder.webp" fetchpriority="high">
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="pixel-dog.css">
+  <link rel="stylesheet" href="cobalt.css">
 </head>
 <body>
-  <!-- Intro: a mailbox drops a letter that writes itself (home.js). Shown only with html.intro-on -->
-  <div class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" aria-describedby="welcomeText" tabindex="-1">
-    <div class="welcome__scene" aria-hidden="true">
-      <svg class="mb" viewBox="0 0 260 320" fill="none" stroke="#6E0F2C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <ellipse cx="116" cy="300" rx="92" ry="11" fill="#6E0F2C" stroke="none"/>
-        <path fill="#FBD5E0" d="M98 158h34v141H98z"/><path stroke="#F7B9CB" stroke-width="8" d="m103 194 24-18M103 224l24-18M103 254l24-18M103 284l24-18"/>
-        <path stroke="#F7B9CB" d="M48 301q-1-13-8-18M49 301q0-14 3-22M50 301q3-11 10-14M178 303q-1-11-7-15M179 303q0-13 3-19M180 303q3-9 9-12"/>
-        <g class="mb-flag"><path fill="#FBD5E0" d="M58 62V6h6v56z"/><path fill="#F7B9CB" d="M64 8h44l-9 14 9 14H64z"/><path fill="#FFF0F4" stroke-width="2" d="M80 31c-5-3-8-6-8-9a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 3-3 6-8 9z"/></g>
-        <path fill="#F7B9CB" stroke="none" d="M26 160V96q0-50 50-50h126v114z"/>
-        <path stroke="#8B1538" stroke-opacity=".22" stroke-width="11" d="M48 158V96q0-28 18-44M174 158V48"/>
-        <path d="M202 46H76q-50 0-50 50v64h176"/>
-        <path fill="#6E0F2C" d="M178 160V96q0-50 24-50t24 50v64z"/>
-        <g class="mb-door"><path fill="#FBD5E0" d="M178 160V96q0-50 24-50t24 50v64z"/><circle cx="202" cy="76" r="4" fill="#8B1538"/></g>
-        <g class="mb-face"><g class="mb-cheeks" fill="#8B1538" fill-opacity=".32" stroke="none"><ellipse cx="78" cy="118" rx="10" ry="6"/><ellipse cx="148" cy="118" rx="10" ry="6"/></g>
-          <path class="mb-eyes" stroke-width="4" d="M82 104q8-10 16 0M128 104q8-10 16 0"/><path class="mb-mouth" stroke-width="4" d="M105 114q8 9 16 0"/></g>
-      </svg>
-      <div class="env">
-        <svg viewBox="0 0 120 82" stroke="#6E0F2C" stroke-width="2" stroke-linejoin="round">
-          <rect x="2" y="3" width="116" height="77" rx="5" fill="#FBD5E0"/>
-          <path class="env-open" fill="#FBD5E0" d="M4 4 54-45q6-5 12 0l50 49z"/>
-          <rect class="env-paper" x="12" y="8" width="96" height="66" rx="2" fill="#FFF0F4"/>
-          <path fill="#F7B9CB" d="M2 6 55 49q5 4 10 0l53-43v69q0 5-5 5H7q-5 0-5-5z"/><path fill="none" d="m4 78 42-34M116 78 74 44"/>
-          <path class="env-shut" fill="#F7B9CB" d="M2 6 53 52q7 6 14 0l51-46q-1-3-5-3H7Q3 3 2 6z"/>
-          <g class="env-cream" fill="#FFF0F4"><rect x="2" y="3" width="116" height="77" rx="5"/><path d="m4 78 42-34M116 78 74 44M2 6l51 46q7 6 14 0l51-46"/></g>
-          <path class="env-shut" fill="#F7B9CB" d="M60 66C49 59 43 54 43 47a8.5 8.5 0 0 1 17-4 8.5 8.5 0 0 1 17 4c0 7-6 12-17 19z"/>
-        </svg>
-      </div>
-      <svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg><svg class="w-heart" viewBox="0 0 24 24"><use href="#i-heart"/></svg>
-    </div>
-    <div class="welcome__scroll">
-      <div class="welcome__letter">
-        <span class="stamp welcome__paper" aria-hidden="true"></span>
-        <h2 id="welcomeTitle" data-write>Dear <span>visitor</span>,</h2>
-        <div id="welcomeText">
-          <p data-write>Welcome to my portfolio! I'm Jinky, a beginner UI/UX designer and frontend developer who is still learning and growing with every project. Thank you for taking the time to look at my work.</p>
-          <p data-write>For the best view, please open this on a desktop or laptop. It works on phones and tablets too, but this portfolio was designed for a bigger screen.</p>
-          <p class="welcome__sign" data-write>— Jinky ♡</p>
-          <div class="welcome__ps"><p data-write>P.S. Milky and Orange live in the footer. Say hi!</p><span class="welcome__pets" aria-hidden="true"></span></div>
-        </div>
-        <div class="welcome__end">
-          <p class="welcome__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>Best viewed on a desktop</p>
-          <button type="button" class="btn btn--wine" data-enter>Okay, let's go <span aria-hidden="true">→</span></button>
-        </div>
-        <div class="pen" aria-hidden="true"><svg viewBox="0 -12 160 24" stroke="#FFF0F4" stroke-linejoin="round"><path fill="#6E0F2C" d="M0 0 24-7v14zM52-9h96q10 0 10 9t-10 9H52z"/><path fill="#F7B9CB" d="m24-7 30-2V9L24 7z"/><path fill="none" stroke-width="2" d="m7 0 12-2M66-4h66"/></svg></div>
-      </div>
-    </div>
-    <p class="welcome__skip" aria-hidden="true">click to skip the animation</p>
-  </div>
-
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- Reusable decorative icons -->
@@ -88,30 +35,10 @@
     <symbol id="i-arrow" viewBox="0 0 40 24"><path d="M2 5c10-2 24 0 31 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M26 15.5l7.4 3.2 1.4-7.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
-  <!-- Faint handwriting texture (parallax) -->
-  <div class="script-bg" aria-hidden="true">
-    <div class="script-bg__layer" id="scriptBg">
-      <p>dear future self, keep designing with kindness and curiosity</p>
-      <p>every interface is a small conversation with someone you may never meet</p>
-      <p>make it clear, make it gentle, make it feel effortless</p>
-      <p>sketch, test, listen, refine, and then refine once more</p>
-      <p>white space is not empty, it is room to breathe</p>
-      <p>good things are built slowly, one honest pixel at a time</p>
-      <p>dear future self, keep designing with kindness and curiosity</p>
-      <p>every interface is a small conversation with someone you may never meet</p>
-      <p>make it clear, make it gentle, make it feel effortless</p>
-      <p>sketch, test, listen, refine, and then refine once more</p>
-      <p>white space is not empty, it is room to breathe</p>
-      <p>good things are built slowly, one honest pixel at a time</p>
-      <p>dear future self, keep designing with kindness and curiosity</p>
-      <p>every interface is a small conversation with someone you may never meet</p>
-    </div>
-  </div>
-
-  <header class="topbar">
-    <div class="topbar__inner">
-      <a class="topbar__brand" href="#intro">Jinky Suson</a>
-      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+  <header class="cb-bar">
+    <div class="cb-bar__side">
+      <button class="cb-tag cb-menu-btn" type="button" aria-expanded="false" aria-controls="cbMenu">menu</button>
+      <nav class="cb-menu" id="cbMenu" aria-label="Main navigation" hidden>
         <a href="#intro">Home</a>
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
@@ -120,142 +47,83 @@
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
-        <svg class="theme-toggle__svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-          <g class="theme-toggle__swirl" transform="rotate(25 50 50)">
-            <path class="theme-toggle__c" d="M50 2 A48 48 0 0 0 50 98 Z"/>
-            <path class="theme-toggle__rest" d="M50 2 A48 48 0 0 1 50 98 Z"/>
-            <circle class="theme-toggle__rest" cx="50" cy="50" r="22"/>
-          </g>
-          <circle class="theme-toggle__ring" cx="50" cy="50" r="47"/>
-          <circle class="theme-toggle__edge" cx="50" cy="50" r="49"/>
-        </svg>
+      <a class="cb-tag cb-bar__portfolio" href="#projects">portfolio</a>
+    </div>
+    <div class="cb-bar__side">
+      <button id="themeToggle" class="cb-tag cb-theme" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="cb-theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+        <svg class="cb-theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM3.5 4.9l1.4-1.4 2.8 2.8-1.4 1.4zM16.3 17.7l1.4-1.4 2.8 2.8-1.4 1.4zM3.5 19.1l2.8-2.8 1.4 1.4-2.8 2.8zM16.3 6.3l2.8-2.8 1.4 1.4-2.8 2.8z"/></svg>
       </button>
-      <button class="nav-toggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation">
-        <span class="nav-toggle__icon" aria-hidden="true"></span>
-      </button>
+      <a class="cb-tag" href="#contact">contact</a>
+      <a class="cb-tag" href="mailto:jinkysuson09@gmail.com">discuss a project</a>
     </div>
   </header>
 
-  <main class="page" id="main-content">
+  <main class="page page--cobalt" id="main-content">
 
     <!-- ═════════ HERO ═════════ -->
-    <section class="slide slide--pink hero edge-wave-bottom" id="intro" aria-labelledby="heroTitle">
-      <div class="hero__copy">
-        <p class="tiny-label" data-reveal>UI/UX Design &amp; Frontend Development<sup aria-hidden="true">™</sup> <span aria-hidden="true">—</span> BSIT, Eastern Samar State University <span aria-hidden="true">/</span> Philippines</p>
-        <h1 class="hero__title display" id="heroTitle" tabindex="-1" data-reveal>
-          <span class="line">I design the</span>
-          <span class="line"><mark class="hl">interface,</mark></span>
-          <span class="line">then build</span>
-          <span class="line">the system</span>
-          <span class="line">behind it.</span>
-        </h1>
-        <p class="hero__description" data-reveal>I’m Jinky Suson, a UI/UX designer and frontend developer from Eastern Samar. I design in Figma and build with HTML, CSS, JavaScript and SvelteKit. I also build the backends and databases for my projects.</p>
-        <div class="hero__actions" data-reveal>
-          <span class="script-note script-note--cta" aria-hidden="true">read here <svg class="script-note__arrow"><use href="#i-arrow"/></svg></span>
-          <a href="#projects" class="btn btn--wine">View my work <span aria-hidden="true">&darr;</span></a>
-          <a href="#contact" class="btn btn--outline">Contact me</a>
+    <section class="cb-screen cb-hero" id="intro" aria-labelledby="heroTitle">
+      <div class="cb-bg" aria-hidden="true"></div>
+      <p class="cb-word">JINKY SUSON</p>
+      <p class="cb-script">ui/ux + frontend</p>
+      <!-- Temporary cut-out: swap for images/jinky-cutout.png when it is ready -->
+      <div class="cb-photo"><img src="images/jinky-cutout-placeholder.webp" alt="Portrait of Jinky Suson" width="1254" height="1254" fetchpriority="high"></div>
+      <div class="cb-desk"><p>UI/UX Design &amp; Frontend Development<sup aria-hidden="true">™</sup> <span aria-hidden="true">—</span> BSIT, Eastern Samar State University <span aria-hidden="true">/</span> Philippines</p></div>
+      <div class="cb-intro">
+        <h1 id="heroTitle" tabindex="-1">I design the interface, then build the system behind it.</h1>
+        <p>I’m Jinky Suson, a UI/UX designer and frontend developer from Eastern Samar. I design in Figma and build with HTML, CSS, JavaScript and SvelteKit. I also build the backends and databases for my projects.</p>
+        <div class="cb-tags">
+          <a class="cb-tag" href="#projects">view my work <span aria-hidden="true">↓</span></a>
+          <a class="cb-tag" href="#contact">contact me</a>
         </div>
       </div>
-
-      <div class="hero__collage" data-reveal>
-        <figure class="hero__portrait wavy-frame">
-          <img class="arch" src="images/jin.webp" alt="Portrait of Jinky Suson" width="1254" height="1254" fetchpriority="high">
-        </figure>
-        <!-- Supporting polaroids: replace with extra photos of yourself when available -->
-        <div class="polaroid polaroid--sm hero__pol hero__pol--a" style="--rot:-8deg" aria-hidden="true">
-          <img src="images/jin.webp" alt="" width="1254" height="1254" loading="lazy" class="crop-face">
-          <span class="polaroid__caption">hello!</span>
-        </div>
-        <div class="polaroid polaroid--sm hero__pol hero__pol--b" style="--rot:7deg" aria-hidden="true">
-          <picture>
-            <source type="image/webp" srcset="images/essudocuflow-preview-800.webp 800w, images/essudocuflow-preview.webp 1547w" sizes="200px">
-            <img src="images/essudocuflow-preview.png" alt="" width="1547" height="768" loading="lazy" class="crop-cover">
-          </picture>
-          <span class="polaroid__caption">work in progress</span>
-        </div>
-        <div class="stamp hero__stamp" aria-hidden="true"><span>About<br>me</span></div>
-        <svg class="deco deco--heart hero__heart" data-float="0.18" aria-hidden="true"><use href="#i-heart"/></svg>
-        <svg class="deco deco--sparkle hero__spark" data-float="-0.12" aria-hidden="true"><use href="#i-sparkle"/></svg>
-        <svg class="deco deco--sparkle hero__spark2" data-float="0.08" aria-hidden="true"><use href="#i-sparkle"/></svg>
-      </div>
-    </section>
-
-    <aside class="interlude" aria-label="A note on design" data-reveal>
-      <p class="interlude__quote">Good design isn’t loud. <em>It simply</em> makes sense.</p>
-      <p class="interlude__sign">— a note to myself</p>
-    </aside>
-
-    <!-- ═════════ ABOUT ═════════ -->
-    <section class="slide slide--pink about" id="about" aria-labelledby="aboutTitle">
-      <div class="about__left">
-        <p class="script-note script-note--light" aria-hidden="true">a little about me</p>
-        <h2 class="display display--lg about__title" id="aboutTitle" data-reveal>About</h2>
-        <figure class="wavy-frame wavy-frame--pink about__quote" data-reveal>
-          <blockquote>
-            <p>“I design for the person on the <em>other side</em> of the screen.”</p>
-          </blockquote>
-        </figure>
-        <svg class="deco deco--heart about__heart" data-float="0.14" aria-hidden="true"><use href="#i-heart"/></svg>
-      </div>
-      <div class="about__right">
-        <div class="about__content" data-reveal>
-          <p class="about__text about__text--lead">I’m a BSIT student at Eastern Samar State University who designs interfaces and builds them. For my thesis, ESSU DocuFlow, our team built a document-request portal for the Graduate School. I designed it and also developed the backend, so my role there was UI/UX Designer &amp; <span style="white-space: nowrap">Full-Stack</span> Developer.</p>
-          <p class="about__text">Outside that, I’ve built E-Index and an RFID library system on my own, from Figma screens to a deployed backend and database. I care about interfaces that are easy to understand, and I’m looking for a team where I can keep doing both sides of the work.</p>
-        </div>
-        <div class="stamp stamp--wine about__badge" data-reveal>
-          <span class="about__badge-dot" aria-hidden="true"></span>
-          <span>Open to<br>opportunities</span>
+      <div class="cb-badge">
+        <span class="cb-badge__strap" aria-hidden="true"></span>
+        <svg class="cb-badge__clip" viewBox="0 0 24 36" fill="none" stroke="#8592a6" stroke-width="3" aria-hidden="true"><path d="M7 2h10v7H7z" fill="#c9d2de"/><path d="M12 9v5M12 14c-6 0-7 5-7 9s3 9 7 9 7-4 7-9"/></svg>
+        <div class="cb-badge__card">
+          <p class="cb-badge__role">UI/UX Designer &amp; Frontend Developer</p>
+          <img src="images/jin.webp" alt="" width="1254" height="1254">
+          <dl class="cb-rows">
+            <div><dt>Name</dt><dd>Jinky Suson</dd></div>
+            <div><dt>Location</dt><dd>Eastern Samar, Philippines</dd></div>
+            <div><dt>Email</dt><dd>jinkysuson09<wbr>@gmail.com</dd></div>
+          </dl>
         </div>
       </div>
     </section>
-
-    <!-- ═════════ SKILLS ═════════ -->
-    <section class="slide slide--wine skills-slide" id="skills" aria-labelledby="skillsTitle">
-      <div class="section-head">
-        <p class="tiny-label tiny-label--light">What I work with</p>
-        <h2 class="display display--lg" id="skillsTitle" data-reveal>Skills <span class="amp">&amp;</span> Tools</h2>
-        <p class="section-head__serif" data-reveal>The toolkit behind <em>every</em> screen I make.</p>
-      </div>
-      <div class="bento">
-        <article class="bento__card bento__card--uiux wavy-frame wavy-frame--pink" data-reveal>
-          <h3 class="bento__title">UI/UX Design</h3>
-          <ul class="chips chips--wine">
-            <li>Figma</li><li>Wireframing</li><li>Prototyping</li><li>Visual hierarchy</li>
-            <li>Responsive UI design</li><li>Accessibility basics</li><li>WordPress</li><li>Framer</li>
-          </ul>
-          <span class="script-note bento__note" aria-hidden="true">my happy place ♡</span>
-        </article>
-        <article class="bento__card bento__card--front stamp stamp--cream" data-reveal>
-          <h3 class="bento__title">Frontend Development</h3>
-          <ul class="chips chips--wine">
-            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Svelte</li><li>SvelteKit</li><li>Responsive layouts</li>
-          </ul>
-        </article>
-        <article class="bento__card bento__card--back checker" data-reveal>
-          <div class="bento__inner">
-            <h3 class="bento__title">Backend &amp; Database</h3>
-            <ul class="chips chips--wine">
-              <li>Node.js</li><li>MySQL</li><li>PostgreSQL</li>
-            </ul>
-          </div>
-        </article>
-        <article class="bento__card bento__card--tools" data-reveal>
-          <h3 class="bento__title">Development Tools</h3>
-          <ul class="chips chips--pink">
-            <li>VS Code</li><li>Git</li><li>GitHub</li><li>Chrome DevTools</li><li>Aiven</li><li>HeidiSQL</li><li>Vercel</li><li>Render</li><li>Netlify</li>
-          </ul>
-          <svg class="deco deco--sparkle bento__spark" aria-hidden="true"><use href="#i-sparkle"/></svg>
-        </article>
-      </div>
-    </section>
-
-    <aside class="interlude" aria-label="A note on design" data-reveal>
-      <p class="interlude__quote">Every pixel is a <em>small promise</em> to the person using it.</p>
-    </aside>
 
     <!-- ═════════ PROJECTS ═════════ -->
     <section class="projects" id="projects" aria-labelledby="projectsTitle">
+      <article class="cb-screen cb-case" id="case-docuflow" aria-labelledby="docuflowTitle">
+        <div class="cb-bg" aria-hidden="true"></div>
+        <p class="cb-brand">JINKY SUSON</p>
+        <div class="cb-laptop"><a class="cb-laptop__body" href="case-study/essu-docuflow/index.html" aria-label="View ESSU DocuFlow case study">
+          <span class="cb-laptop__lid"><span class="cb-laptop__view"><picture>
+            <source type="image/webp" srcset="images/essudocuflow-preview-800.webp 800w, images/essudocuflow-preview.webp 1547w" sizes="(max-width: 1000px) 112vw, 80vw">
+            <img src="images/essudocuflow-preview.png" alt="ESSU DocuFlow student document request portal sign-in screen" width="1547" height="768" loading="lazy">
+          </picture></span></span>
+          <span class="cb-laptop__base"></span>
+        </a></div>
+        <div class="cb-info">
+          <h3 id="docuflowTitle">ESSU DocuFlow</h3>
+          <svg class="cb-squiggle" viewBox="0 0 200 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M2 5q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0"/></svg>
+          <dl class="cb-rows">
+            <div><dt>Role</dt><dd>UI/UX Designer &amp; Full-Stack Developer</dd></div>
+            <div><dt>Type</dt><dd>Thesis project (team)</dd></div>
+            <div><dt>Year</dt><dd><span class="cb-todo">[add year]</span></dd></div>
+          </dl>
+        </div>
+        <div class="cb-text">
+          <p>A portal for graduate students to request documents, track progress, and message university teams.</p>
+          <p>SvelteKit / JavaScript / MySQL</p>
+          <div class="cb-tags">
+            <a class="cb-tag" href="case-study/essu-docuflow/index.html">View case study <span aria-hidden="true">↗</span></a>
+            <a class="cb-tag" href="https://essu-docuflow-five.vercel.app/login" target="_blank" rel="noopener noreferrer" aria-label="View live: ESSU DocuFlow (opens in a new tab)">View live <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <a class="cb-next" href="#case-eindex"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
+      </article>
+
       <div class="section-head section-head--page">
         <p class="tiny-label">Selected work <sup aria-hidden="true">™</sup></p>
         <h2 class="display display--xl" id="projectsTitle" data-reveal>Featured Projects</h2>
@@ -264,28 +132,7 @@
       </div>
 
       <div class="project-list">
-        <article class="project slide slide--wine" aria-labelledby="docuflowTitle">
-          <a class="project__media" style="--rot:-3deg" href="case-study/essu-docuflow/index.html" aria-label="View ESSU DocuFlow case study" data-reveal><span class="polaroid">
-            <picture>
-              <source type="image/webp" srcset="images/essudocuflow-preview-800.webp 800w, images/essudocuflow-preview.webp 1547w" sizes="(max-width: 860px) 90vw, 560px">
-              <img src="images/essudocuflow-preview.png" alt="ESSU DocuFlow student document request portal sign-in screen" width="1547" height="768" loading="lazy">
-            </picture>
-            <span class="polaroid__caption">case study no. 01</span>
-            </span>
-          </a>
-          <div class="project__content" data-reveal>
-            <p class="tiny-label tiny-label--light">Thesis project (team) · UI/UX Designer &amp; Full-Stack Developer</p>
-            <h3 class="project__title display" id="docuflowTitle">ESSU DocuFlow</h3>
-            <p class="project__description">A portal for graduate students to request documents, track progress, and message university teams.</p>
-            <ul class="chips chips--pink" aria-label="Project tags"><li>SvelteKit</li><li>JavaScript</li><li>MySQL</li></ul>
-            <div class="project__actions">
-              <a class="btn btn--cream" href="case-study/essu-docuflow/index.html">View Case Study <span aria-hidden="true">↗</span></a>
-              <a class="btn btn--outline-light" href="https://essu-docuflow-five.vercel.app/login" target="_blank" rel="noopener noreferrer" aria-label="View ESSU DocuFlow live (opens in a new tab)">View Live <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project slide slide--pink project--flip" aria-labelledby="eindexTitle">
+        <article class="project slide slide--pink project--flip" id="case-eindex" aria-labelledby="eindexTitle">
           <a class="project__media" href="case-study/e-index-system/index.html" aria-label="View E-Index System case study" data-reveal><span class="wavy-frame wavy-frame--wine">
             <img src="images/eindex-login.png" alt="E-Index academic portal login screen" width="1599" height="768" loading="lazy">
             </span>
@@ -371,6 +218,79 @@
         </article>
       </div>
     </section>
+
+    <aside class="interlude" aria-label="A note on design" data-reveal>
+      <p class="interlude__quote">Good design isn’t loud. <em>It simply</em> makes sense.</p>
+      <p class="interlude__sign">— a note to myself</p>
+    </aside>
+
+    <!-- ═════════ ABOUT ═════════ -->
+    <section class="slide slide--pink about" id="about" aria-labelledby="aboutTitle">
+      <div class="about__left">
+        <p class="script-note script-note--light" aria-hidden="true">a little about me</p>
+        <h2 class="display display--lg about__title" id="aboutTitle" data-reveal>About</h2>
+        <figure class="wavy-frame wavy-frame--pink about__quote" data-reveal>
+          <blockquote>
+            <p>“I design for the person on the <em>other side</em> of the screen.”</p>
+          </blockquote>
+        </figure>
+        <svg class="deco deco--heart about__heart" data-float="0.14" aria-hidden="true"><use href="#i-heart"/></svg>
+      </div>
+      <div class="about__right">
+        <div class="about__content" data-reveal>
+          <p class="about__text about__text--lead">I’m a BSIT student at Eastern Samar State University who designs interfaces and builds them. For my thesis, ESSU DocuFlow, our team built a document-request portal for the Graduate School. I designed it and also developed the backend, so my role there was UI/UX Designer &amp; <span style="white-space: nowrap">Full-Stack</span> Developer.</p>
+          <p class="about__text">Outside that, I’ve built E-Index and an RFID library system on my own, from Figma screens to a deployed backend and database. I care about interfaces that are easy to understand, and I’m looking for a team where I can keep doing both sides of the work.</p>
+        </div>
+        <div class="stamp stamp--wine about__badge" data-reveal>
+          <span class="about__badge-dot" aria-hidden="true"></span>
+          <span>Open to<br>opportunities</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ SKILLS ═════════ -->
+    <section class="slide slide--wine skills-slide" id="skills" aria-labelledby="skillsTitle">
+      <div class="section-head">
+        <p class="tiny-label tiny-label--light">What I work with</p>
+        <h2 class="display display--lg" id="skillsTitle" data-reveal>Skills <span class="amp">&amp;</span> Tools</h2>
+        <p class="section-head__serif" data-reveal>The toolkit behind <em>every</em> screen I make.</p>
+      </div>
+      <div class="bento">
+        <article class="bento__card bento__card--uiux wavy-frame wavy-frame--pink" data-reveal>
+          <h3 class="bento__title">UI/UX Design</h3>
+          <ul class="chips chips--wine">
+            <li>Figma</li><li>Wireframing</li><li>Prototyping</li><li>Visual hierarchy</li>
+            <li>Responsive UI design</li><li>Accessibility basics</li><li>WordPress</li><li>Framer</li>
+          </ul>
+          <span class="script-note bento__note" aria-hidden="true">my happy place ♡</span>
+        </article>
+        <article class="bento__card bento__card--front stamp stamp--cream" data-reveal>
+          <h3 class="bento__title">Frontend Development</h3>
+          <ul class="chips chips--wine">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Svelte</li><li>SvelteKit</li><li>Responsive layouts</li>
+          </ul>
+        </article>
+        <article class="bento__card bento__card--back checker" data-reveal>
+          <div class="bento__inner">
+            <h3 class="bento__title">Backend &amp; Database</h3>
+            <ul class="chips chips--wine">
+              <li>Node.js</li><li>MySQL</li><li>PostgreSQL</li>
+            </ul>
+          </div>
+        </article>
+        <article class="bento__card bento__card--tools" data-reveal>
+          <h3 class="bento__title">Development Tools</h3>
+          <ul class="chips chips--pink">
+            <li>VS Code</li><li>Git</li><li>GitHub</li><li>Chrome DevTools</li><li>Aiven</li><li>HeidiSQL</li><li>Vercel</li><li>Render</li><li>Netlify</li>
+          </ul>
+          <svg class="deco deco--sparkle bento__spark" aria-hidden="true"><use href="#i-sparkle"/></svg>
+        </article>
+      </div>
+    </section>
+
+    <aside class="interlude" aria-label="A note on design" data-reveal>
+      <p class="interlude__quote">Every pixel is a <em>small promise</em> to the person using it.</p>
+    </aside>
 
     <aside class="interlude" aria-label="A note on design" data-reveal>
       <p class="interlude__quote">Design slowly, <em>build</em> carefully, keep learning.</p>
@@ -508,7 +428,8 @@
   </div>
 
   <script src="script.js"></script>
-  <script src="home.js" defer onerror="document.documentElement.classList.remove('intro-on')"></script>
+  <script src="home.js" defer></script>
   <script src="pixel-dog.js" defer></script>
+  <script src="cobalt.js" defer></script>
 </body>
 </html>
