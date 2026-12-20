@@ -23,6 +23,7 @@
   <link rel="preload" as="image" type="image/webp" imagesrcset="images/jinky-cutout-800.webp 800w, images/jinky-cutout.webp 1254w" imagesizes="(max-width: 1000px) min(106vw, 800px), 97vh" fetchpriority="high">
   <link rel="stylesheet" href="pixel-dog.css">
   <link rel="stylesheet" href="cobalt.css">
+  <link rel="stylesheet" href="motion.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -56,7 +57,7 @@
     <!-- ═════════ HERO ═════════ -->
     <section class="cb-screen cb-hero" id="intro" aria-label="Jinky Suson">
       <div class="cb-bg" aria-hidden="true"></div>
-      <p class="cb-word">JINKY SUSON</p>
+      <p class="cb-word"><span class="cb-vh">JINKY SUSON</span><span aria-hidden="true"><span style="--i:0">J</span><span style="--i:1">I</span><span style="--i:2">N</span><span style="--i:3">K</span><span style="--i:4">Y</span> <span style="--i:5">S</span><span style="--i:6">U</span><span style="--i:7">S</span><span style="--i:8">O</span><span style="--i:9">N</span></span></p>
       <p class="cb-script">ui/ux + frontend</p>
       <div class="cb-stage">
         <div class="cb-floor" aria-hidden="true"></div>
@@ -67,7 +68,7 @@
           <img src="images/jinky-cutout.png" alt="Portrait of Jinky Suson" width="1254" height="1254" fetchpriority="high">
         </picture></div>
         <div class="cb-stage__laptop" aria-hidden="true">
-          <span class="cb-laptop__lid"><span class="cb-laptop__view"><img src="images/essudocuflow-preview-800.webp" alt="" width="800" height="397"></span></span>
+          <span class="cb-laptop__lid"><span class="cb-laptop__view" style="--lq:url(data:image/webp;base64,UklGRnwCAABXRUJQVlA4WAoAAAAgAAAAFwAACwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggjgAAAPADAJ0BKhgADAA+tUqeSackIqEwCADgFolAAAlRTWShwI147G0C9AAA/uv6o7/VSbYw1rtzQ18KVCpC+TIHM7o6js9PuHkxA0ARa7PJoBTG1R99RnftRO/7fbZ3K5/8maxt+dyhyEgziYfvOEMNEz8ZatzbIiiduv7kiCtzuU3LGSI+Zz4gYcI/NEnAAAA=)"><img src="images/essudocuflow-preview-800.webp" alt="" width="800" height="397"></span></span>
           <span class="cb-laptop__base"></span>
         </div>
       </div>
@@ -111,11 +112,11 @@
         <p class="cb-lead" data-reveal>A closer look at the interfaces and systems I’ve designed and built.</p>
       </div></div>
 
-      <article class="cb-screen cb-case" id="case-docuflow" aria-labelledby="docuflowTitle">
+      <article class="cb-screen cb-case" id="essu-docuflow" aria-labelledby="docuflowTitle">
         <div class="cb-bg" aria-hidden="true"></div>
         <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
         <div class="cb-laptop"><a class="cb-laptop__body" href="case-study/essu-docuflow/index.html" aria-label="View ESSU DocuFlow case study">
-          <span class="cb-laptop__lid"><span class="cb-laptop__view"><picture>
+          <span class="cb-laptop__lid"><span class="cb-laptop__view" style="--lq:url(data:image/webp;base64,UklGRnwCAABXRUJQVlA4WAoAAAAgAAAAFwAACwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggjgAAAPADAJ0BKhgADAA+tUqeSackIqEwCADgFolAAAlRTWShwI147G0C9AAA/uv6o7/VSbYw1rtzQ18KVCpC+TIHM7o6js9PuHkxA0ARa7PJoBTG1R99RnftRO/7fbZ3K5/8maxt+dyhyEgziYfvOEMNEz8ZatzbIiiduv7kiCtzuU3LGSI+Zz4gYcI/NEnAAAA=)"><picture>
             <source type="image/webp" srcset="images/essudocuflow-preview-800.webp 800w, images/essudocuflow-preview.webp 1547w" sizes="(max-width: 1000px) 112vw, 80vw">
             <img src="images/essudocuflow-preview.png" alt="ESSU DocuFlow student document request portal sign-in screen" width="1547" height="768" loading="lazy">
           </picture></span></span>
@@ -138,14 +139,14 @@
             <a class="cb-tag" href="https://essu-docuflow-five.vercel.app/login" target="_blank" rel="noopener noreferrer" aria-label="View live: ESSU DocuFlow (opens in a new tab)">View live <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <a class="cb-next" href="#case-eindex"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
+        <a class="cb-next" href="#e-index"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
       </article>
 
-      <article class="cb-screen cb-case cb-case--flip" id="case-eindex" aria-labelledby="eindexTitle">
+      <article class="cb-screen cb-case cb-case--flip" id="e-index" aria-labelledby="eindexTitle">
         <div class="cb-bg" aria-hidden="true"></div>
         <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
         <div class="cb-laptop"><a class="cb-laptop__body" href="case-study/e-index-system/index.html" aria-label="View E-Index System case study">
-          <span class="cb-laptop__lid"><span class="cb-laptop__view"><picture>
+          <span class="cb-laptop__lid"><span class="cb-laptop__view" style="--lq:url(data:image/webp;base64,UklGRnoCAABXRUJQVlA4WAoAAAAgAAAAFwAACwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggjAAAANADAJ0BKhgADAA+tUieSackIqEwCADgFolAAHxaQXSjj+Bf/DChAAD+7m4d+FHoMxPBUSkrzSamV3FclNb2wXfijuISQhRO2cZhs4DYV7O/W5firO1Io5TZJZXGwqC3wL5u2eEEx37iNFFn+WZlVJ4v1aJMgZsN+jvtLiUTt8zEywwdDW/iz9PUUAAA)"><picture>
             <source type="image/webp" srcset="images/eindex-login-800.webp 800w, images/eindex-login.webp 1599w" sizes="(max-width: 1000px) 112vw, 80vw">
             <img src="images/eindex-login.png" alt="E-Index academic portal login screen" width="1599" height="768" loading="lazy">
           </picture></span></span>
@@ -168,14 +169,14 @@
             <a class="cb-tag" href="https://e-index-fr8e.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="View live: E-Index System (opens in a new tab)">View live <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <a class="cb-next" href="#case-sapao"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
+        <a class="cb-next" href="#sapao-coast"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
       </article>
 
-      <article class="cb-screen cb-case" id="case-sapao" aria-labelledby="sapaoTitle">
+      <article class="cb-screen cb-case" id="sapao-coast" aria-labelledby="sapaoTitle">
         <div class="cb-bg" aria-hidden="true"></div>
         <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
         <div class="cb-laptop"><a class="cb-laptop__body" href="case-study/sapao-coast-extensions/index.html" aria-label="View Sapao Coast case study">
-          <span class="cb-laptop__lid"><span class="cb-laptop__view"><picture>
+          <span class="cb-laptop__lid"><span class="cb-laptop__view" style="--lq:url(data:image/webp;base64,UklGRpICAABXRUJQVlA4WAoAAAAgAAAAFwAACwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggpAAAALAEAJ0BKhgADAA+tUifSickIqGwCADgFolqAJ0yhHgZz40XWz3p1iblE7zKOgAA/qunQF2ILvuKh0FN1OXuh4mNGrd4MY3iSg//8lSvzO3gcfvJwarx1KvBffk628gM4MrDKasVSZ9HY624T/X/HmbStPiXvRQlSl2GVdNIS1SuaJ9qGfWhYuv8DYfxo0CY9+Ta5nAJBfPDdIdRxfx8Y1RFhrwA)"><picture>
             <source type="image/webp" srcset="images/sapao-coast-homepage-800.webp 800w, images/sapao-coast-homepage.webp 1592w" sizes="(max-width: 1000px) 112vw, 80vw">
             <img src="images/sapao-coast-homepage.jpg" alt="Sapao Coast homepage featuring the beach, coconut palms, and destination navigation" width="1592" height="768" loading="lazy">
           </picture></span></span>
@@ -198,14 +199,14 @@
             <a class="cb-tag" href="https://sapao-coast-three.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="View live: Sapao Coast (opens in a new tab)">View live <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <a class="cb-next" href="#case-rfid"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
+        <a class="cb-next" href="#rfid-library"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
       </article>
 
-      <article class="cb-screen cb-case cb-case--flip cb-case--night" id="case-rfid" aria-labelledby="rfidTitle">
+      <article class="cb-screen cb-case cb-case--flip cb-case--night" id="rfid-library" aria-labelledby="rfidTitle">
         <div class="cb-bg" aria-hidden="true"></div>
         <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
         <div class="cb-laptop"><a class="cb-laptop__body" href="case-study/rfid-library-system/index.html" aria-label="View RFID Library System case study">
-          <span class="cb-laptop__lid"><span class="cb-laptop__view"><picture>
+          <span class="cb-laptop__lid"><span class="cb-laptop__view" style="--lq:url(data:image/webp;base64,UklGRjICAABXRUJQVlA4WAoAAAAgAAAAFwAACwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggRAAAANADAJ0BKhgADAA+tUieSackIqEwCADgFolpAABb7LkKtwJ827YwAAD++FSb0WcXjfZ4KAWyPfJi1CXxv0YrNxE5gAAA)"><picture>
             <source type="image/webp" srcset="images/rfid-library-admin-login-dark-800.webp 800w, images/rfid-library-admin-login-dark.webp 1599w" sizes="(max-width: 1000px) 112vw, 80vw">
             <img src="images/rfid-library-admin-login-dark.png" alt="RFID Library System administrator sign-in screen" width="1599" height="768" loading="lazy">
           </picture></span></span>
@@ -228,14 +229,14 @@
             <a class="cb-tag" href="https://rfid-library-r38h.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="View live: RFID Library System (opens in a new tab)">View live <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <a class="cb-next" href="#case-forno"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
+        <a class="cb-next" href="#forno"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
       </article>
 
-      <article class="cb-screen cb-case cb-case--night" id="case-forno" aria-labelledby="fornoTitle">
+      <article class="cb-screen cb-case cb-case--night" id="forno" aria-labelledby="fornoTitle">
         <div class="cb-bg" aria-hidden="true"></div>
         <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
         <div class="cb-laptop"><a class="cb-laptop__body" href="https://www.figma.com/proto/YxTqlGAeZwGz8qzvYYt8fF/FORNO-%E2%80%94-Landing-Page-Recreation?node-id=13-24&amp;page-id=0%3A1&amp;starting-point-node-id=13%3A24&amp;show-proto-sidebar=1&amp;t=bsoVjqPBMMhDTRbO-1" target="_blank" rel="noopener noreferrer" aria-label="View FORNO prototype in Figma (opens in a new tab)">
-          <span class="cb-laptop__lid"><span class="cb-laptop__view"><picture>
+          <span class="cb-laptop__lid"><span class="cb-laptop__view" style="--lq:url(data:image/webp;base64,UklGRpoCAABXRUJQVlA4WAoAAAAgAAAAFwAADQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggrAAAALAEAJ0BKhgADgA+tUieSackIqEwCADgFolAE6ZQNfVFsJsmHi9ekhxFFSzBtRAA/vGkOszt/Gyt4SUa+GudQhvveqNOEdbC3LiskIgQslKZYJ2LtkBzqlq85/IuDaTHuOB6i+sp2nevQx5aZgIcSA+VFfQ5glMcHdCc88Nz9JXsJ3ki5AYxQU9/M8kF7G99SkYL5gc/ROHKciysaZ13lI+oVrEMDXd04MzekAA=)"><picture>
             <source type="image/webp" srcset="images/forno-preview-800.webp 800w, images/forno-preview.webp 1439w" sizes="(max-width: 1000px) 112vw, 80vw">
             <img src="images/forno-preview.png" alt="FORNO pizza restaurant landing page featuring a wood-fired pizza, menu navigation, and ordering links" width="1439" height="811" loading="lazy">
           </picture></span></span>
@@ -257,14 +258,14 @@
             <a class="cb-tag" href="https://www.figma.com/proto/YxTqlGAeZwGz8qzvYYt8fF/FORNO-%E2%80%94-Landing-Page-Recreation?node-id=13-24&amp;page-id=0%3A1&amp;starting-point-node-id=13%3A24&amp;show-proto-sidebar=1&amp;t=bsoVjqPBMMhDTRbO-1" target="_blank" rel="noopener noreferrer" aria-label="View prototype: FORNO (opens in a new tab)">View prototype <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <a class="cb-next" href="#case-lumiere"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
+        <a class="cb-next" href="#lumiere-oak"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5"/><path d="M22 14v16M15.5 23.5 22 30l6.5-6.5"/></svg>next case</a>
       </article>
 
-      <article class="cb-screen cb-case cb-case--flip" id="case-lumiere" aria-labelledby="lumiereTitle">
+      <article class="cb-screen cb-case cb-case--flip" id="lumiere-oak" aria-labelledby="lumiereTitle">
         <div class="cb-bg" aria-hidden="true"></div>
         <p class="cb-brand" aria-hidden="true">JINKY SUSON</p>
         <div class="cb-laptop"><a class="cb-laptop__body" href="https://www.figma.com/proto/4oLGrxGaqoQOsZFDlot6K4/Lumi%C3%A8re---Oak-%E2%80%93-Furniture-Landing-Page--Copy---Copy-?node-id=3004-2751&amp;starting-point-node-id=3006%3A5966&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer" aria-label="View Lumière Oak prototype in Figma (opens in a new tab)">
-          <span class="cb-laptop__lid"><span class="cb-laptop__view"><picture>
+          <span class="cb-laptop__lid"><span class="cb-laptop__view" style="--lq:url(data:image/webp;base64,UklGRpYCAABXRUJQVlA4WAoAAAAgAAAAFwAADgAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggqAAAAJAEAJ0BKhgADwA+tUieSackIqEwCADgFolAE6ZQBLfC8umoV4NGY6FCXh5pgAD+8ipBnksIX/rk4X/gpszdMr9kA3P0+1GaEM5OyOT2o4AZgIw9PSTKL+X8G1PW2ISUSd5E66YiXAxC9DjcXn5ka1Bi3Rf57WA73HSeWjCJrFfsIGUr/JXTUGhoICWexbqZwn/66MYUKkGcNlQadAfJ1Q0zXuunCQhwAA==)"><picture>
             <source type="image/webp" srcset="images/lumiere-oak-preview-800.webp 800w, images/lumiere-oak-preview.webp 1444w" sizes="(max-width: 1000px) 112vw, 80vw">
             <img src="images/lumiere-oak-preview.jpg" alt="Lumière and Oak furniture landing page with a warm living room scene, featured collection, and browsing navigation" width="1444" height="918" loading="lazy">
           </picture></span></span>
@@ -480,5 +481,6 @@
   <script src="script.js"></script>
   <script src="pixel-dog.js" defer></script>
   <script src="cobalt.js" defer></script>
+  <script src="motion.js" defer></script>
 </body>
 </html>

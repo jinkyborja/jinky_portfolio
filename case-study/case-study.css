@@ -14,7 +14,6 @@
 .cs-hero__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .cs-hero__actions .cb-note { margin-top: 24px; }
 .cs-laptop { perspective: 1600px; }
-.js .cs-laptop .cb-laptop__body { opacity: 1; transform: none; } /* already on screen: no entrance */
 .cs-laptop .cb-laptop__body { width: 92%; margin: 0 auto; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .cs-laptop .cb-laptop__lid { border-radius: 14px 14px 0 0; }
 .cs-laptop__cap { display: block; width: fit-content; margin: 26px auto 0; padding: 7px 12px; border: 1px solid var(--c-ink); border-radius: 4px; background: #fff; color: var(--c-ink); font-size: 0.95rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
