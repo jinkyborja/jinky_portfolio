@@ -140,6 +140,8 @@ navLinks.forEach((link) => {
 const sections = document.querySelectorAll('section[id]');
 function updateActiveNav() {
   const scrollPosition = window.scrollY + 120;
+  // On tall screens the page ends before the last section reaches the menu: at the very end it is the current one
+  const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2;
   sections.forEach((section) => {
     const id = section.getAttribute('id');
     const link = document.querySelector(`.main-nav a[href="#${id}"]`);
@@ -147,7 +149,10 @@ function updateActiveNav() {
 
     const top = section.offsetTop;
     const bottom = top + section.offsetHeight;
-    if (scrollPosition >= top && scrollPosition < bottom) {
+    const isCurrent = atEnd
+      ? section === sections[sections.length - 1]
+      : scrollPosition >= top && scrollPosition < bottom;
+    if (isCurrent) {
       navLinks.forEach((item) => item.classList.remove('active'));
       link.classList.add('active');
     }

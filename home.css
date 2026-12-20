@@ -470,7 +470,6 @@ html[data-theme="dark"] .theme-toggle__swirl { transform: rotate(385deg); }
 }
 .slide--wine { --bg: var(--panel-wine); --fg: var(--cream); --accent: var(--pink); }
 .slide--pink { --bg: var(--panel-pink); --fg: var(--wine-2); --accent: var(--wine); }
-section[id] { scroll-margin-top: 96px; }
 
 /* Interlude quotes between slides */
 .interlude {
@@ -962,6 +961,11 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
 .page--full .about__left { padding-left: var(--edge); }
 .page--full .about__right { padding-right: var(--edge); }
 .page--full .chute { right: var(--edge); }
+/* Menu links: html already leaves 96px for the menu (scroll-padding-top). Take each section's own top padding
+   off that, so its first line lands just under the menu and not a strip of the section before it */
+.page--full section[id]:not(.hero) { scroll-margin-top: calc(-1 * var(--pad)); }
+.page--full #projects { scroll-margin-top: calc(-1 * clamp(20px, 4vw, 40px)); }
+.page--full #process { scroll-margin-top: calc(-1 * clamp(40px, 7vw, 90px)); }
 .page--full .lead .script-note--cta { transform-origin: 70px 50%; } /* tilt around the text, not the middle of the wide row, or it dips behind the button */
 .page--full ~ .site-footer { padding-inline: var(--edge); }
 .page--full ~ .site-footer .site-footer__inner { width: auto; }
