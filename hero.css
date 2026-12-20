@@ -1,54 +1,49 @@
 /* ==========================================================================
-   Homepage hero. Switch its colours with data-palette on <section id="intro"> in index.html.
-   --hh   height of the hero        --base  where the wordmark stands, from the top
-   --fs   wordmark size             --sy    its vertical stretch
-   Everything else is placed from these four, so the layers keep their places at every size.
+   Homepage hero, in the site's wine / pink / cream. Looks the same in light and dark mode.
+   --hh    height of the hero      --fs   wordmark size      --mid  middle of the capitals, from the top of their box
+   --head  where the top of the hair sits, as a share of the hero's height
+   --photo portrait size, worked out so the shoulders always reach the bottom edge
    ========================================================================== */
 .hero {
   --hh: max(560px, min(100svh, 56.25vw));
-  --base: calc(var(--hh) * 0.26);
-  --fs: 16.95vw;
-  --sy: 1.28;
-  --cap: calc(var(--fs) * 0.727 * var(--sy));                        /* height of the letters */
-  --photo: calc((var(--hh) - var(--base) + var(--cap) / 3) / 0.91);  /* puts the top of the hair a third of the way up the letters */
-  --x: 52%;
-  --focus: 52% 20%;                                                  /* the face in hero-photo.jpg, kept in view when cropped */
-  --hero-ink: #001f58;
-  --shade: 0, 20, 70;
+  --fs: min(18.6vw, var(--hh) * 0.39);
+  --mid: 0.4935em;
+  --head: 0.18;
+  --photo: calc(var(--hh) * (1 - var(--head)) / 0.91);
+  --focus: 50% 20%;                     /* the face in hero-photo.jpg, kept in view when cropped */
+  --bw: min(var(--hh) * 0.3, 26vw);     /* badge width */
+  --hang: 13.9%;                        /* the strap hangs between the J and the I */
+  --drop: calc(var(--hh) * 0.575);      /* where the badge card starts */
+  --shade: 70, 5, 28;
   --h-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   position: relative; isolation: isolate; overflow: clip;
   height: var(--hh);
   margin: -104px 0 clamp(18px, 3vw, 32px);
   scroll-margin-top: 0;
   background:
-    radial-gradient(62% 17% at 50% 88%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)),
-    linear-gradient(var(--sky));
+    radial-gradient(60% 13% at 50% 90%, rgba(251, 213, 224, 0.9), rgba(251, 213, 224, 0)),
+    linear-gradient(var(--wine-2), var(--wine) 58%, var(--pink) 88%, var(--cream));
 }
-.hero[data-palette="reference"] { --sky: #001f58, #003f8b 21%, #1e5ca8 36%, #8fb4db 51%, #e2edf4 69%; }
-.hero[data-palette="site"] { --sky: #6e0f2c, #8b1538 33%, #f7b9cb 66%, #fff0f4 88%; --hero-ink: #6e0f2c; --shade: 70, 5, 28; }
-
 .hero__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* ---------- Wordmark: one gradient from the top of the hero to 55% down it, repeated on each letter ---------- */
+/* ---------- Wordmark: the middle of the letters sits 46% down the hero ---------- */
 .hero__word { position: absolute; inset: 0; z-index: 1; margin: 0; pointer-events: none; }
 .hero__letters {
-  --top: calc(var(--base) / var(--sy) - var(--fs) * 0.864);
-  position: absolute; top: 0; left: 50%;
-  padding-top: max(0px, var(--top)); margin-top: min(0px, var(--top) * var(--sy));
-  font: 800 var(--fs)/1 var(--h-sans); letter-spacing: -0.055em; white-space: nowrap;
-  transform: translateX(-50%) scaleY(var(--sy)); transform-origin: 50% 0;
+  position: absolute; top: calc(var(--hh) * 0.46); left: 0; right: 0;
+  font: 400 var(--fs)/1 var(--f-display); letter-spacing: 0.01em; text-align: center; white-space: nowrap;
+  transform: translateY(calc(var(--mid) * -1));
 }
-.hero__l { display: inline-block; clip-path: inset(-0.2em -0.1em 0.115em); } /* the mask the letters rise from */
-.hero__l:nth-child(6) { margin-left: 0.17em; }
+.hero__w { display: inline-block; margin-right: -0.01em; }
+.hero__l { display: inline-block; clip-path: inset(-0.1em -0.1em 0.055em); } /* the mask the letters rise from */
 .hero__l i {
-  display: inline-block; margin-inline: -0.1em; padding-inline: 0.1em;
-  font-style: normal; color: transparent;
-  background: linear-gradient(rgba(255, 255, 255, 0.92) calc(var(--top) * -1), rgba(255, 255, 255, 0) calc(var(--hh) * 0.55 / var(--sy) - var(--top)));
+  display: inline-block; font-style: normal; color: transparent;
+  background: linear-gradient(rgba(247, 185, 203, 0.72) 0.064em, rgba(247, 185, 203, 0.68) 0.923em);
   -webkit-background-clip: text; background-clip: text;
 }
 
-/* ---------- Portrait ---------- */
-.hero__person { position: absolute; bottom: 0; left: var(--x); z-index: 2; width: var(--photo); height: var(--photo); margin-left: calc(var(--photo) / -2); pointer-events: none;
+/* ---------- Portrait: the face is on the centre line ---------- */
+.hero__person {
+  position: absolute; bottom: 0; left: 50%; z-index: 2; width: var(--photo); height: var(--photo); margin-left: calc(var(--photo) * -0.512); pointer-events: none;
   /* the fade stays put while the photo slides behind it, so there is never a hard edge */
   -webkit-mask-image: linear-gradient(#000 74%, rgba(0, 0, 0, 0.72) 83%, rgba(0, 0, 0, 0.24) 92%, transparent 99%);
           mask-image: linear-gradient(#000 74%, rgba(0, 0, 0, 0.72) 83%, rgba(0, 0, 0, 0.24) 92%, transparent 99%);
@@ -59,37 +54,45 @@
 .hero__shot--bg { z-index: 0; }
 .hero.has-photo .hero__person { display: none; }
 
-/* ---------- Script tag, small tags ---------- */
-.hero__script {
-  position: absolute; top: calc(var(--base) - 2.5vw); left: 72%; z-index: 3;
-  margin: 0; padding: 0.08em 0.1em; color: #fff;
-  font: 400 clamp(2rem, 4vw, 5.4rem)/1 "Covered By Your Grace", "Caveat", cursive; white-space: nowrap;
-  text-shadow: 0 0 4px rgb(var(--shade)), 0 0 7px rgb(var(--shade)), 0 0 11px rgba(var(--shade), 0.95), 0 2px 22px rgba(var(--shade), 0.7);
-  rotate: -3deg;
+/* ---------- Badge on a lanyard ---------- */
+.hero__badge { position: absolute; top: -12px; left: calc(var(--hang) - var(--bw) / 2); z-index: 3; width: var(--bw); transform-origin: 50% 0; }
+.hero__sway { transform-origin: 50% 0; }
+.hero__strap { --w: clamp(14px, var(--bw) * 0.1, 34px); display: block; position: relative; width: var(--w); height: calc(var(--drop) - var(--w) * 0.95 + 12px); margin: 0 auto; background: var(--pink); box-shadow: 0 0 9px 1px rgba(var(--shade), 0.6); }
+.hero__strap::before { content: ""; position: absolute; inset: 0 3px; border: dashed var(--wine-2); border-width: 0 1.5px; } /* stitching */
+.hero__clip { display: block; position: relative; z-index: 1; width: calc(var(--bw) * 0.11); margin: -3px auto calc(var(--bw) * -0.07); }
+.hero__card {
+  display: grid; grid-template-columns: 1fr 34%; align-items: center; gap: calc(var(--bw) * 0.045);
+  padding: calc(var(--bw) * 0.115) calc(var(--bw) * 0.07) calc(var(--bw) * 0.05);
+  border-radius: calc(var(--bw) * 0.035);
+  background: var(--cream); color: var(--wine-2);
+  box-shadow: 0 26px 46px -14px rgba(var(--shade), 0.6), inset 0 0 0 1px rgba(110, 15, 44, 0.16);
+  font: 600 max(11px, var(--bw) * 0.04)/1.25 var(--h-sans);
 }
+.hero__role { font-size: max(12px, var(--bw) * 0.078); font-weight: 800; line-height: 1; letter-spacing: -0.04em; text-transform: uppercase; }
+.hero__card img { width: 100%; aspect-ratio: 1; border-radius: calc(var(--bw) * 0.03); object-fit: cover; }
+.hero__card dl { grid-column: 1 / -1; margin: 0; }
+.hero__card dl div { display: flex; justify-content: space-between; gap: 12px; padding: 0.5em 0; border-top: 1px solid rgba(110, 15, 44, 0.35); }
+.hero__card dd { margin: 0; text-align: right; text-wrap: balance; }
+
+/* ---------- Small tags and the script tag ---------- */
 .hero__tag {
   position: absolute; top: 82px; z-index: 5;
   display: inline-flex; align-items: center; min-height: 32px; padding: 0 13px;
-  border: 1px solid var(--hero-ink); border-radius: 4px;
-  background: #fff; color: var(--hero-ink);
+  border: 1px solid var(--wine-2); border-radius: 4px;
+  background: var(--cream); color: var(--wine-2);
   font: 700 0.9rem/1 var(--h-sans); letter-spacing: -0.02em; text-decoration: none; white-space: nowrap;
 }
 .hero__tag::after { content: ""; position: absolute; inset: -6px 0; } /* 44px tap area */
 .hero__tag--l { left: 17%; }
 .hero__tag--r { right: var(--gutter); }
-.hero__tag:hover { background: var(--hero-ink); color: #fff; }
-
-/* ---------- Badge on a lanyard ---------- */
-.hero__badge { --bw: calc(var(--hh) * 0.327); position: absolute; top: -12px; left: 3.2%; z-index: 4; width: var(--bw); transform-origin: 50% 0; }
-.hero__sway { transform-origin: 50% 0; }
-.hero__strap { display: block; width: calc(var(--bw) * 0.115); height: calc(var(--hh) * 0.42); margin: 0 auto; background: linear-gradient(90deg, #d3dbe6, #fff 28% 72%, #c9d3e0); box-shadow: 0 4px 12px rgba(var(--shade), 0.25); }
-.hero__clip { display: block; position: relative; z-index: 1; width: calc(var(--bw) * 0.12); margin: -3px auto calc(var(--bw) * -0.07); }
-.hero__card { padding: calc(var(--bw) * 0.13) calc(var(--bw) * 0.08) calc(var(--bw) * 0.08); border-radius: calc(var(--bw) * 0.035); background: linear-gradient(160deg, #fff, #eef1f6); color: var(--hero-ink); box-shadow: 0 26px 46px -14px rgba(var(--shade), 0.55), inset 0 0 0 1px #fff; font: 600 max(11px, var(--bw) * 0.037)/1.25 var(--h-sans); }
-.hero__role { font-size: calc(var(--bw) * 0.092); font-weight: 800; line-height: 1; letter-spacing: -0.04em; text-transform: uppercase; }
-.hero__card img { width: 48%; margin: calc(var(--bw) * 0.065) auto; aspect-ratio: 1; border-radius: calc(var(--bw) * 0.03); object-fit: cover; }
-.hero__card dl { margin: 0; }
-.hero__card dl div { display: flex; justify-content: space-between; gap: 12px; padding: 0.62em 0; border-top: 1px solid rgba(var(--shade), 0.3); }
-.hero__card dd { margin: 0; text-align: right; text-wrap: balance; }
+.hero__tag:hover { background: var(--wine-2); color: var(--cream); }
+.hero__script {
+  position: absolute; top: calc(var(--hh) * 0.46 + var(--fs) * 0.31); right: 2.6%; z-index: 5;
+  margin: 0; padding: 0.08em 0.1em; color: var(--cream);
+  font: 400 clamp(2rem, 4vw, 5.4rem)/1 "Covered By Your Grace", "Caveat", cursive; white-space: nowrap;
+  text-shadow: 0 0 3px var(--wine-2), 0 0 4px var(--wine-2), 0 0 7px var(--wine-2), 0 0 7px var(--wine-2), 0 0 11px rgba(110, 15, 44, 0.95), 0 2px 22px rgba(110, 15, 44, 0.7);
+  rotate: -6deg;
+}
 
 /* ---------- Intro strip: the old hero's words ---------- */
 .lead { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; column-gap: clamp(28px, 5vw, 72px); }
@@ -102,26 +105,26 @@
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1280px) {
-  .hero__card dl div { display: block; padding: 0.32em 0; }
+  .hero__card dl div { display: block; padding: 0.3em 0; }
   .hero__card dt { opacity: 0.8; }
   .hero__card dd { text-align: left; }
 }
-@media (max-width: 960px) { /* the wordmark moves below the nav and the two tags */
-  .hero { --hh: clamp(640px, 100svh, 112vw); --sy: 1.15; --base: calc(134px + var(--cap)); --x: 63%; }
-  .hero__tag--l { left: var(--gutter); }
-  .hero__script { top: calc(var(--base) - 1vw); left: auto; right: 2.5%; }
-  .hero__badge { --bw: 206px; left: 3%; }
-  .hero__strap { height: calc(var(--hh) * 0.42); }
+@media (max-width: 960px) {
+  .hero { --hh: max(560px, min(100svh, 84vw)); }
   .lead { grid-template-columns: 1fr; row-gap: 22px; }
 }
-@media (max-width: 640px) {
-  .hero { --hh: clamp(600px, 100svh, 190vw); margin-top: -92px; --x: 62%; }
-  .hero__tag { top: 78px; }
-  .hero__tag--l { left: 28%; } /* beside the strap, not under it */
-  .hero__script { font-size: clamp(1.5rem, 7.4vw, 2.4rem); }
-  .hero__badge { --bw: 146px; left: 10px; }
-  .hero__strap { height: calc(var(--hh) * 0.46); }
-  .hero__card { padding-inline: 10px; }
+@media (max-width: 640px) { .hero { margin-top: -92px; } .hero__tag { top: 78px; } }
+/* Phones: JINKY over SUSON. The portrait is smaller, or it would hide most of both words */
+@media (max-width: 599px) {
+  .hero { --hh: clamp(680px, 100svh, 205vw); --fs: min(36vw, var(--hh) * 0.17); --mid: 0.9635em; --head: 0.42; --bw: 190px; --hang: 105px; --drop: 120px; }
+  .hero__w { display: block; margin: 0 0 0 0.01em; }
+  .hero__w + .hero__w { margin-top: -0.06em; }
+  .hero__tag--l { left: 124px; } /* beside the strap, not under it */
+  .hero__script { top: calc(var(--hh) * 0.46 + var(--fs) * 0.76); right: 2.5%; width: min-content; font-size: clamp(1.45rem, 7vw, 2.2rem); line-height: 0.9; text-align: right; white-space: normal; } /* two lines, clear of the face */
+  .hero__card { grid-template-columns: 1fr 46px; gap: 6px; padding: 13px 10px 7px; }
+  .hero__card dl div { padding: 0; border: 0; }
+  .hero__card dl { padding-top: 5px; border-top: 1px solid rgba(110, 15, 44, 0.35); }
+  .hero__card dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 /* ---------- Motion. hero.js adds .is-in once the photo is chosen and the intro letter has left ---------- */
