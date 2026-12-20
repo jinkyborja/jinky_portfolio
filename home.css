@@ -951,25 +951,6 @@ html.js [data-reveal].is-visible { opacity: 1; transform: none; }
 /* Theme toggle: 44px tap area on mobile and tablet (the circle stays 40px) */
 @media (max-width: 1024px) { .theme-toggle { width: 44px; height: 44px; } }
 
-/* ---------- Full-width sections (homepage only: .page--full on <main>) ---------- */
-/* Panels run edge to edge; --edge keeps their content off the screen edges and on one shared
-   left/right line. Past 1680px of content the side padding grows instead, so images stay a sensible size. */
-.page--full, .page--full ~ .site-footer { --edge: max(var(--pad), calc((100vw - 1680px) / 2)); }
-.page--full .slide { width: auto; margin-inline: 0; padding-inline: var(--edge); border-radius: 0; }
-.page--full :is(.section-head--page, .process-list) { width: auto; margin-inline: var(--edge); }
-.page--full .checker-strip { margin-inline: calc(-1 * var(--edge)); }
-.page--full .about { padding-inline: 0; }
-.page--full .about__left { padding-left: var(--edge); }
-.page--full .about__right { padding-right: var(--edge); }
-.page--full .chute { right: var(--edge); }
-.page--full .lead .script-note--cta { transform-origin: 70px 50%; } /* tilt around the text, not the middle of the wide row, or it dips behind the button */
-.page--full ~ .site-footer { padding-inline: var(--edge); }
-.page--full ~ .site-footer .site-footer__inner { width: auto; }
-@media (max-width: 960px) {
-  .page--full .about__left { padding-right: var(--edge); }
-  .page--full .about__right { padding-left: var(--edge); }
-}
-
 /* ---------- Intro letter (homepage, once per session) ---------- */
 /* Shown only with html.intro-on (set in <head>). These rules are the finished letter; home.js animates towards them. */
 html:is(.intro-on, .intro-out) { overflow: hidden; scrollbar-gutter: stable; }
