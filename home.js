@@ -389,7 +389,7 @@
         root.classList.remove('intro-out');
         inerted.forEach((el) => { el.inert = false; });
         document.removeEventListener('keydown', onKey);
-        document.getElementById('heroTitle').focus({ preventScroll: true });
+        (document.querySelector('.hero__grab') || document.getElementById('heroTitle')).focus({ preventScroll: true });
       }, reduced.matches ? 200 : 720);
     };
     function onKey(e) {

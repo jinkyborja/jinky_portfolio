@@ -47,7 +47,7 @@
   let ticking = false;
   function update() {
     ticking = false;
-    const h = hero.offsetHeight, y = reduce.matches ? 0 : Math.min(Math.max(scrollY, 0), h);
+    const h = hero.offsetHeight, y = reduce.matches || root.classList.contains('entering') ? 0 : Math.min(Math.max(scrollY, 0), h);
     word.style.transform = y ? `translateY(${(y * 0.4).toFixed(1)}px)` : '';
     layers.forEach((el) => {
       el.style.translate = y ? `0 ${(y * 0.12).toFixed(1)}px` : '';

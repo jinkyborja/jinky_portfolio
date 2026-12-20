@@ -20,6 +20,15 @@
         if (!location.hash && !sessionStorage.getItem('introSeen') &&
           document.referrer.indexOf(location.origin + '/case-study/') !== 0) d.classList.add('intro-on');
       } catch (e) {}
+      /* Entrance: only the hero until the ID card is pulled (entrance.js). Already pulled and coming back
+         from a case study or with Back: stay open. A reload starts at the entrance again */
+      var back = false;
+      try {
+        var nav = performance.getEntriesByType('navigation')[0], how = nav && nav.type;
+        back = sessionStorage.getItem('cardPulled') === '1' && (how === 'back_forward' ||
+          (how !== 'reload' && document.referrer.indexOf(location.origin + '/case-study/') === 0));
+      } catch (e) {}
+      if (!back) d.classList.add('locked');
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,8 +167,11 @@
             <div><dt>School</dt><dd>Eastern Samar State University, Philippines</dd></div>
             <div><dt>Email</dt><dd>jinkysuson09<wbr>@gmail.com</dd></div>
           </dl>
+          <button class="hero__grab" type="button" aria-label="Pull the ID card down to open the portfolio"></button>
         </div>
+        <p class="hero__hint" aria-hidden="true">pull me down <svg viewBox="0 0 16 24"><path d="M8 2c1 6-1 12 0 19M2.5 15.5 8 21.5l5.5-6"/></svg></p>
       </div></div>
+      <p class="hero__sr" id="entranceStatus" role="status"></p>
     </section>
 
     <!-- ═════════ INTRO STRIP ═════════ -->
@@ -506,5 +518,6 @@
   <script src="home.js" defer onerror="document.documentElement.classList.remove('intro-on')"></script>
   <script src="hero.js" defer onerror="document.getElementById('intro').classList.add('is-in')"></script>
   <script src="pixel-dog.js" defer></script>
+  <script src="entrance.js" defer onerror="document.documentElement.classList.remove('locked')"></script>
 </body>
 </html>
