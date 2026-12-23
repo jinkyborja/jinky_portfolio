@@ -1,268 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sapao Coast Case Study — Jinky Suson</title>
-  <meta name="description" content="A group project by our BSIT section: a community website introducing Sapao's coastline, culture, and visit-planning information.">
-  <meta property="og:title" content="Sapao Coast Case Study — Jinky Suson">
-  <meta property="og:description" content="A group project by our BSIT section: a community website introducing Sapao's coastline, culture, and visit-planning information.">
-  <meta property="og:image" content="https://jinkysuson.vercel.app/images/sapao.webp">
-  <meta property="og:type" content="article">
-  <meta name="theme-color" content="#8B1538">
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
-  <script>
-    /* Theme + JS flag before first paint (same key and logic as script.js). */
-    (function () {
-      var d = document.documentElement, t = null;
-      d.classList.add('js');
-      try { t = localStorage.getItem('portfolio-theme'); } catch (e) {}
-      if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      d.setAttribute('data-theme', t);
-    })();
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <!-- Shared design system (tokens + components) from the homepage, then the shared case-study template -->
-  <link rel="stylesheet" href="../../home.css">
-  <link rel="stylesheet" href="../case-study.css">
-  <link rel="stylesheet" href="../../pixel-dog.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sapao Coast Case Study — Jinky Suson</title>
+<meta name="description" content="A group project by our BSIT section: a community website introducing Sapao's coastline, culture, and visit-planning information.">
+<meta property="og:title" content="Sapao Coast Case Study — Jinky Suson">
+<meta property="og:description" content="A group project by our BSIT section: a community website introducing Sapao's coastline, culture, and visit-planning information.">
+<meta property="og:image" content="https://jinkysuson.vercel.app/images/sapao-coast-homepage.jpg">
+<meta property="og:type" content="article">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
 </head>
-<body class="cs cs--sapao">
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5 4.2 12.9A4.9 4.9 0 0 1 11.1 6l.9.9.9-.9a4.9 4.9 0 0 1 6.9 6.9z"/></symbol>
-    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 1c.8 6.4 2.6 8.2 9 9-6.4.8-8.2 2.6-9 9-.8-6.4-2.6-8.2-9-9 6.4-.8 8.2-2.6 9-9z"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 40 24"><path d="M2 5c10-2 24 0 31 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M26 15.5l7.4 3.2 1.4-7.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-shell" viewBox="0 0 48 48"><path d="M24 42c-2 0-3.4-1.2-4.2-2.6L7 18c-1-1.8-.4-4 1.4-5C13 10.2 18.4 8 24 8s11 2.2 15.6 5c1.8 1 2.4 3.2 1.4 5L28.2 39.4C27.4 40.8 26 42 24 42z"/><path d="M24 40V11M24 40 13 15M24 40 35 15M24 40 9 21M24 40l15-19" fill="none" stroke="#FFF0F4" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  </svg>
-
-  <div class="script-bg" aria-hidden="true">
-    <div class="script-bg__layer" id="scriptBg">
-      <p>dear future self, keep designing with kindness and curiosity</p>
-      <p>every interface is a small conversation with someone you may never meet</p>
-      <p>make it clear, make it gentle, make it feel effortless</p>
-      <p>sketch, test, listen, refine, and then refine once more</p>
-      <p>white space is not empty, it is room to breathe</p>
-      <p>good things are built slowly, one honest pixel at a time</p>
-      <p>dear future self, keep designing with kindness and curiosity</p>
-      <p>every interface is a small conversation with someone you may never meet</p>
-      <p>make it clear, make it gentle, make it feel effortless</p>
-      <p>sketch, test, listen, refine, and then refine once more</p>
-      <p>white space is not empty, it is room to breathe</p>
-      <p>good things are built slowly, one honest pixel at a time</p>
-      <p>dear future self, keep designing with kindness and curiosity</p>
-      <p>every interface is a small conversation with someone you may never meet</p>
-    </div>
-  </div>
-
-  <header class="topbar">
-    <div class="topbar__inner">
-      <a class="topbar__brand" href="../../index.html#intro">Jinky Suson</a>
-      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a href="../../index.html#intro">Home</a>
-        <a href="../../index.html#about">About</a>
-        <a href="../../index.html#skills">Skills</a>
-        <a href="../../index.html#projects">Work</a>
-        <a href="../../index.html#designs">UI Lab</a>
-        <a href="../../index.html#process">Process</a>
-        <a href="../../index.html#contact">Contact</a>
-      </nav>
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
-        <svg class="theme-toggle__svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-          <g class="theme-toggle__swirl" transform="rotate(25 50 50)">
-            <path class="theme-toggle__c" d="M50 2 A48 48 0 0 0 50 98 Z"/>
-            <path class="theme-toggle__rest" d="M50 2 A48 48 0 0 1 50 98 Z"/>
-            <circle class="theme-toggle__rest" cx="50" cy="50" r="22"/>
-          </g>
-          <circle class="theme-toggle__ring" cx="50" cy="50" r="47"/>
-          <circle class="theme-toggle__edge" cx="50" cy="50" r="49"/>
-        </svg>
-      </button>
-      <button class="nav-toggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation">
-        <span class="nav-toggle__icon" aria-hidden="true"></span>
-      </button>
-    </div>
-  </header>
-
-  <main class="page cs-main" id="main">
-    <!-- ═════════ HERO ═════════ -->
-    <section class="slide slide--pink cs-hero edge-wave-bottom" aria-labelledby="csTitle">
-      <div class="cs-motif" aria-hidden="true"></div>
-      <div class="cs-hero__copy">
-        <nav class="cs-crumb" aria-label="Breadcrumb" data-reveal><a href="../../index.html#projects">&larr; All projects</a></nav>
-        <p class="tiny-label" data-reveal>Case study <span aria-hidden="true">/</span> Community website<sup aria-hidden="true">™</sup></p>
-        <h1 class="display cs-hero__title" id="csTitle" data-reveal>Sapao Coast</h1>
-        <p class="cs-hero__intro" data-reveal>Our section built a community website about Sapao’s coastline, culture and visit planning. I researched the destination and built the frontend.</p>
-        <ul class="chips chips--wine" aria-label="Project tags" data-reveal><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-        <div class="cs-hero__actions" data-reveal>
-          <span class="script-note cs-hero__note" aria-hidden="true">case study <svg class="script-note__arrow"><use href="#i-arrow"/></svg></span>
-          <div class="cs-hero__btns">
-            <a class="btn btn--wine" href="https://sapao-coast-three.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="View Sapao Coast live (opens in a new tab)">View Live <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--outline" href="../../index.html#projects">&larr; Back to work</a>
-          </div>
-        </div>
-      </div>
-      <div class="cs-hero__media" data-reveal>
-        <button class="polaroid cs-zoom cs-hero__shot" style="--rot:2.5deg" type="button" data-cs-zoom data-full="../../images/sapao-coast-homepage.jpg" data-caption="Sapao Coast homepage" aria-label="Enlarge: Sapao Coast homepage">
-          <img src="../../images/sapao-coast-homepage.jpg" alt="Sapao Coast homepage featuring the beach, coconut palms, and destination navigation" width="1592" height="768" fetchpriority="high">
-          <span class="polaroid__caption" aria-hidden="true">sun, sand &amp; code</span>
-        </button>
-        <svg class="deco cs-shell cs-hero__shell" data-float="0.15" aria-hidden="true"><use href="#i-shell"/></svg>
-        <svg class="deco deco--sparkle cs-hero__spark" data-float="-0.1" aria-hidden="true"><use href="#i-sparkle"/></svg>
-      </div>
-    </section>
-
-    <!-- ═════════ QUICK FACTS ═════════ -->
-    <ul class="cs-facts" aria-label="Quick facts">
-      <li class="stamp stamp--wine" data-reveal><span class="cs-fact__k">Role</span><span class="cs-fact__v">Researcher &amp; Frontend Developer</span></li>
-      <li class="stamp stamp--pink" data-reveal><span class="cs-fact__k">Team</span><span class="cs-fact__v">Section project</span></li>
-      <li class="stamp stamp--wine" data-reveal><span class="cs-fact__k">Type</span><span class="cs-fact__v">Community website for our HIC class</span></li>
-      <li class="stamp stamp--pink" data-reveal><span class="cs-fact__k">Tools</span><span class="cs-fact__v">HTML, CSS, JavaScript, Vercel</span></li>
-    </ul>
-
-    <!-- ═════════ 01 PROBLEM ═════════ -->
-    <section class="slide slide--wine cs-sec edge-wave-bottom" id="opportunity" aria-labelledby="problemTitle">
-      <div class="cs-sec__head" data-reveal>
-        <p class="tiny-label">Chapter 01</p>
-        <h2 class="display cs-sec__title" id="problemTitle">Problem &amp; Project Context</h2>
-      </div>
-      <figure class="wavy-frame wavy-frame--pink cs-quote" data-reveal>
-        <blockquote>
-          <p>Our section created a website that brings together information about Sapao’s coastline, cultural heritage, hospitality, and places to visit. It gives visitors one place to explore the destination and plan a visit.</p>
-        </blockquote>
-      </figure>
-      <span class="script-note cs-sec__note" aria-hidden="true">the key idea ♡</span>
-    </section>
-
-    <!-- ═════════ 02 AUDIENCE ═════════ -->
-    <section class="slide slide--pink cs-sec" id="objectives-audience" aria-labelledby="usersTitle">
-      <div class="cs-sec__head" data-reveal>
-        <p class="tiny-label">Chapter 02</p>
-        <h2 class="display cs-sec__title" id="usersTitle">Project Objectives &amp; Target Users</h2>
-      </div>
-      <p class="cs-lead" data-reveal>The site is for people learning about Sapao and considering a visit. Its information is organized around Home, Explore, Places to Visit, About Sapao, and Plan a Visit.</p>
-    </section>
-
-    <!-- ═════════ 03 ROLE ═════════ -->
-    <section class="slide slide--wine cs-sec edge-wave-top" id="my-role" aria-labelledby="roleTitle">
-      <div class="cs-sec__head" data-reveal>
-        <p class="tiny-label">Chapter 03</p>
-        <h2 class="display cs-sec__title" id="roleTitle">My Role</h2>
-      </div>
-      <div class="cs-split">
-        <div class="stamp stamp--cream cs-role" data-reveal>
-          <p class="tiny-label">Role</p>
-          <p class="cs-role__title">Researcher &amp; Frontend Developer</p>
-        </div>
-        <p class="cs-lead" data-reveal>Sapao Coast was a group project for our HIC class, completed with my BSIT section. I researched Sapao’s coastline, cultural heritage and hospitality, and built the frontend in HTML, CSS and JavaScript. The site structure and visual direction were decided together as a team.</p>
-      </div>
-    </section>
-
-    <!-- ═════════ 04 PROCESS / IA ═════════ -->
-    <section class="slide slide--pink cs-sec" id="design-process" aria-labelledby="processTitle">
-      <div class="cs-sec__head" data-reveal>
-        <p class="tiny-label">Chapter 04</p>
-        <h2 class="display cs-sec__title" id="processTitle">Design Process &amp; Information Architecture</h2>
-      </div>
-      <p class="cs-lead" data-reveal>The site is structured around Home, Explore, Places to Visit, About Sapao, and Plan a Visit. This navigation connects destination discovery with practical visit-planning information.</p>
-      <ol class="cs-steps cs-steps--5" aria-label="Site navigation">
-        <li class="stamp stamp--wine" data-reveal><span class="cs-steps__num" aria-hidden="true">01</span><h3>Home</h3></li>
-        <li class="stamp stamp--cream" data-reveal><span class="cs-steps__num" aria-hidden="true">02</span><h3>Explore</h3></li>
-        <li class="stamp stamp--wine" data-reveal><span class="cs-steps__num" aria-hidden="true">03</span><h3>Places to Visit</h3></li>
-        <li class="stamp stamp--cream" data-reveal><span class="cs-steps__num" aria-hidden="true">04</span><h3>About Sapao</h3></li>
-        <li class="stamp stamp--wine" data-reveal><span class="cs-steps__num" aria-hidden="true">05</span><h3>Plan a Visit</h3></li>
-      </ol>
-    </section>
-
-    <!-- ═════════ 05 PATTERNS ═════════ -->
-    <section class="slide slide--wine cs-sec edge-wave-bottom" id="design-decisions" aria-labelledby="patternsTitle">
-      <div class="cs-sec__head" data-reveal>
-        <p class="tiny-label">Chapter 05</p>
-        <h2 class="display cs-sec__title" id="patternsTitle">Interface Patterns</h2>
-      </div>
-      <p class="cs-lead" data-reveal>The homepage introduces Sapao’s coast and directs visitors to the destination’s main information areas. The navigation keeps exploration, places, background, and visit planning easy to find.</p>
-    </section>
-
-    <!-- ═════════ 06 FINAL UI ═════════ -->
-    <section class="slide slide--pink cs-sec" id="final-ui" aria-labelledby="finalTitle">
-      <div class="cs-sec__head" data-reveal>
-        <p class="tiny-label">Chapter 06</p>
-        <h2 class="display cs-sec__title" id="finalTitle">Final UI</h2>
-      </div>
-      <p class="cs-lead" data-reveal>The Sapao Coast homepage, built by our section, is shown below. It introduces the destination and links to the site’s main exploration and planning sections.</p>
-      <h3 class="cs-group">Homepage</h3>
-      <div class="cs-gallery cs-gallery--single">
-        <figure class="cs-shot" data-reveal>
-          <button class="polaroid cs-zoom" style="--rot:-1.5deg" type="button" data-cs-zoom data-full="../../images/sapao-coast-homepage.jpg" data-caption="Homepage" aria-label="Enlarge: Sapao Coast homepage">
-            <img src="../../images/sapao-coast-homepage.jpg" alt="Sapao Coast homepage with its beach hero, destination introduction, and navigation to Explore, Places to Visit, About Sapao, and Plan a Visit" width="1592" height="768" loading="lazy">
-            <span class="polaroid__caption" aria-hidden="true">Homepage</span>
-          </button>
-          <figcaption class="cs-shot__note">Homepage introducing Sapao Coast and linking to the site’s destination and planning sections.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ═════════ 07 TECH STACK ═════════ -->
-    <section class="slide slide--wine cs-sec edge-wave-top" id="implementation" aria-labelledby="stackTitle">
-      <div class="cs-sec__head" data-reveal>
-        <p class="tiny-label">Chapter 07</p>
-        <h2 class="display cs-sec__title" id="stackTitle">Tech Stack &amp; Deployment</h2>
-      </div>
-      <dl class="cs-stack" data-reveal>
-        <div><dt class="tiny-label">Frontend</dt><dd><ul class="chips chips--pink"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>(no framework)</li></ul></dd></div>
-        <div><dt class="tiny-label">Backend</dt><dd><ul class="chips chips--pink"><li>None</li></ul></dd></div>
-        <div><dt class="tiny-label">Database</dt><dd><ul class="chips chips--pink"><li>None</li></ul></dd></div>
-        <div><dt class="tiny-label">Hosting</dt><dd><ul class="chips chips--pink"><li>Vercel</li></ul></dd></div>
-      </dl>
-      <p class="cs-live" data-reveal><a class="btn btn--cream" href="https://sapao-coast-three.vercel.app/" target="_blank" rel="noopener noreferrer">View the Sapao Coast live site <span aria-hidden="true">↗</span></a></p>
-    </section>
-
-    <!-- ═════════ NEXT ═════════ -->
-    <nav class="cs-next" aria-label="Case study navigation">
-      <a class="cs-next__card cs-next__card--back" href="../../index.html#projects" data-reveal>
-        <span class="tiny-label">All projects</span>
-        <span class="display cs-next__title">&larr; Back to work</span>
-      </a>
-      <a class="cs-next__card cs-next__card--next" href="../rfid-library-system/index.html" data-reveal>
-        <span class="cs-next__text">
-          <span class="tiny-label tiny-label--light">Next project</span>
-          <span class="display cs-next__title">RFID Library System &rarr;</span>
-        </span>
-        <span class="polaroid polaroid--sm cs-next__thumb" style="--rot:4deg" aria-hidden="true">
-          <img src="../../images/rfid-library-admin-login-dark.png" alt="" width="1547" height="768" loading="lazy">
-        </span>
-      </a>
-    </nav>
-  </main>
-
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <p class="site-footer__sign" aria-hidden="true">thanks for stopping by, Jinky ♡</p>
-      <p>© 2026 Jinky Suson</p>
-      <div class="site-footer__links">
-        <a href="#main" class="btn btn--sm btn--outline-page">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Screenshot viewer (case-study.js): Esc closes, ←/→ move, focus is trapped -->
-  <div class="cs-lightbox" id="csLightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
-    <div class="cs-lightbox__backdrop" data-cs-close></div>
-    <figure class="cs-lightbox__frame">
-      <img class="cs-lightbox__img" alt="">
-      <figcaption class="cs-lightbox__caption"><span class="cs-lightbox__text"></span> <span class="cs-lightbox__count" aria-live="polite"></span></figcaption>
+<body>
+<header class="topbar">
+  <a class="topbar__label" href="../../index.html">Jinky Suson / Case Study</a>
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle light and dark mode">
+    <span class="theme-toggle__icon">☾</span>
+    <span class="theme-toggle__text">Dark Mode</span>
+  </button>
+</header>
+<main class="page case-study">
+  <a class="project__link nav-link nav-link--back" href="../../index.html#projects">&larr; Back to projects</a>
+  <section class="card">
+    <p class="skills__group-title">CASE STUDY / COMMUNITY WEBSITE</p>
+    <h1 class="profile__name">Sapao Coast</h1>
+    <p class="case-study__intro">A community website created with my BSIT section for our Human-Computer Interaction (HIC) class at Eastern Samar State University to introduce Sapao’s coastline, cultural heritage, and visit-planning information. I worked as a researcher and developer.</p>
+    <img class="case-study__image" src="../../images/sapao-coast-homepage.jpg" alt="Sapao Coast homepage featuring the beach, coconut palms, and destination navigation" width="1592" height="768" fetchpriority="high">
+  </section>
+  <section class="card case-study__section" id="opportunity">
+    <h2>Problem &amp; Project Context</h2>
+    <p>Our section created a website that brings together information about Sapao’s coastline, cultural heritage, hospitality, and places to visit. It gives visitors one place to explore the destination and plan a visit.</p>
+  </section>
+  <section class="card case-study__section" id="objectives-audience">
+    <h2>Project Objectives &amp; Target Users</h2>
+    <p>The site is for people learning about Sapao and considering a visit. Its information is organized around Home, Explore, Places to Visit, About Sapao, and Plan a Visit.</p>
+  </section>
+  <section class="card case-study__section" id="my-role">
+    <h2>My Role</h2>
+    <p>Sapao Coast was a group project for our HIC class, completed with my BSIT section. I worked as a researcher and developer. I gathered information about Sapao’s coastline, cultural heritage, and hospitality. I also deployed the site on Vercel.</p>
+  </section>
+  <section class="card case-study__section" id="design-process">
+    <h2>Design Process &amp; Information Architecture</h2>
+    <p>The site is structured around Home, Explore, Places to Visit, About Sapao, and Plan a Visit. This navigation connects destination discovery with practical visit-planning information.</p>
+  </section>
+  <section class="card case-study__section" id="design-decisions">
+    <h2>Interface Patterns</h2>
+    <p>The homepage introduces Sapao’s coast and directs visitors to the destination’s main information areas. The navigation keeps exploration, places, background, and visit planning easy to find.</p>
+  </section>
+  <section class="card case-study__section" id="final-ui">
+    <h2>Final UI</h2>
+    <p>The Sapao Coast homepage, built by our section, is shown below. It introduces the destination and links to the site’s main exploration and planning sections.</p>
+    <h3 class="final-ui__group">Homepage</h3>
+    <figure class="final-ui__figure">
+      <img class="case-study__image" src="../../images/sapao-coast-homepage.jpg" alt="Sapao Coast homepage with its beach hero, destination introduction, and navigation to Explore, Places to Visit, About Sapao, and Plan a Visit" width="1592" height="768" loading="lazy">
+      <figcaption class="final-ui__caption">Homepage introducing Sapao Coast and linking to the site’s destination and planning sections.</figcaption>
     </figure>
-    <button class="cs-lightbox__btn cs-lightbox__prev" type="button" aria-label="Previous screenshot">←</button>
-    <button class="cs-lightbox__btn cs-lightbox__next" type="button" aria-label="Next screenshot">→</button>
-    <button class="cs-lightbox__btn cs-lightbox__close" type="button" aria-label="Close viewer" data-cs-close>✕</button>
+  </section>
+  <section class="card case-study__section" id="implementation">
+    <h2>Tech Stack &amp; Deployment</h2>
+    <p><strong>Frontend:</strong> HTML, CSS, JavaScript (no framework)<br>
+      <strong>Backend:</strong> None<br>
+      <strong>Database:</strong> None<br>
+      <strong>Hosting:</strong> Vercel</p>
+    <p>View the <a class="project__link nav-link" href="https://sapao-coast-three.vercel.app/" target="_blank" rel="noopener noreferrer">Sapao Coast live site <span aria-hidden="true">↗</span></a>.</p>
+  </section>
+  <nav class="case-study__navigation" aria-label="Case study navigation">
+    <div>
+      <a class="project__link nav-link" href="../rfid-library-system/index.html">&larr; Previous: RFID Library System</a>
+      <a class="project__link nav-link" href="../../index.html#projects">&larr; Back to Projects</a>
+    </div>
+  </nav>
+</main>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox__backdrop" data-close="true"></div>
+  <div class="lightbox__dialog" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button type="button" class="lightbox__close" aria-label="Close preview">✕</button>
+    <img class="lightbox__image" alt="">
   </div>
-
-  <script src="../../script.js"></script>
-  <script src="../../home.js" defer></script>
-  <script src="../../pixel-dog.js" defer></script>
-  <script src="../case-study.js" defer></script>
+</div>
+<script src="../../script.js"></script>
 </body>
 </html>
