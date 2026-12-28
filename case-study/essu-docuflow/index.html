@@ -28,7 +28,20 @@
     <p class="skills__group-title">CASE STUDY / UI-UX DESIGN</p>
     <h1 class="profile__name">ESSU DocuFlow</h1>
     <p class="case-study__intro">A graduate student document request portal designed to make requesting and tracking university documents clearer.</p>
+    <ul class="project__technologies" aria-label="Project tags">
+      <li>SvelteKit</li><li>JavaScript</li><li>MySQL</li>
+    </ul>
     <img class="case-study__image" src="../../images/essudocuflow-preview.png" alt="ESSU DocuFlow student document request portal sign-in screen" width="1547" height="768" fetchpriority="high">
+  </section>
+  <section class="card case-study__section" id="quick-facts">
+    <h2>Quick facts</h2>
+    <ul>
+      <li><strong>Role:</strong> UI/UX Designer &amp; Full-Stack Developer</li>
+      <li><strong>Team:</strong> Thesis team project. I handled the UI/UX design, frontend, backend and database.</li>
+      <li><strong>Context:</strong> Graduate thesis project, ESSU Graduate School</li>
+      <li><strong>Platform:</strong> Responsive web · Student, Admin &amp; Staff portals</li>
+      <li><strong>Tools:</strong> Figma, SvelteKit, Node.js, MySQL, Vercel</li>
+    </ul>
   </section>
   <section class="card case-study__section" id="problem">
     <h2>Problem &amp; Project Context</h2>
@@ -37,18 +50,44 @@
   <section class="card case-study__section" id="users">
     <h2>Project Objectives &amp; Target Users</h2>
     <p>I designed DocuFlow for Eastern Samar State University Graduate School students who request documents and the staff who receive and process them. I organized the experience across the Student, Admin, and Staff portals.</p>
+    <ul>
+      <li><strong>Student Portal:</strong> Students request documents.</li>
+      <li><strong>Admin Portal:</strong> Admins track request totals and pending work, manage every request in one queue, and review reports.</li>
+      <li><strong>Staff Portal:</strong> Staff receive and process requests.</li>
+    </ul>
   </section>
   <section class="card case-study__section" id="my-role">
     <h2>My Role</h2>
-    <p>I worked as the UI/UX Designer and Frontend Developer, designing and developing responsive interfaces for the Student, Admin, and Staff portals. I designed dashboards, document request forms, request tracking, messaging, and document management pages, using consistent components and frontend functionality.</p>
+    <p><strong>UI/UX Designer &amp; Full-Stack Developer</strong></p>
+    <ul aria-label="What I designed">
+      <li>Dashboards</li>
+      <li>Document request forms</li>
+      <li>Request tracking</li>
+      <li>Messaging</li>
+      <li>Document management</li>
+    </ul>
+    <p>As UI/UX designer and full-stack developer on our thesis team, I designed the Student, Admin and Staff interfaces in Figma and built them in SvelteKit with a Node.js and MySQL backend.</p>
   </section>
   <section class="card case-study__section" id="research">
     <h2>Design Process &amp; Information Architecture</h2>
     <p>I mapped the student request flow from account access and document selection through request details, review, submission, and tracking to guide the final interfaces.</p>
+    <ol aria-label="Student request flow">
+      <li><strong>Account access:</strong> Users sign in and land in the portal for their role: Student, Admin or Staff.</li>
+      <li><strong>Document selection:</strong> A visible step indicator clarifies progress.</li>
+      <li><strong>Request details:</strong> Students add the details the office needs for each document before reviewing.</li>
+      <li><strong>Review:</strong> Request details come together in a scannable review table.</li>
+      <li><strong>Submission:</strong> Submitting sends the request to the Graduate School’s queue, where staff and admins can see it.</li>
+      <li><strong>Tracking:</strong> The tracking timeline sits with the request details, so students see status and context together.</li>
+    </ol>
   </section>
   <section class="card case-study__section" id="design-decisions">
     <h2>Interface Patterns</h2>
     <p>I brought request details together in a scannable review table and used a visible step indicator to clarify progress. I paired the tracking timeline with request details so students can see status and context together.</p>
+    <ul>
+      <li><strong>Scannable review table:</strong> Request details in one place.</li>
+      <li><strong>Visible step indicator:</strong> Progress stays clear.</li>
+      <li><strong>Timeline + details:</strong> Status and context together.</li>
+    </ul>
   </section>
   <section class="card case-study__section" id="final-ui">
     <h2>Final UI</h2>
@@ -56,15 +95,15 @@
     <h3 class="final-ui__group">Student Portal</h3>
     <figure class="final-ui__figure">
       <img class="case-study__image" src="../../images/4_student_dashboard.png" alt="ESSU DocuFlow student portal dashboard with the next request step and recent notifications" width="1599" height="768" fetchpriority="high">
-      <figcaption class="final-ui__caption">Student dashboard</figcaption>
+      <figcaption class="final-ui__caption"><strong>Student dashboard</strong><br>The “Your next step” card tells students what to do next, so they don’t have to search the menus.</figcaption>
     </figure>
     <figure class="final-ui__figure">
       <img class="case-study__image" src="../../images/5_student_request_document.png" alt="Student request document screen with a step indicator and selectable document types" width="1599" height="768" loading="lazy">
-      <figcaption class="final-ui__caption">Request document (select documents)</figcaption>
+      <figcaption class="final-ui__caption"><strong>Request document (select documents)</strong><br>Step indicator: a visible step indicator clarifies progress.</figcaption>
     </figure>
     <figure class="final-ui__figure">
       <img class="case-study__image" src="../../images/6_student_my_documents.png" alt="Student My Documents screen showing request status and document tracking details" width="1599" height="768" loading="lazy">
-      <figcaption class="final-ui__caption">My documents (request tracking)</figcaption>
+      <figcaption class="final-ui__caption"><strong>My documents (request tracking)</strong><br>Tracking with details: status sits with the request details, so students see status and context together.</figcaption>
     </figure>
     <h3 class="final-ui__group">Admin Portal</h3>
     <figure class="final-ui__figure">
@@ -73,11 +112,11 @@
     </figure>
     <figure class="final-ui__figure">
       <img class="case-study__image" src="../../images/2_admin_all_requests.png" alt="Admin All Requests work queue with request status filters and a requests table" width="1599" height="768" loading="lazy">
-      <figcaption class="final-ui__caption">All requests (work queue)</figcaption>
+      <figcaption class="final-ui__caption"><strong>All requests (work queue)</strong><br>Status filters narrow the queue to what needs action, such as pending requests.</figcaption>
     </figure>
     <figure class="final-ui__figure">
       <img class="case-study__image" src="../../images/3_admin_reports.png?v=2" alt="Admin reports page with request totals, a monthly request volume chart, a status distribution donut and a recent requests table" width="1599" height="768" loading="lazy">
-      <figcaption class="final-ui__caption">Reports &amp; analytics: request totals, monthly volume, status breakdown and recent requests.</figcaption>
+      <figcaption class="final-ui__caption"><strong>Reports &amp; analytics</strong><br>Reports &amp; analytics: request totals, monthly volume, status breakdown and recent requests.</figcaption>
     </figure>
     <p class="final-ui__note">Screens shown with sample data.</p>
   </section>
@@ -99,6 +138,16 @@
       <strong>Database:</strong> MySQL<br>
       <strong>Hosting:</strong> Vercel</p>
     <p>View the <a class="project__link nav-link" href="https://essu-docuflow-five.vercel.app/login" target="_blank" rel="noopener noreferrer">ESSU DocuFlow live site <span aria-hidden="true">↗</span></a>.</p>
+  </section>
+  <section class="card case-study__section" id="reflection">
+    <h2>Reflection</h2>
+    <h3 class="final-ui__group">What I learned</h3>
+    <p>Doing both the design and the backend showed me that interface decisions depend on data. Request statuses had to be defined in the database before the UI could show them clearly. Working with a team also taught me to keep components consistent so everyone’s screens fit together.</p>
+    <h3 class="final-ui__group">What I’d improve</h3>
+    <p>I’d test with real graduate students and Graduate School staff, and run a proper keyboard and contrast accessibility check.</p>
+    <h3 class="final-ui__group">Challenge and how I solved it</h3>
+    <p>Making three portals feel like one system, and adding messaging so students and staff could talk about a request without leaving DocuFlow.</p>
+    <p>I defined shared navigation, card and status components in Figma first, then reused them in SvelteKit. For messaging, I tied each conversation to its request in the database, so people see the right messages with the right request.</p>
   </section>
   <nav class="case-study__navigation" aria-label="Case study navigation">
     <a class="project__link nav-link" href="../../index.html#projects">&larr; Back to Projects</a>

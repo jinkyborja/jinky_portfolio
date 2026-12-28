@@ -28,11 +28,24 @@
     <p class="skills__group-title">CASE STUDY / ACADEMIC PORTAL</p>
     <h1 class="profile__name">E-Index System</h1>
     <p class="case-study__intro">I designed and built an attendance management system with teacher and administration portals for attendance, student and class records, and reports.</p>
+    <ul class="project__technologies" aria-label="Project tags">
+      <li>Node.js</li><li>JavaScript</li><li>MySQL</li>
+    </ul>
     <img class="case-study__image" src="../../images/eindex-login.png" alt="E-Index academic portal login screen" width="1599" height="768" fetchpriority="high">
+  </section>
+  <section class="card case-study__section" id="quick-facts">
+    <h2>Quick facts</h2>
+    <ul>
+      <li><strong>Role:</strong> Sole designer and developer</li>
+      <li><strong>Team:</strong> Solo project</li>
+      <li><strong>Type:</strong> Attendance management system</li>
+      <li><strong>Platform:</strong> Teacher Portal &amp; Administration workspaces</li>
+      <li><strong>Tools:</strong> HTML, CSS, JavaScript, Node.js, MySQL on Aiven, HeidiSQL, Render</li>
+    </ul>
   </section>
   <section class="card case-study__section" id="problem">
     <h2>Problem &amp; Project Context</h2>
-    <p>I built E-Index as an attendance management system with separate Teacher Portal and Administration workspaces. I brought attendance, student and class records, reports, and administrative tools together in those interfaces.</p>
+    <p>Teachers and administrators need to manage attendance, student and class records, and reports. I built E-Index to bring that work into two workspaces: a Teacher Portal for teachers and an Administration workspace for administrators.</p>
   </section>
   <section class="card case-study__section" id="objectives-users">
     <h2>Project Objectives &amp; Target Users</h2>
@@ -40,11 +53,16 @@
   </section>
   <section class="card case-study__section" id="my-role">
     <h2>My Role</h2>
+    <p><strong>Sole designer and developer</strong></p>
     <p>I was the sole designer and developer for E-Index. I designed both portals, built the frontend and backend, and handled deployment.</p>
   </section>
   <section class="card case-study__section" id="design-process">
     <h2>Design Process &amp; Information Architecture</h2>
     <p>I organized the Teacher Portal around Dashboard, Attendance &amp; RFID, Students, Classes &amp; Sections, Reports, and Settings. I organized Administration around Dashboard, Teachers, Students, Pending Approvals, Audit Log, and Settings.</p>
+    <ol aria-label="Portal structure">
+      <li><strong>Teacher Portal:</strong> Dashboard, Attendance &amp; RFID, Students, Classes &amp; Sections, Reports, Settings</li>
+      <li><strong>Administration:</strong> Dashboard, Teachers, Students, Pending Approvals, Audit Log, Settings</li>
+    </ol>
   </section>
   <section class="card case-study__section" id="design-decisions">
     <h2>Interface Patterns</h2>
@@ -56,28 +74,28 @@
     <h3 class="final-ui__group">Teacher Portal</h3>
     <figure class="final-ui__figure">
       <img class="case-study__image" src="../../images/eindex-teacher-dashboard.png" alt="E-Index teacher dashboard with class, student, schedule and attendance summary cards" width="1583" height="768" loading="lazy">
-      <figcaption class="final-ui__caption">Teacher dashboard: class, student, schedule, and attendance summaries.</figcaption>
+      <figcaption class="final-ui__caption"><strong>Teacher dashboard</strong><br>Teacher dashboard: class, student, schedule, and attendance summaries.</figcaption>
     </figure>
     <figure class="final-ui__figure">
       <img class="case-study__image" src="../../images/eindex-attendance-rfid.png" alt="E-Index attendance screen with an RFID scan simulation, attendance status summaries and attendance records" width="1599" height="768" loading="lazy">
-      <figcaption class="final-ui__caption">Attendance: class and date controls, RFID scan simulation, and attendance records.</figcaption>
+      <figcaption class="final-ui__caption"><strong>Attendance + RFID</strong><br>Attendance: class and date controls, RFID scan simulation, and attendance records.</figcaption>
     </figure>
     <figure class="final-ui__figure">
       <img class="case-study__image" src="../../images/eindex-teacher-students.png" alt="E-Index teacher portal student list with search and program and year-level filters" width="1599" height="768" loading="lazy">
-      <figcaption class="final-ui__caption">Teacher Portal student records with search and filters.</figcaption>
+      <figcaption class="final-ui__caption"><strong>Student records</strong><br>Teacher Portal student records with search and filters.</figcaption>
     </figure>
     <h3 class="final-ui__group">Administration</h3>
     <figure class="final-ui__figure">
       <img class="case-study__image" src="../../images/eindex-admin-dashboard.png" alt="E-Index administration dashboard with teacher, student, approval and account status summaries" width="1599" height="768" loading="lazy">
-      <figcaption class="final-ui__caption">Administration dashboard: teacher and student totals, pending approvals, and account status.</figcaption>
+      <figcaption class="final-ui__caption"><strong>Admin dashboard</strong><br>Administration dashboard: teacher and student totals, pending approvals, and account status.</figcaption>
     </figure>
     <figure class="final-ui__figure">
       <img class="case-study__image" src="../../images/eindex-admin-teachers.png" alt="E-Index administration teacher accounts table with role and status filters" width="1583" height="768" loading="lazy">
-      <figcaption class="final-ui__caption">Teacher accounts and college choices in Administration.</figcaption>
+      <figcaption class="final-ui__caption"><strong>Teacher accounts</strong><br>Teacher accounts and college choices in Administration.</figcaption>
     </figure>
     <figure class="final-ui__figure">
       <img class="case-study__image" src="../../images/eindex-admin-students.png" alt="E-Index administration student records with summary cards, search, filters and record table" width="1592" height="768" loading="lazy">
-      <figcaption class="final-ui__caption">Administration student records with summary counts, search, and filters.</figcaption>
+      <figcaption class="final-ui__caption"><strong>Student records</strong><br>Administration student records with summary counts, search, and filters.</figcaption>
     </figure>
     <p class="final-ui__note">The Administration student-record screen identifies its rows as fictional preview data for layout testing.</p>
   </section>
